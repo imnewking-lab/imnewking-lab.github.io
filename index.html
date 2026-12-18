@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>NewKingdom Studio · 뉴킹덤 스튜디오 — Official Links &amp; Portfolio</title>
+<meta name="description" content="NewKingdom Studio (뉴킹덤 스튜디오) by NewKing (뉴킹) — Official hub for digital downloads on Gumroad, character goods on MarppleShop, printable games on Pinterest, and daily challenge logs on Naver Blog &amp; Clip.">
+<meta name="theme-color" content="#07100d">
+<meta property="og:title" content="NewKingdom Studio · 뉴킹덤 스튜디오">
+<meta property="og:description" content="Official links for digital downloads, character goods, and creator logs.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://imnewking-lab.github.io/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2307100d'/%3E%3Cpath d='M16 46V18h6l14 18V18h6v28h-6L22 28v18z' fill='%2334d399'/%3E%3C/svg%3E">
+<style>
+  :root{
+    --bg:#07100d;
+    --bg-2:#0b1713;
+    --card:rgba(255,255,255,.035);
+    --card-hover:rgba(52,211,153,.08);
+    --border:rgba(255,255,255,.09);
+    --border-hover:rgba(52,211,153,.45);
+    --emerald:#10b981;
+    --emerald-bright:#34d399;
+    --gold:#e8c97a;
+    --text:#eaf3ef;
+    --muted:#93a8a0;
+    --radius:18px;
+    --maxw:980px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Apple SD Gothic Neo","Pretendard","Noto Sans KR","Malgun Gothic",Roboto,Helvetica,Arial,sans-serif;
+    background:var(--bg);
+    color:var(--text);
+    line-height:1.55;
+    min-height:100vh;
+    overflow-x:hidden;
+    -webkit-font-smoothing:antialiased;
+  }
+  body::before{
+    content:"";
+    position:fixed;
+    inset:-30% -20% auto -20%;
+    height:80vh;
+    background:
+      radial-gradient(ellipse 55% 45% at 50% 18%, rgba(16,185,129,.22), transparent 70%),
+      radial-gradient(ellipse 35% 30% at 82% 8%, rgba(232,201,122,.09), transparent 70%);
+    pointer-events:none;
+    z-index:0;
+  }
+  .wrap{position:relative;z-index:1;max-width:var(--maxw);margin:0 auto;padding:0 20px}
+
+  /* ---------- Header / Hero ---------- */
+  header.hero{padding:64px 0 36px;text-align:center}
+  .crest{
+    width:64px;height:64px;margin:0 auto 18px;border-radius:18px;
+    display:grid;place-items:center;
+    background:linear-gradient(145deg, rgba(52,211,153,.2), rgba(16,185,129,.05));
+    border:1px solid rgba(52,211,153,.35);
+    box-shadow:0 0 40px rgba(16,185,129,.18) inset, 0 8px 30px rgba(0,0,0,.4);
+  }
+  .crest svg{width:34px;height:34px;display:block}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:8px;
+    font-size:12px;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--emerald-bright);
+    background:rgba(16,185,129,.1);
+    border:1px solid rgba(52,211,153,.28);
+    padding:6px 14px;border-radius:999px;
+    margin-bottom:16px;
+  }
+  .eyebrow .dot{width:6px;height:6px;border-radius:50%;background:var(--emerald-bright);box-shadow:0 0 8px var(--emerald-bright)}
+  h1{
+    font-size:clamp(30px,7.2vw,52px);
+    line-height:1.12;
+    letter-spacing:-.02em;
+    font-weight:800;
+  }
+  h1 .en{display:block}
+  h1 .kr{
+    display:block;font-size:clamp(17px,3.6vw,24px);
+    font-weight:600;color:var(--emerald-bright);
+    letter-spacing:.06em;margin-top:8px;
+  }
+  .tagline{
+    margin:18px auto 0;max-width:560px;
+    color:var(--muted);font-size:clamp(14px,2.6vw,16px);
+  }
+  .tagline strong{color:var(--text);font-weight:600}
+  .creator{
+    margin-top:20px;display:inline-flex;align-items:center;gap:10px;
+    font-size:14px;color:var(--muted);
+    padding:8px 16px;border-radius:999px;
+    border:1px solid var(--border);background:var(--card);
+  }
+  .creator b{color:var(--gold);font-weight:700;letter-spacing:.02em}
+
+  /* ---------- Section ---------- */
+  section{padding:22px 0}
+  .sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:14px;padding:0 2px}
+  .sec-head h2{
+    font-size:clamp(18px,3.4vw,22px);font-weight:750;letter-spacing:-.01em;
+    display:flex;align-items:center;gap:10px;
+  }
+  .sec-head h2 .ico{width:20px;height:20px;flex:0 0 auto;color:var(--emerald-bright)}
+  .sec-head .sub{font-size:12px;color:var(--muted);white-space:nowrap;letter-spacing:.02em}
+
+  /* ---------- Cards ---------- */
+  a{color:inherit;text-decoration:none}
+  .card{
+    display:block;background:var(--card);border:1px solid var(--border);
+    border-radius:var(--radius);padding:18px;
+    transition:transform .18s ease, border-color .18s ease, background .18s ease, box-shadow .18s ease;
+    position:relative;overflow:hidden;
+  }
+  .card:hover, .card:focus-visible{
+    border-color:var(--border-hover);
+    background:var(--card-hover);
+    transform:translateY(-2px);
+    box-shadow:0 12px 30px rgba(0,0,0,.35);
+  }
+  .card:focus-visible{outline:2px solid var(--emerald-bright);outline-offset:2px}
+  .card .arrow{
+    position:absolute;top:16px;right:16px;width:28px;height:28px;border-radius:50%;
+    display:grid;place-items:center;
+    background:rgba(255,255,255,.05);border:1px solid var(--border);
+    color:var(--muted);font-size:14px;
+    transition:all .18s ease;
+  }
+  .card:hover .arrow{background:var(--emerald);border-color:var(--emerald);color:#04130d;transform:translate(2px,-2px)}
+
+  /* Store feature card */
+  .store-hero{
+    display:flex;align-items:center;gap:16px;
+    background:linear-gradient(135deg, rgba(16,185,129,.16), rgba(16,185,129,.03) 60%), var(--card);
+    border-color:rgba(52,211,153,.3);
+    padding:20px;
+  }
+  .store-hero .logo{
+    width:50px;height:50px;flex:0 0 auto;border-radius:14px;display:grid;place-items:center;
+    background:#0a1f18;border:1px solid rgba(52,211,153,.3);
+  }
+  .store-hero .logo svg{width:26px;height:26px}
+  .store-hero .txt{min-width:0;padding-right:36px}
+  .store-hero .txt h3{font-size:17px;font-weight:750;line-height:1.3}
+  .store-hero .txt p{font-size:13px;color:var(--muted);margin-top:2px}
+  .store-hero .pill{
+    display:inline-block;font-size:11px;font-weight:600;letter-spacing:.04em;
+    color:var(--emerald-bright);margin-bottom:4px;
+  }
+
+  /* Product grid */
+  .products{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:12px}
+  .product{padding:16px;display:flex;flex-direction:column;gap:8px}
+  .product .top{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding-right:30px}
+  .tag{
+    font-size:10.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;
+    padding:3px 8px;border-radius:6px;
+    background:rgba(52,211,153,.12);color:var(--emerald-bright);border:1px solid rgba(52,211,153,.25);
+  }
+  .tag.gold{background:rgba(232,201,122,.12);color:var(--gold);border-color:rgba(232,201,122,.3)}
+  .product h3{font-size:15px;font-weight:700;line-height:1.3;letter-spacing:-.005em}
+  .product p{font-size:12.5px;color:var(--muted);flex:1}
+  .price-row{display:flex;align-items:center;justify-content:space-between;margin-top:4px}
+  .price{font-size:19px;font-weight:800;letter-spacing:-.01em;color:var(--text)}
+  .price small{font-size:11px;font-weight:500;color:var(--muted);margin-left:4px}
+  .cta{font-size:12px;font-weight:650;color:var(--emerald-bright);display:inline-flex;align-items:center;gap:3px}
+  .product.featured{border-color:rgba(52,211,153,.4);background:linear-gradient(160deg, rgba(52,211,153,.1), rgba(255,255,255,.02))}
+
+  /* Link list */
+  .links{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+  .link-card{display:flex;align-items:center;gap:14px;padding:16px}
+  .link-card .l-icon{
+    width:44px;height:44px;flex:0 0 auto;border-radius:12px;
+    display:grid;place-items:center;
+    background:rgba(255,255,255,.05);border:1px solid var(--border);
+  }
+  .link-card .l-icon svg{width:22px;height:22px}
+  .link-card .l-txt{min-width:0;padding-right:30px}
+  .link-card .l-txt h3{font-size:15px;font-weight:700;line-height:1.3}
+  .link-card .l-txt p{font-size:12.5px;color:var(--muted);margin-top:2px}
+  .link-card .l-en{
+    font-size:11px;color:var(--emerald-bright);font-weight:600;letter-spacing:.02em;
+  }
+  .wide{grid-column:1 / -1}
+
+  /* Footer */
+  footer{
+    margin-top:36px;padding:28px 0 40px;text-align:center;
+    border-top:1px solid var(--border);
+    color:var(--muted);font-size:12.5px;
+  }
+  footer .brand{color:var(--text);font-weight:700;font-size:14px;letter-spacing:.01em}
+  footer .brand span{color:var(--emerald-bright)}
+  footer .meta{margin-top:6px}
+  footer a{color:var(--emerald-bright);border-bottom:1px solid rgba(52,211,153,.3)}
+
+  /* ---------- Responsive ---------- */
+  @media (max-width:640px){
+    header.hero{padding:44px 0 24px}
+    .wrap{padding:0 16px}
+    .store-hero{padding:16px;gap:12px}
+    .store-hero .logo{width:44px;height:44px}
+    .products{grid-template-columns:1fr;gap:10px}
+    .links{grid-template-columns:1fr;gap:10px}
+    .link-card{padding:14px}
+    .sec-head .sub{display:none}
+    .card:hover{transform:none}
+  }
+  @media (min-width:1000px){
+    .products{grid-template-columns:repeat(2,1fr);gap:14px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{transition:none!important;scroll-behavior:auto!important}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- ================= HERO ================= -->
+  <header class="hero">
+    <div class="crest" aria-hidden="true">
+      <svg viewBox="0 0 64 64" fill="none"><path d="M14 48V16h6.5L36 37V16h6.5v32H36L20.5 27v21H14Z" fill="#34d399"/><circle cx="50" cy="16" r="3.5" fill="#e8c97a"/></svg>
+    </div>
+    <div class="eyebrow"><span class="dot"></span> Official Links &amp; Portfolio</div>
+    <h1>
+      <span class="en">NewKingdom Studio</span>
+      <span class="kr">뉴킹덤 스튜디오</span>
+    </h1>
+    <p class="tagline">
+      <strong>Digital products, character goods &amp; daily creative challenges.</strong><br>
+      디지털 상품 · 캐릭터 굿즈 · 매일의 창작 도전을 만드는 스튜디오.
+    </p>
+    <div class="creator">Creator · 크리에이터 <b>NewKing (뉴킹)</b></div>
+  </header>
+
+  <!-- ================= DIGITAL STORE ================= -->
+  <section id="store" aria-labelledby="store-title">
+    <div class="sec-head">
+      <h2 id="store-title">
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9.5 5 4h14l2 5.5"/><path d="M4 9.5V20h16V9.5"/><path d="M9 20v-6h6v6"/></svg>
+        Digital Store <span style="color:var(--muted);font-weight:500;font-size:.8em">· 디지털 스토어</span>
+      </h2>
+      <span class="sub">Instant download · Gumroad</span>
+    </div>
+
+    <a class="card store-hero" href="https://newkingdom3.gumroad.com/" target="_blank" rel="noopener noreferrer">
+      <span class="logo" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#34d399" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h16l-1.5 12h-13L4 8Z"/><path d="M8 8V6a4 4 0 0 1 8 0v2"/></svg>
+      </span>
+      <span class="txt">
+        <span class="pill">OFFICIAL STORE</span>
+        <h3>NewKingdom on Gumroad</h3>
+        <p>모든 디지털 상품 보기 · Browse all digital downloads</p>
+      </span>
+      <span class="arrow" aria-hidden="true">↗</span>
+    </a>
+
+    <div class="products">
+      <a class="card product featured" href="https://newkingdom3.gumroad.com/l/daily-sudoku-vol-1-2-bundle" target="_blank" rel="noopener noreferrer">
+        <span class="top"><span class="tag gold">Best Value · 합본</span></span>
+        <h3>Daily Sudoku Challenge Vol. 1 &amp; 2 Bundle</h3>
+        <p>스도쿠 Vol. 1 + Vol. 2 합본 세트 — 매일매일 뇌를 깨우는 퍼즐 컬렉션</p>
+        <span class="price-row">
+          <span class="price">$7.99 <small>USD</small></span>
+          <span class="cta">Get Bundle →</span>
+        </span>
+        <span class="arrow" aria-hidden="true">↗</span>
+      </a>
+
+      <a class="card product" href="https://newkingdom3.gumroad.com/l/daily-sudoku-vol-1" target="_blank" rel="noopener noreferrer">
+        <span class="top"><span class="tag">Puzzle Book</span></span>
+        <h3>Daily Sudoku Challenge Vol. 1</h3>
+        <p>매일의 스도쿠 도전 — Daily Sudoku Challenge, Volume 1</p>
+        <span class="price-row">
+          <span class="price">$4.99 <small>USD</small></span>
+          <span class="cta">Get Vol. 1 →</span>
+        </span>
+        <span class="arrow" aria-hidden="true">↗</span>
+      </a>
+
+      <a class="card product" href="https://newkingdom3.gumroad.com/l/daily-sudoku-vol-2" target="_blank" rel="noopener noreferrer">
+        <span class="top"><span class="tag">Puzzle Book</span></span>
+        <h3>Daily Sudoku Challenge Vol. 2</h3>
+        <p>한 단계 더 — Daily Sudoku Challenge, Volume 2</p>
+        <span class="price-row">
+          <span class="price">$4.99 <small>USD</small></span>
+          <span class="cta">Get Vol. 2 →</span>
+        </span>
+        <span class="arrow" aria-hidden="true">↗</span>
+      </a>
+
+      <a class="card product" href="https://newkingdom3.gumroad.com/l/25-photorealistic-stock-photos" target="_blank" rel="noopener noreferrer">
+        <span class="top"><span class="tag">Stock Photos</span></span>
+        <h3>25 Photorealistic Stock Photos Pack</h3>
+        <p>실사급 AI 스톡 사진 25장 팩 — 25 photorealistic images, ready to use</p>
+        <span class="price-row">
+          <span class="price">$4.99 <small>USD</small></span>
+          <span class="cta">Get Pack →</span>
+        </span>
+        <span class="arrow" aria-hidden="true">↗</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- ================= CHARACTER GOODS ================= -->
+  <section id="goods" aria-labelledby="goods-title">
+    <div class="sec-head">
+      <h2 id="goods-title">
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 7.5v9L12 21l8-4.5v-9L12 3Z"/><path d="M4 7.5 12 12l8-4.5"/><path d="M12 12v9"/></svg>
+        Character Goods <span style="color:var(--muted);font-weight:500;font-size:.8em">· 캐릭터 굿즈</span>
+      </h2>
+      <span class="sub">MarppleShop · 뉴킹덤스튜디오</span>
+    </div>
+    <div class="links">
+      <a class="card link-card wide" href="https://marpple.shop/kr/newkingdom" target="_blank" rel="noopener noreferrer">
+        <span class="l-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#e8c97a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8h12l1.5 11h-15L6 8Z"/><path d="M9 8a3 3 0 0 1 6 0"/><path d="M9.5 13.5c.7.9 1.6 1.3 2.5 1.3s1.8-.4 2.5-1.3"/></svg>
+        </span>
+        <span class="l-txt">
+          <span class="l-en">MARPPLE SHOP · OFFICIAL</span>
+          <h3>뉴킹덤스튜디오 캐릭터 굿즈</h3>
+          <p>NewKingdom Studio character merchandise — 공식 굿즈 스토어</p>
+        </span>
+        <span class="arrow" aria-hidden="true">↗</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- ================= CREATOR CHANNELS ================= -->
+  <section id="channels" aria-labelledby="channels-title">
+    <div class="sec-head">
+      <h2 id="channels-title">
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3.5 9h17M3.5 15h17M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3Z"/></svg>
+        Creator Channels <span style="color:var(--muted);font-weight:500;font-size:.8em">· 채널</span>
+      </h2>
+      <span class="sub">Blog · Clip · Pinterest · Design</span>
+    </div>
+
+    <div class="links">
+      <a class="card link-card" href="https://blog.naver.com/badayaa" target="_blank" rel="noopener noreferrer">
+        <span class="l-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#34d399" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5h14v14H5z"/><path d="M8 9h8M8 12.5h8M8 16h5"/></svg>
+        </span>
+        <span class="l-txt">
+          <span class="l-en">NAVER BLOG</span>
+          <h3>뉴킹의 도전 기록</h3>
+          <p>NewKing's challenge log — 매일의 시도와 과정을 기록합니다</p>
+        </span>
+        <span class="arrow" aria-hidden="true">↗</span>
+      </a>
+
+      <a class="card link-card" href="https://naver.me/5GcCJaph" target="_blank" rel="noopener noreferrer">
+        <span class="l-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#34d399" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="14" rx="3"/><path d="m10 9.5 5 2.5-5 2.5v-5Z" fill="#34d399"/></svg>
+        </span>
+        <span class="l-txt">
+          <span class="l-en">NAVER CLIP · SHORTS</span>
+          <h3>숏폼 클립</h3>
+          <p>Short-form video clips — 짧고 빠른 영상 콘텐츠</p>
+        </span>
+        <span class="arrow" aria-hidden="true">↗</span>
+      </a>
+
+      <a class="card link-card" href="https://kr.pinterest.com/pin/608971180914309841/" target="_blank" rel="noopener noreferrer">
+        <span class="l-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#e8c97a" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M10 18.5c.5-2 1.2-4.5 1.7-7"/><path d="M9.5 10.5c0-1.8 1.3-3 3-3 1.5 0 2.5 1 2.5 2.5 0 1.9-1 3.5-2.5 3.5-.9 0-1.5-.6-1.4-1.4"/></svg>
+        </span>
+        <span class="l-txt">
+          <span class="l-en">PINTEREST · PRINTABLE GAMES</span>
+          <h3>Printable Games</h3>
+          <p>프린트해서 바로 즐기는 퍼즐 &amp; 게임 아이디어</p>
+        </span>
+        <span class="arrow" aria-hidden="true">↗</span>
+      </a>
+
+      <a class="card link-card" href="https://www.miricanvas.com/v2/design?panel=ELEMENTS&amp;q=@Richlucky" target="_blank" rel="noopener noreferrer">
+        <span class="l-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#34d399" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20 20 4"/><path d="M14 4h6v6"/><path d="M4 12h8M4 16h5"/></svg>
+        </span>
+        <span class="l-txt">
+          <span class="l-en">MIRICANVAS DESIGNHUB · @Richlucky</span>
+          <h3>디자인 요소 &amp; 템플릿</h3>
+          <p>Design elements &amp; templates by the studio</p>
+        </span>
+        <span class="arrow" aria-hidden="true">↗</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- ================= FOOTER ================= -->
+  <footer>
+    <div class="brand">NewKingdom Studio <span>· 뉴킹덤 스튜디오</span></div>
+    <div class="meta">© 2026 NewKingdom Studio · Creator NewKing (뉴킹)</div>
+    <div class="meta">Official hub · <a href="https://github.com/imnewking-lab" target="_blank" rel="noopener noreferrer">github.com/imnewking-lab</a></div>
+  </footer>
+
+</div>
+</body>
+</html>
