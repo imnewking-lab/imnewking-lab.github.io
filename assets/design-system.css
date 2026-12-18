@@ -1,0 +1,285 @@
+/* ==========================================================================
+   NewKingdom Studio · Design System — tokens + shared primitives
+   Canonical source of truth: /DESIGN.md (keep names & values in sync)
+   Loaded by: /index.html (hub) and /play/index.html (free daily sudoku)
+   No external dependencies · no build step
+   ========================================================================== */
+
+:root{
+  color-scheme: dark;
+
+  /* ---- Canvas & surfaces ------------------------------------------------ */
+  --nk-canvas:        #07100d;   /* page background — deep pine */
+  --nk-canvas-soft:   #0a1612;   /* alt band / footer fade */
+  --nk-surface-1:     #0d1c17;   /* default card */
+  --nk-surface-2:     #12261f;   /* hovered / nested tile */
+  --nk-surface-3:     #17332a;   /* inset / pressed */
+
+  /* ---- Lines ------------------------------------------------------------ */
+  --nk-hairline:         rgba(255,255,255,.08);
+  --nk-hairline-strong:  rgba(255,255,255,.14);
+  --nk-hairline-accent:  rgba(52,211,153,.35);
+  --nk-hairline-gold:    rgba(232,201,122,.32);
+
+  /* ---- Brand emerald ---------------------------------------------------- */
+  --nk-accent:        #34d399;   /* primary emerald — links, icons, focus */
+  --nk-accent-strong: #10b981;   /* solid fills */
+  --nk-accent-bright: #6ee7b7;   /* hover / active text */
+  --nk-accent-soft:   rgba(52,211,153,.12);
+  --nk-accent-soft-2: rgba(52,211,153,.20);
+  --nk-accent-ink:    #04130d;   /* text on emerald fill */
+
+  /* ---- Premium gold ----------------------------------------------------- */
+  --nk-gold:      #e8c97a;       /* featured, print, premium */
+  --nk-gold-soft: rgba(232,201,122,.12);
+
+  /* ---- Text ------------------------------------------------------------- */
+  --nk-ink:        #eaf3ef;      /* headlines & primary text (17.0:1 on canvas) */
+  --nk-ink-muted:  #b7c9c1;      /* body copy (11.1:1) */
+  --nk-ink-subtle: #93aaa1;      /* captions, meta (7.8:1) */
+
+  /* ---- Semantic --------------------------------------------------------- */
+  --nk-danger:      #f87171;
+  --nk-danger-soft: rgba(248,113,113,.16);
+
+  /* ---- Typography ------------------------------------------------------- */
+  --nk-font-sans: "Pretendard", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+                  "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", "Helvetica Neue", Arial, sans-serif;
+  --nk-fs-eyebrow:  .6875rem;    /* 11px · uppercase label */
+  --nk-fs-caption:  .75rem;      /* 12px · meta */
+  --nk-fs-small:    .8125rem;    /* 13px · secondary copy */
+  --nk-fs-body:     .9375rem;    /* 15px · default copy */
+  --nk-fs-card:     .9375rem;    /* 15px · card titles */
+  --nk-fs-h3:       1.0625rem;   /* 17px · feature titles */
+  --nk-fs-h2:       clamp(1.125rem, 2.6vw, 1.3125rem);  /* 18–21px */
+  --nk-fs-display:  clamp(2.125rem, 6.4vw, 3.375rem);   /* 34–54px */
+
+  /* ---- Radii ------------------------------------------------------------ */
+  --nk-radius-xs:  6px;
+  --nk-radius-sm:  8px;
+  --nk-radius-md:  10px;
+  --nk-radius-lg:  12px;
+  --nk-radius-xl:  16px;
+  --nk-radius-2xl: 20px;
+  --nk-radius-pill: 999px;
+
+  /* ---- Spacing scale (4px base) ----------------------------------------- */
+  --nk-space-1: 4px;
+  --nk-space-2: 8px;
+  --nk-space-3: 12px;
+  --nk-space-4: 16px;
+  --nk-space-5: 20px;
+  --nk-space-6: 24px;
+  --nk-space-8: 32px;
+  --nk-space-10: 40px;
+  --nk-space-12: 48px;
+  --nk-space-16: 64px;
+
+  /* ---- Layout ----------------------------------------------------------- */
+  --nk-maxw: 960px;          /* hub container */
+  --nk-maxw-narrow: 560px;   /* game container */
+  --nk-gutter: 24px;
+
+  /* ---- Elevation & motion ----------------------------------------------- */
+  --nk-highlight-top: inset 0 1px 0 rgba(255,255,255,.045);
+  --nk-shadow-lift: 0 18px 40px rgba(0,0,0,.45);
+  --nk-shadow-accent: 0 14px 36px rgba(16,185,129,.14);
+  --nk-ease: cubic-bezier(.2,.7,.3,1);
+  --nk-dur-fast: .14s;
+  --nk-dur: .18s;
+}
+
+/* ---- Reset / base -------------------------------------------------------- */
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{
+  margin:0;
+  font-family:var(--nk-font-sans);
+  background:var(--nk-canvas);
+  color:var(--nk-ink);
+  font-size:var(--nk-fs-body);
+  line-height:1.6;
+  min-height:100vh;
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  text-rendering:optimizeLegibility;
+}
+/* Ambient glow — one soft emerald wash from the top, plus a whisper of gold */
+body::before{
+  content:"";
+  position:fixed;
+  inset:-24% -20% auto -20%;
+  height:78vh;
+  pointer-events:none;
+  z-index:0;
+  background:
+    radial-gradient(55% 45% at 50% 16%, rgba(16,185,129,.20), transparent 70%),
+    radial-gradient(34% 28% at 82% 8%, rgba(232,201,122,.07), transparent 70%);
+}
+h1,h2,h3,h4,p{margin:0}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;padding:0}
+img,svg{display:block;max-width:100%}
+::selection{background:rgba(52,211,153,.28);color:#fff}
+:focus-visible{outline:2px solid var(--nk-accent-bright);outline-offset:3px;border-radius:6px}
+
+/* ---- Page shell ---------------------------------------------------------- */
+.nk-wrap{position:relative;z-index:1;width:100%;margin:0 auto}
+
+/* ---- Skip link ----------------------------------------------------------- */
+.nk-skip{
+  position:absolute;left:16px;top:-100px;z-index:20;
+  display:inline-flex;align-items:center;min-height:40px;padding:0 16px;
+  border-radius:var(--nk-radius-md);
+  background:var(--nk-accent);color:var(--nk-accent-ink);
+  font-size:var(--nk-fs-small);font-weight:700;
+  transition:top var(--nk-dur-fast) var(--nk-ease);
+}
+.nk-skip:focus{top:12px}
+
+/* ---- Chips (eyebrow / status pills) ------------------------------------- */
+.nk-chip{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:6px 14px;border-radius:var(--nk-radius-pill);
+  border:1px solid var(--nk-hairline);background:var(--nk-surface-1);
+  color:var(--nk-ink-muted);
+  font-size:var(--nk-fs-eyebrow);font-weight:700;line-height:1.4;
+  letter-spacing:.14em;text-transform:uppercase;
+}
+.nk-chip--accent{color:var(--nk-accent);border-color:var(--nk-hairline-accent);background:var(--nk-accent-soft)}
+.nk-chip--gold{color:var(--nk-gold);border-color:var(--nk-hairline-gold);background:var(--nk-gold-soft)}
+.nk-chip .dot{width:6px;height:6px;border-radius:50%;background:currentColor;box-shadow:0 0 8px currentColor;flex:0 0 auto}
+
+/* ---- Tags (in-card labels) ---------------------------------------------- */
+.nk-tag{
+  display:inline-flex;align-items:center;
+  padding:3px 8px;border-radius:var(--nk-radius-xs);
+  border:1px solid var(--nk-hairline-accent);background:var(--nk-accent-soft);
+  color:var(--nk-accent);
+  font-size:.625rem;font-weight:700;line-height:1.5;letter-spacing:.06em;text-transform:uppercase;
+  white-space:nowrap;
+}
+.nk-tag--gold{color:var(--nk-gold);background:var(--nk-gold-soft);border-color:var(--nk-hairline-gold)}
+
+/* ---- Buttons ------------------------------------------------------------- */
+.nk-btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  min-height:42px;padding:0 18px;
+  border-radius:var(--nk-radius-md);border:1px solid transparent;
+  font-family:inherit;font-size:var(--nk-fs-small);font-weight:700;line-height:1;letter-spacing:.01em;
+  white-space:nowrap;cursor:pointer;text-decoration:none;
+  transition:background-color var(--nk-dur) var(--nk-ease),border-color var(--nk-dur) var(--nk-ease),
+             color var(--nk-dur) var(--nk-ease),transform var(--nk-dur) var(--nk-ease),
+             box-shadow var(--nk-dur) var(--nk-ease);
+}
+.nk-btn--sm{min-height:36px;padding:0 14px;font-size:var(--nk-fs-caption);border-radius:var(--nk-radius-sm)}
+.nk-btn--primary{background:var(--nk-accent);color:var(--nk-accent-ink);box-shadow:0 8px 22px rgba(16,185,129,.22)}
+.nk-btn--primary:hover{background:var(--nk-accent-bright);transform:translateY(-1px)}
+.nk-btn--primary:active{transform:translateY(0);background:var(--nk-accent)}
+.nk-btn--secondary{background:var(--nk-surface-2);border-color:var(--nk-hairline-strong);color:var(--nk-ink)}
+.nk-btn--secondary:hover{border-color:var(--nk-hairline-accent);color:var(--nk-accent-bright)}
+.nk-btn--gold{background:var(--nk-gold-soft);border-color:var(--nk-hairline-gold);color:var(--nk-gold)}
+.nk-btn--gold:hover{background:rgba(232,201,122,.2);border-color:rgba(232,201,122,.55)}
+
+/* ---- Cards --------------------------------------------------------------- */
+.nk-card{
+  position:relative;display:block;
+  padding:20px;
+  border:1px solid var(--nk-hairline);border-radius:var(--nk-radius-xl);
+  background:var(--nk-surface-1);
+  box-shadow:var(--nk-highlight-top);
+  color:inherit;text-decoration:none;
+  transition:border-color var(--nk-dur) var(--nk-ease),background-color var(--nk-dur) var(--nk-ease),
+             transform var(--nk-dur) var(--nk-ease),box-shadow var(--nk-dur) var(--nk-ease);
+}
+.nk-card--interactive{cursor:pointer}
+.nk-card--interactive:focus-visible{outline:2px solid var(--nk-accent-bright);outline-offset:3px;border-color:var(--nk-hairline-accent)}
+@media (hover:hover) and (pointer:fine){
+  .nk-card--interactive:hover{
+    border-color:var(--nk-hairline-accent);
+    background:var(--nk-surface-2);
+    transform:translateY(-2px);
+    box-shadow:var(--nk-shadow-lift),var(--nk-highlight-top);
+  }
+  .nk-card--interactive:hover .nk-arrow-chip{
+    background:var(--nk-accent);border-color:var(--nk-accent);color:var(--nk-accent-ink);
+    transform:translate(2px,-2px);
+  }
+}
+.nk-card--interactive:active{transform:translateY(0)}
+.nk-card--featured{
+  border-color:var(--nk-hairline-accent);
+  background:linear-gradient(155deg, rgba(52,211,153,.13), rgba(52,211,153,.02) 55%), var(--nk-surface-1);
+  box-shadow:var(--nk-shadow-accent),var(--nk-highlight-top);
+}
+
+/* ---- Arrow chip (top-right of interactive cards) ------------------------- */
+.nk-arrow-chip{
+  position:absolute;top:16px;right:16px;
+  width:30px;height:30px;border-radius:50%;
+  display:grid;place-items:center;
+  border:1px solid var(--nk-hairline);background:rgba(255,255,255,.04);
+  color:var(--nk-ink-subtle);font-size:13px;line-height:1;
+  transition:background-color var(--nk-dur) var(--nk-ease),border-color var(--nk-dur) var(--nk-ease),
+             color var(--nk-dur) var(--nk-ease),transform var(--nk-dur) var(--nk-ease);
+}
+
+/* ---- Icon tile ----------------------------------------------------------- */
+.nk-icon-tile{
+  width:44px;height:44px;flex:0 0 auto;
+  display:grid;place-items:center;
+  border-radius:var(--nk-radius-lg);
+  border:1px solid var(--nk-hairline);background:var(--nk-surface-2);
+  color:var(--nk-accent);
+}
+.nk-icon-tile svg{width:22px;height:22px}
+.nk-icon-tile--gold{color:var(--nk-gold);border-color:var(--nk-hairline-gold);background:var(--nk-gold-soft)}
+.nk-icon-tile--accent{border-color:var(--nk-hairline-accent);background:var(--nk-accent-soft)}
+
+/* ---- Section header (shared by hub sections) ----------------------------- */
+.nk-sec-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
+.nk-sec-head__title{
+  display:flex;align-items:center;gap:10px;
+  font-size:var(--nk-fs-h2);font-weight:700;line-height:1.3;letter-spacing:-.01em;
+}
+.nk-sec-head__icon{
+  width:34px;height:34px;flex:0 0 auto;border-radius:10px;
+  display:grid;place-items:center;
+  border:1px solid var(--nk-hairline-accent);background:var(--nk-accent-soft);color:var(--nk-accent);
+}
+.nk-sec-head__icon svg{width:18px;height:18px}
+.nk-sec-head__kr{font-size:.8em;font-weight:500;color:var(--nk-ink-subtle);letter-spacing:0}
+.nk-sec-head__sub{font-size:var(--nk-fs-caption);color:var(--nk-ink-subtle);white-space:nowrap;letter-spacing:.01em}
+
+/* ---- Footer -------------------------------------------------------------- */
+.nk-footer{
+  margin-top:var(--nk-space-12);padding:28px 0 44px;
+  border-top:1px solid var(--nk-hairline);
+  text-align:center;color:var(--nk-ink-subtle);
+  font-size:var(--nk-fs-caption);line-height:1.7;
+}
+.nk-footer__brand{color:var(--nk-ink);font-weight:700;font-size:.875rem;letter-spacing:.01em}
+.nk-footer__brand span{color:var(--nk-accent)}
+.nk-footer__meta{margin-top:4px}
+.nk-footer__links{margin-top:4px;display:flex;flex-wrap:wrap;justify-content:center;gap:2px 16px}
+.nk-footer a{color:var(--nk-accent);border-bottom:1px solid rgba(52,211,153,.3);transition:color var(--nk-dur-fast),border-color var(--nk-dur-fast)}
+.nk-footer a:hover{color:var(--nk-accent-bright);border-color:var(--nk-accent-bright)}
+
+/* ---- Responsive defaults ------------------------------------------------- */
+@media (max-width:640px){
+  :root{--nk-gutter:16px}
+  .nk-sec-head__sub{display:none}
+  .nk-card{padding:16px}
+  .nk-arrow-chip{top:14px;right:14px;width:28px;height:28px}
+}
+
+/* ---- Reduced motion ------------------------------------------------------ */
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{
+    animation-duration:.01ms!important;
+    animation-iteration-count:1!important;
+    transition-duration:.01ms!important;
+    scroll-behavior:auto!important;
+  }
+}

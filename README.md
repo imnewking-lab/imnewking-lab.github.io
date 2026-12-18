@@ -3,13 +3,32 @@
 Official links & portfolio hub for **NewKingdom Studio (뉴킹덤 스튜디오)** — creator **NewKing (뉴킹)**.
 
 - Live site: https://imnewking-lab.github.io/
+- Free daily sudoku: https://imnewking-lab.github.io/play/
 - Repository: https://github.com/imnewking-lab/imnewking-lab.github.io
 
 ## What's inside
 
-A single-file static site (`index.html`, inline CSS, no build step, no external dependencies) — mobile-first, dark emerald studio theme, English + Korean labels.
+Static site, no build step, no external dependencies (system font stack, inline SVG icons).
 
-### Official links listed
+| Path | Purpose |
+|---|---|
+| `index.html` | Official links hub — free sudoku CTA, Digital Store, Character Goods, Creator Channels, Giscus comments |
+| `play/index.html` | Free Daily Sudoku — playable 9×9 board (easy / medium / hard), print sheet, store CTA, FAQ, Giscus comments |
+| `assets/design-system.css` | Single source of design tokens (`--nk-*`) + shared primitives (`.nk-btn`, `.nk-card`, `.nk-chip`, `.nk-footer`, …) |
+| `DESIGN.md` | Design system document (colors, type scale, components, do's & don'ts, responsive rules) — read before changing any UI |
+| `sitemap.xml` | `/` and `/play/` |
+
+Page-specific CSS stays inline in each page's `<style>` block and only consumes the shared `--nk-*` tokens.
+
+### Design system (quick version)
+
+- Canvas `#07100d` · surfaces `#0d1c17` / `#12261f` · emerald accent `#34d399` · gold premium `#e8c97a`
+- 4px spacing base, radii 6–20px + pill, cards `16px` radius with hairline border and top highlight
+- Weights 400 / 500 / 600 / 700 / 800 only; Korean copy uses `word-break: keep-all`
+- Hover lift only on `(hover:hover) and (pointer:fine)`; `prefers-reduced-motion` respected
+- Always dark: Giscus theme stays `transparent_dark` (see below)
+
+## Official links listed
 
 | Channel | Link |
 |---|---|
@@ -18,7 +37,9 @@ A single-file static site (`index.html`, inline CSS, no build step, no external 
 | Daily Sudoku Challenge Vol. 1 ($4.99) | https://newkingdom3.gumroad.com/l/daily-sudoku-vol-1 |
 | Daily Sudoku Challenge Vol. 2 ($4.99) | https://newkingdom3.gumroad.com/l/daily-sudoku-vol-2 |
 | 25 Photorealistic Stock Photos Pack ($4.99) | https://newkingdom3.gumroad.com/l/25-photorealistic-stock-photos |
+| Daily Sudoku Challenge Vol. 1 — Paperback (Amazon KDP) | https://www.amazon.com/dp/B0HWPCCNKG |
 | Character Goods — MarppleShop (뉴킹덤스튜디오) | https://marpple.shop/kr/newkingdom |
+| Character Goods — Fourthwall Shop (Cheese & Mint tees) | https://newkingdom-studio-shop.fourthwall.com |
 | Pinterest — Printable Games | https://kr.pinterest.com/pin/608971180914309841/ |
 | Naver Blog — 뉴킹의 도전 기록 | https://blog.naver.com/badayaa |
 | Naver Clip — 숏폼 | https://naver.me/5GcCJaph |
@@ -29,7 +50,10 @@ A single-file static site (`index.html`, inline CSS, no build step, no external 
 ## Deployment
 
 GitHub Pages is served from the `main` branch root (`/`).
-Updates: edit `index.html`, commit, and push to `main`.
+Updates: edit the pages, commit, and push to `main`.
+
+After pushing, confirm the Pages build (`gh api repos/imnewking-lab/imnewking-lab.github.io/pages/builds/latest`) shows
+`"status": "built"` for the new commit, then check `/` and `/play/` return HTTP 200.
 
 ## Comments (Giscus)
 
@@ -39,3 +63,12 @@ Both `index.html` (home) and `play/index.html` (Free Daily Sudoku) embed [giscus
 - The giscus bot creates the discussion automatically the first time someone leaves a comment or reaction.
 - Read and reply to comments on GitHub: https://github.com/imnewking-lab/imnewking-lab.github.io/discussions
 - Theme: `transparent_dark` (site is always dark; `preferred_color_scheme` made the widget text unreadable in light-mode browsers).
+- Do not rename the `#comments` anchors or the `.giscus` containers, and keep the script attributes as-is.
+
+## Sudoku page notes (`/play/`)
+
+- Puzzle data and game logic live in the inline `<script>` block (`/*==CORE-START==*/` …). When restyling, keep the ids and
+  classes that JS touches: `#board`, `#pad`, `#win`, `#againBtn`, `#hintMsg`, `#progress`, `#timer`, `#dateLabel`, `#printMeta`,
+  `#notesBtn`, `#undoBtn`, `#hintBtn`, `#checkBtn`, `#printBtn`, `#newBtn`; `.cell` (+ `given/peer/same/sel/bad/hinted/done`),
+  `.levels button[data-level]`, `.actions button`, `.pad button[data-n]`.
+- Print: the `@media print` block produces a 150mm black-and-white board; controls/CTA/comments are hidden.
