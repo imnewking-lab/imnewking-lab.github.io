@@ -185,6 +185,15 @@
   }
   .wide{grid-column:1 / -1}
 
+  /* Comments (Giscus) */
+  .comments-box{
+    background:var(--card);border:1px solid var(--border);border-radius:var(--radius);
+    padding:18px;
+  }
+  .comments-note{font-size:12.5px;color:var(--muted);margin-bottom:14px;line-height:1.6}
+  .comments-note a{color:var(--emerald-bright);border-bottom:1px solid rgba(52,211,153,.3)}
+  .comments-box .giscus{min-height:120px}
+
   /* Footer */
   footer{
     margin-top:36px;padding:28px 0 40px;text-align:center;
@@ -463,6 +472,40 @@
       </a>
     </div>
   </section>
+
+  <!-- ================= COMMENTS ================= -->
+  <section id="comments" aria-labelledby="comments-title">
+    <div class="sec-head">
+      <h2 id="comments-title">
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5H6l-3 2.5V11.5a8.5 8.5 0 1 1 18 0Z"/><path d="M8 10h8M8 13.5h5"/></svg>
+        Comments &amp; Feedback <span style="color:var(--muted);font-weight:500;font-size:.8em">· 방명록 &amp; 의견</span>
+      </h2>
+      <span class="sub">GitHub · Giscus</span>
+    </div>
+
+    <div class="comments-box">
+      <p class="comments-note">궁금한 점이나 남기고 싶은 말이 있으면 아래에 댓글로 남겨 주세요. GitHub 계정으로 로그인하면 바로 달 수 있고, <a href="https://github.com/imnewking-lab/imnewking-lab.github.io/discussions" target="_blank" rel="noopener noreferrer">GitHub Discussions</a>에서도 같은 댓글을 볼 수 있습니다.</p>
+      <div class="giscus"></div>
+    </div>
+  </section>
+
+  <!-- Giscus comments -->
+  <script src="https://giscus.app/client.js"
+          data-repo="imnewking-lab/imnewking-lab.github.io"
+          data-repo-id="R_kgDOWX9m_g"
+          data-category="Announcements"
+          data-category-id="DIC_kwDOWX9m_s4DNw_e"
+          data-mapping="pathname"
+          data-strict="0"
+          data-reactions-enabled="1"
+          data-emit-metadata="0"
+          data-input-position="top"
+          data-theme="preferred_color_scheme"
+          data-lang="ko"
+          data-loading="lazy"
+          crossorigin="anonymous"
+          async>
+  </script>
 
   <!-- ================= FOOTER ================= -->
   <footer>

@@ -169,6 +169,13 @@
   .faq details[open] summary::after{content:"−"}
   .faq p{font-size:12.5px;color:var(--muted);margin-top:6px}
 
+  /* comments (giscus) */
+  .comments{margin-top:22px;border-top:1px solid var(--border);padding-top:14px}
+  .comments h2{font-size:14px;font-weight:750;margin-bottom:8px}
+  .comments .note{font-size:12.5px;color:var(--muted);margin-bottom:12px;line-height:1.6}
+  .comments .note a{color:var(--emerald-bright)}
+  .comments .giscus{min-height:120px}
+
   footer{margin-top:26px;text-align:center;font-size:11.5px;color:var(--muted);line-height:1.7}
   footer a{color:var(--emerald-bright)}
 
@@ -188,7 +195,7 @@
     @page{margin:14mm}
     body{background:#fff;color:#000;padding:0}
     body::before{display:none}
-    .top,.intro .eyebrow,.intro .sub,.toolbar,.pad,.actions,.metaRow,.sample,.cta,.faq,footer,.win{display:none!important}
+    .top,.intro .eyebrow,.intro .sub,.toolbar,.pad,.actions,.metaRow,.sample,.cta,.faq,.comments,footer,.win{display:none!important}
     .intro{padding:0 0 8px}
     h1{font-size:18pt;color:#000}
     .wrap{max-width:none;padding:0}
@@ -310,6 +317,30 @@
     <details><summary>인쇄해서 풀 수 있나요?</summary><p>보드 아래 <b>인쇄</b> 버튼을 누르면 종이에 맞게 크게 출력됩니다. 연필로 푸는 걸 좋아한다면 책이 더 편합니다.</p></details>
     <details><summary>정답은 어디 있나요?</summary><p>힌트 버튼으로 한 칸씩 열 수 있고, 다 풀면 자동으로 채점됩니다.</p></details>
   </section>
+
+  <section class="comments" id="comments" aria-labelledby="comments-title">
+    <h2 id="comments-title">💬 Comments &amp; Feedback · 방명록 &amp; 의견</h2>
+    <p class="note">퍼즐 관련 질문이나 하고 싶은 말을 남겨 주세요. GitHub 계정으로 로그인하면 바로 댓글을 달 수 있습니다.</p>
+    <div class="giscus"></div>
+  </section>
+
+  <!-- Giscus comments -->
+  <script src="https://giscus.app/client.js"
+          data-repo="imnewking-lab/imnewking-lab.github.io"
+          data-repo-id="R_kgDOWX9m_g"
+          data-category="Announcements"
+          data-category-id="DIC_kwDOWX9m_s4DNw_e"
+          data-mapping="pathname"
+          data-strict="0"
+          data-reactions-enabled="1"
+          data-emit-metadata="0"
+          data-input-position="top"
+          data-theme="preferred_color_scheme"
+          data-lang="ko"
+          data-loading="lazy"
+          crossorigin="anonymous"
+          async>
+  </script>
 
   <footer>
     © 2026 NewKingdom Studio · 뉴킹 (NewKing)<br>
