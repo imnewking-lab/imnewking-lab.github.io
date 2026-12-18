@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>오늘의 무료 스도쿠 · Free Daily Sudoku — NewKingdom Studio</title>
+<meta name="description" content="가입 없이 바로 푸는 오늘의 무료 스도쿠. 쉬움·보통·어려움 3단계, 하루 한 판. 뉴킹덤 스튜디오가 만든 인쇄용 스도쿠 책의 맛보기 퍼즐입니다.">
+<meta name="theme-color" content="#07100d">
+<link rel="canonical" href="https://imnewking-lab.github.io/play/">
+<meta property="og:title" content="오늘의 무료 스도쿠 · Free Daily Sudoku">
+<meta property="og:description" content="가입 없이 바로 푸는 오늘의 무료 스도쿠 — 쉬움·보통·어려움 3단계.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://imnewking-lab.github.io/play/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2307100d'/%3E%3Cpath d='M16 46V18h6l14 18V18h6v28h-6L22 28v18z' fill='%2334d399'/%3E%3C/svg%3E">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"오늘의 무료 스도쿠 (Free Daily Sudoku)","url":"https://imnewking-lab.github.io/play/","applicationCategory":"GameApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"NewKingdom Studio","url":"https://imnewking-lab.github.io/"}}
+</script>
+<style>
+  :root{
+    --bg:#07100d; --bg2:#0b1713; --card:rgba(255,255,255,.035);
+    --border:rgba(255,255,255,.09); --line:rgba(255,255,255,.13); --line-strong:rgba(255,255,255,.34);
+    --emerald:#10b981; --emerald-bright:#34d399; --gold:#e8c97a;
+    --text:#eaf3ef; --muted:#93a8a0; --bad:#f87171; --radius:16px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Apple SD Gothic Neo",Pretendard,"Noto Sans KR","Malgun Gothic",Roboto,Helvetica,Arial,sans-serif;
+    background:var(--bg); color:var(--text); line-height:1.55; min-height:100vh;
+    padding-bottom:24px;
+  }
+  body::before{
+    content:"";position:fixed;inset:-30% -20% auto -20%;height:70vh;pointer-events:none;z-index:0;
+    background:radial-gradient(ellipse 55% 45% at 50% 12%, rgba(16,185,129,.20), transparent 70%);
+  }
+  .wrap{position:relative;z-index:1;max-width:560px;margin:0 auto;padding:0 16px}
+  a{color:inherit;text-decoration:none}
+
+  /* top bar */
+  .top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 0 6px;font-size:12.5px;color:var(--muted)}
+  .top .brand{display:inline-flex;align-items:center;gap:8px;font-weight:700;color:var(--text);letter-spacing:.01em}
+  .top .brand .n{width:22px;height:22px;border-radius:7px;display:grid;place-items:center;background:rgba(52,211,153,.14);border:1px solid rgba(52,211,153,.32);color:var(--emerald-bright);font-size:11px;font-weight:800}
+  .top .store{border:1px solid rgba(232,201,122,.35);background:rgba(232,201,122,.09);color:var(--gold);padding:6px 11px;border-radius:999px;font-weight:650;white-space:nowrap}
+
+  /* intro */
+  .intro{text-align:center;padding:16px 0 12px}
+  .eyebrow{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--emerald-bright);font-weight:700}
+  h1{font-size:clamp(24px,7vw,32px);font-weight:800;letter-spacing:-.02em;margin-top:6px}
+  .intro .sub{color:var(--muted);font-size:13.5px;margin-top:6px}
+  .intro .sub b{color:var(--text);font-weight:650}
+
+  /* toolbar */
+  .toolbar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:12px 0 10px}
+  .levels{display:inline-flex;background:var(--card);border:1px solid var(--border);border-radius:999px;padding:3px;gap:2px}
+  .levels button{
+    border:0;background:transparent;color:var(--muted);font:inherit;font-size:12.5px;font-weight:650;
+    padding:7px 13px;border-radius:999px;cursor:pointer;transition:background .15s,color .15s;
+  }
+  .levels button[aria-selected="true"]{background:rgba(52,211,153,.16);color:var(--emerald-bright);box-shadow:inset 0 0 0 1px rgba(52,211,153,.32)}
+  .timer{display:inline-flex;align-items:center;gap:6px;font-variant-numeric:tabular-nums;font-size:13px;color:var(--muted);font-weight:650}
+  .timer svg{width:14px;height:14px;opacity:.8}
+
+  /* board */
+  .boardWrap{position:relative}
+  .board{
+    display:grid;grid-template-columns:repeat(9,1fr);grid-template-rows:repeat(9,1fr);gap:0;
+    background:#0a1512;border:2px solid var(--line-strong);border-radius:10px;overflow:hidden;
+    aspect-ratio:1;width:100%;touch-action:manipulation;user-select:none;
+  }
+  .cell{
+    position:relative;display:grid;place-items:center;min-width:0;min-height:0;
+    border-right:1px solid var(--line);border-bottom:1px solid var(--line);
+    font-size:clamp(17px,5.4vw,26px);font-weight:600;color:var(--emerald-bright);
+    cursor:pointer;transition:background .1s ease;font-variant-numeric:tabular-nums;
+  }
+  .cell.c2,.cell.c5{border-right:2px solid var(--line-strong)}
+  .cell.c8{border-right:0}
+  .cell.r2,.cell.r5{border-bottom:2px solid var(--line-strong)}
+  .cell.r8{border-bottom:0}
+  .cell.given{color:var(--text);font-weight:750}
+  .cell.peer{background:rgba(52,211,153,.055)}
+  .cell.same{background:rgba(52,211,153,.15)}
+  .cell.sel{background:rgba(52,211,153,.24);box-shadow:inset 0 0 0 2px var(--emerald-bright)}
+  .cell.bad{color:var(--bad);background:rgba(248,113,113,.16)}
+  .cell.bad.sel{box-shadow:inset 0 0 0 2px var(--bad)}
+  .cell.hinted{color:var(--gold)}
+  .cell .notes{position:absolute;inset:1px;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);font-size:clamp(6.5px,2.2vw,9.5px);font-weight:600;color:var(--muted);line-height:1;pointer-events:none}
+  .cell .notes span{display:grid;place-items:center;font-size:1em;line-height:1}
+  .cell.done{animation:pop .35s ease}
+  @keyframes pop{0%{transform:scale(.82)}60%{transform:scale(1.06)}100%{transform:scale(1)}}
+
+  /* win overlay */
+  .win{
+    position:absolute;inset:0;display:grid;place-items:center;text-align:center;
+    background:rgba(7,16,13,.93);border:1px solid rgba(52,211,153,.4);border-radius:10px;
+    padding:18px;animation:fade .3s ease;
+  }
+  @keyframes fade{from{opacity:0}to{opacity:1}}
+  .win[hidden]{display:none}
+  .win .big{font-size:26px;font-weight:800;letter-spacing:-.02em}
+  .win .big span{color:var(--emerald-bright)}
+  .win .t{font-size:14px;color:var(--muted);margin-top:8px;line-height:1.5}
+  .win .t b{color:var(--text)}
+  .win .btnrow{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:14px}
+  .win .go{display:inline-block;padding:10px 16px;border-radius:11px;font-size:13px;font-weight:750;border:1px solid rgba(52,211,153,.45);background:rgba(52,211,153,.14);color:var(--emerald-bright)}
+  .win .go.gold{border-color:rgba(232,201,122,.45);background:rgba(232,201,122,.13);color:var(--gold)}
+  .win .again{border:1px solid var(--border);background:transparent;color:var(--muted);font:inherit;font-size:12.5px;padding:9px 14px;border-radius:11px;cursor:pointer}
+
+  /* meta row */
+  .metaRow{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:9px 2px 0;font-size:12px;color:var(--muted);min-height:18px}
+  .metaRow .hint{color:var(--gold)}
+
+  /* number pad */
+  .pad{display:grid;grid-template-columns:repeat(9,1fr);gap:6px;margin-top:12px}
+  .pad button{
+    position:relative;font:inherit;font-size:clamp(16px,5vw,21px);font-weight:700;color:var(--text);
+    background:var(--card);border:1px solid var(--border);border-radius:11px;
+    aspect-ratio:1/1.08;display:grid;place-items:center;cursor:pointer;transition:background .12s,border-color .12s,transform .08s;
+  }
+  .pad button:active{transform:scale(.95)}
+  .pad button.on{border-color:rgba(52,211,153,.5);background:rgba(52,211,153,.15);color:var(--emerald-bright)}
+  .pad button .c{position:absolute;bottom:2px;right:5px;font-size:9.5px;color:var(--muted);font-weight:600}
+  .pad button.zero .c{color:rgba(147,168,160,.4)}
+  .pad button.erase{color:var(--muted);font-size:15px}
+
+  /* actions */
+  .actions{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-top:8px}
+  .actions button{
+    font:inherit;font-size:11.5px;font-weight:650;color:var(--muted);
+    background:transparent;border:1px solid var(--border);border-radius:10px;padding:9px 2px;cursor:pointer;
+    display:flex;flex-direction:column;align-items:center;gap:2px;transition:color .12s,border-color .12s,background .12s;
+  }
+  .actions button svg{width:15px;height:15px}
+  .actions button.on{color:var(--emerald-bright);border-color:rgba(52,211,153,.45);background:rgba(52,211,153,.1)}
+  .actions button:disabled{opacity:.35;cursor:default}
+
+  /* free sample pdf */
+  .sample{
+    display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px;
+    padding:10px 12px;border:1px dashed rgba(52,211,153,.35);border-radius:12px;
+    background:rgba(52,211,153,.05);font-size:12px;color:var(--muted);line-height:1.4;
+  }
+  .sample b{color:var(--text);font-weight:650;display:block;font-size:12.5px}
+  .sample a{
+    flex:0 0 auto;font-size:12px;font-weight:750;color:#04130d;background:var(--emerald-bright);
+    padding:8px 12px;border-radius:9px;white-space:nowrap;
+  }
+
+  /* cta */
+  .cta{margin:26px 0 0;padding:18px;border:1px solid rgba(232,201,122,.28);border-radius:var(--radius);background:linear-gradient(160deg,rgba(232,201,122,.1),rgba(255,255,255,.02))}
+  .cta h2{font-size:16px;font-weight:750;letter-spacing:-.01em}
+  .cta p{font-size:12.5px;color:var(--muted);margin-top:5px}
+  .cta .buy{display:grid;gap:8px;margin-top:12px}
+  .cta .buy a{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;border-radius:12px;border:1px solid var(--border);background:rgba(255,255,255,.03);font-size:13.5px;font-weight:660}
+  .cta .buy a .p{font-weight:800;white-space:nowrap}
+  .cta .buy a.best{border-color:rgba(52,211,153,.42);background:rgba(52,211,153,.1)}
+  .cta .buy a.best .p{color:var(--emerald-bright)}
+  .cta .buy a small{display:block;font-size:11px;color:var(--muted);font-weight:500;margin-top:1px}
+  .cta .fine{font-size:11px;color:var(--muted);margin-top:10px;line-height:1.5}
+
+  /* faq */
+  .faq{margin-top:22px;border-top:1px solid var(--border);padding-top:14px}
+  .faq h2{font-size:14px;font-weight:750;margin-bottom:8px}
+  .faq details{border-bottom:1px solid rgba(255,255,255,.06);padding:9px 0}
+  .faq summary{font-size:13px;font-weight:650;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:10px}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"+";color:var(--emerald-bright);font-weight:700}
+  .faq details[open] summary::after{content:"−"}
+  .faq p{font-size:12.5px;color:var(--muted);margin-top:6px}
+
+  footer{margin-top:26px;text-align:center;font-size:11.5px;color:var(--muted);line-height:1.7}
+  footer a{color:var(--emerald-bright)}
+
+  /* print header (screen hidden) */
+  .printHead{display:none}
+
+  @media (max-width:420px){
+    .top .store{font-size:11px;padding:5px 9px}
+    .top .brand{font-size:12px}
+  }
+  @media (max-width:380px){
+    .actions{grid-template-columns:repeat(3,1fr)}
+  }
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+  @media print{
+    @page{margin:14mm}
+    body{background:#fff;color:#000;padding:0}
+    body::before{display:none}
+    .top,.intro .eyebrow,.intro .sub,.toolbar,.pad,.actions,.metaRow,.sample,.cta,.faq,footer,.win{display:none!important}
+    .intro{padding:0 0 8px}
+    h1{font-size:18pt;color:#000}
+    .wrap{max-width:none;padding:0}
+    .printHead{display:block;font-size:10pt;color:#333;margin-bottom:6px}
+    .printHead b{font-size:11pt}
+    .board{width:150mm;height:150mm;margin:0 auto;border:2.4pt solid #000;border-radius:0;background:#fff}
+    .cell{border-right:.7pt solid #666;border-bottom:.7pt solid #666;color:#000;font-size:20pt;font-weight:600}
+    .cell.c2,.cell.c5{border-right:1.8pt solid #000}
+    .cell.r2,.cell.r5{border-bottom:1.8pt solid #000}
+    .cell.given{font-weight:800}
+    .cell.peer,.cell.same,.cell.sel{background:#fff!important;box-shadow:none!important}
+    .cell .notes{display:none}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="top">
+    <a class="brand" href="../"><span class="n">N</span>뉴킹덤 스튜디오</a>
+    <a class="store" href="https://newkingdom3.gumroad.com/l/daily-sudoku-vol-1-2-bundle" target="_blank" rel="noopener noreferrer">스도쿠 책 120퍼즐 · $7.99</a>
+  </div>
+
+  <section class="intro">
+    <div class="eyebrow">Daily Free Sudoku</div>
+    <h1>오늘의 무료 스도쿠</h1>
+    <p class="sub">가입 없이, 광고 없이, 하루 한 판. <b id="dateLabel"></b></p>
+  </section>
+
+  <div class="printHead"><b>NewKingdom Studio · 오늘의 무료 스도쿠</b><br><span id="printMeta"></span></div>
+
+  <section class="toolbar">
+    <div class="levels" role="tablist" aria-label="난이도">
+      <button role="tab" data-level="0" aria-selected="true">쉬움</button>
+      <button role="tab" data-level="1" aria-selected="false">보통</button>
+      <button role="tab" data-level="2" aria-selected="false">어려움</button>
+    </div>
+    <div class="timer">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7.5V12l3 2"/></svg>
+      <span id="timer">00:00</span>
+    </div>
+  </section>
+
+  <section class="boardWrap">
+    <div class="board" id="board" role="grid" aria-label="스도쿠 보드"></div>
+    <div class="win" id="win" hidden>
+      <div>
+        <div class="big">정답입니다 <span>✓</span></div>
+        <div class="t">이 퍼즐은 <b>무료</b>였습니다.<br>같은 방식으로 만든 <b>120문제</b>가 책에 들어 있습니다.</div>
+        <div class="btnrow">
+          <a class="go" href="https://newkingdom3.gumroad.com/l/daily-sudoku-vol-1-2-bundle" target="_blank" rel="noopener noreferrer">합본 $7.99 →</a>
+          <a class="go gold" href="https://newkingdom3.gumroad.com/l/daily-sudoku-vol-1" target="_blank" rel="noopener noreferrer">Vol.1 $4.99</a>
+          <button class="again" id="againBtn">한 판 더</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="metaRow">
+    <span class="hint" id="hintMsg"></span>
+    <span id="progress"></span>
+  </div>
+
+  <div class="pad" id="pad"></div>
+
+  <div class="actions">
+    <button id="notesBtn" type="button" aria-pressed="false" title="메모 (N)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16v4Z"/><path d="m14 6 4 4"/></svg>
+      메모
+    </button>
+    <button id="undoBtn" type="button" title="되돌리기 (Ctrl+Z)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5"/><path d="M4 9h9a6 6 0 0 1 0 12H8"/></svg>
+      되돌리기
+    </button>
+    <button id="hintBtn" type="button" title="힌트 (H)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9V15h7v-1.1A6 6 0 0 0 12 3Z"/></svg>
+      힌트
+    </button>
+    <button id="checkBtn" type="button" title="확인">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7"/></svg>
+      확인
+    </button>
+    <button id="printBtn" type="button" title="인쇄 (P)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M7 9V4h10v5"/><rect x="4" y="9" width="16" height="7" rx="2"/><path d="M7 16h10v4H7z"/></svg>
+      인쇄
+    </button>
+    <button id="newBtn" type="button" title="다른 퍼즐">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></svg>
+      다른 퍼즐
+    </button>
+  </div>
+
+  <div class="sample">
+    <span><b>인쇄용 샘플 3문제 (PDF)</b>쉬움·보통·어려움 한 문제씩 + 정답</span>
+    <a href="free-sudoku-sample.pdf" download>PDF 받기</a>
+  </div>
+
+  <section class="cta">
+    <h2>종이로 풀고 싶다면</h2>
+    <p>같은 방식으로 만든 인쇄용 스도쿠 책입니다. 한 페이지에 한 문제, 정답 전체 수록, 집 프린터로 바로 출력.</p>
+    <div class="buy">
+      <a class="best" href="https://newkingdom3.gumroad.com/l/daily-sudoku-vol-1-2-bundle" target="_blank" rel="noopener noreferrer">
+        <span>Vol.1 + Vol.2 합본<small>240문제 · PDF 2개 · 가장 저렴</small></span><span class="p">$7.99</span>
+      </a>
+      <a href="https://newkingdom3.gumroad.com/l/daily-sudoku-vol-1" target="_blank" rel="noopener noreferrer">
+        <span>Daily Sudoku Challenge Vol.1<small>120문제 · 96쪽 · 8.5×11in</small></span><span class="p">$4.99</span>
+      </a>
+      <a href="https://newkingdom3.gumroad.com/l/daily-sudoku-vol-2" target="_blank" rel="noopener noreferrer">
+        <span>Daily Sudoku Challenge Vol.2<small>120문제 · 난이도 한 단계 위</small></span><span class="p">$4.99</span>
+      </a>
+    </div>
+    <p class="fine">결제 즉시 PDF 다운로드 · 원하는 만큼 인쇄 가능 · <a href="https://newkingdom3.gumroad.com/" target="_blank" rel="noopener noreferrer" style="color:var(--emerald-bright)">스토어 전체 보기</a></p>
+  </section>
+
+  <section class="faq">
+    <h2>자주 묻는 것</h2>
+    <details><summary>이 퍼즐은 정말 무료인가요?</summary><p>네. 회원가입도, 결제도, 광고도 없습니다. 매일 자정(한국 시간)에 새 퍼즐로 바뀝니다.</p></details>
+    <details><summary>책과 같은 문제인가요?</summary><p>아니요. 책에 들어 있는 120문제와 겹치지 않게 따로 만든 맛보기 퍼즐입니다. 인쇄용 샘플 3문제는 PDF로도 받을 수 있습니다.</p></details>
+    <details><summary>인쇄해서 풀 수 있나요?</summary><p>보드 아래 <b>인쇄</b> 버튼을 누르면 종이에 맞게 크게 출력됩니다. 연필로 푸는 걸 좋아한다면 책이 더 편합니다.</p></details>
+    <details><summary>정답은 어디 있나요?</summary><p>힌트 버튼으로 한 칸씩 열 수 있고, 다 풀면 자동으로 채점됩니다.</p></details>
+  </section>
+
+  <footer>
+    © 2026 NewKingdom Studio · 뉴킹 (NewKing)<br>
+    <a href="../">공식 링크 허브</a> · <a href="https://newkingdom3.gumroad.com/" target="_blank" rel="noopener noreferrer">Gumroad 스토어</a>
+  </footer>
+</div>
+
+<script>
+/*==CORE-START==*/
+var PUZZLES = [{"d":0,"p":"540006730790050006860720050218000904000219000905000217080032091300040078054800023","s":"541986732792153846863724159218375964476219385935468217687532491329641578154897623"},{"d":0,"p":"017003600096040320040060159008054000005608900000720500653070090071080430009500270","s":"517293684896145327342867159968354712725618943134729568653472891271986435489531276"},{"d":0,"p":"050602740470930002020400930090000065500020008860000070085007010700054029042309050","s":"359682741476931582128475936297148365534726198861593274985267413713854629642319857"},{"d":0,"p":"105608000470910000200470900081350297000060000327089640006097004000041056000206109","s":"195628473478913562263475918681354297549762831327189645816597324932841756754236189"},{"d":0,"p":"987002006200385000051060000039410070608203904020079380000020160000796003700800249","s":"987142536246385791351967428539418672678253914124679385893524167412796853765831249"},{"d":0,"p":"070006214003500000068910703680090470700000001039040026304079180000008300896100040","s":"975386214413527698268914753681293475742865931539741826354679182127458369896132547"},{"d":0,"p":"257960000190000600004702950542010008070020040800070215029106800005000029000098567","s":"257961483198534672364782951542613798971825346836479215729156834685347129413298567"},{"d":0,"p":"030241800080006410021780030090607001000010000600802050040068320078100060009473080","s":"536241879987536412421789536893657241752314698614892753145968327378125964269473185"},{"d":0,"p":"304801050800095740900030080008500320250040079039008500090050008083460007020903405","s":"364871952812695743975234681748519326251346879639728514496157238583462197127983465"},{"d":0,"p":"040000010209000500301580004120805067908406201650102083800014305003000608090000070","s":"745263819289741536361589724124835967938476251657192483872614395513927648496358172"},{"d":0,"p":"600582340000000100050900780923008001060295030500100692095007010008000000076329004","s":"617582349849736125352914786923648571761295438584173692495867213238451967176329854"},{"d":0,"p":"307180000006307015082056900500600130023040790019002006001870340930204500000063201","s":"357189624496327815182456973574698132623541798819732456261875349938214567745963281"},{"d":0,"p":"700304209950001700010900654200000060600172008090000002426005090009400027107208006","s":"768354219954621783312987654273849165645172938891563472426735891589416327137298546"},{"d":0,"p":"801706950349208170005000004206100000970060018000009702400000600097604381038905207","s":"821746953349258176765391824256187439973462518184539762412873695597624381638915247"},{"d":0,"p":"037000040900203000000004732682510374750030019391067528529300000000705001070000250","s":"237158946946273185815694732682519374754832619391467528529381467463725891178946253"},{"d":0,"p":"301080040980704050240000800000860403408070906603092000009000065060109038050030104","s":"371985642986724351245316879597861423428573916613492587139248765764159238852637194"},{"d":0,"p":"800604500605182049000900810059000000402060107000000250047001000530847901008206004","s":"891634572675182349324975816159728463482563197763419258247391685536847921918256734"},{"d":0,"p":"000003060050200970007965024030507080510329046070604010920436800063002090040800000","s":"492173568156248973387965124634517289518329746279684315921436857863752491745891632"},{"d":0,"p":"530162700781905000060830010000091500900050006005780000070016080000309147003478052","s":"534162798781945263269837415328691574917254836645783921472516389856329147193478652"},{"d":0,"p":"000009056000470030708632190280004000406397805000100047092741503040086000870900000","s":"324819756169475238758632194287564319416397825935128647692741583543286971871953462"},{"d":0,"p":"815040900903000425046700180098106000000070000000504870067005310581000206009060758","s":"815342967973618425246759183798126534154873692632594871467285319581937246329461758"},{"d":0,"p":"401000307720043050630280041103004000902050103000900402210079035070460019506000704","s":"481596327729143856635287941163724598942658173857931462214879635378465219596312784"},{"d":0,"p":"007025130200093080065010729503000071000040000610000802196070540030950007052180900","s":"987625134241793685365418729523869471879241356614537892196372548438956217752184963"},{"d":0,"p":"400601027056830400001070860000000690605194702049000000072010500004083970910705006","s":"498651327756832419321479865137528694685194732249367158872916543564283971913745286"},{"d":0,"p":"031096000902047830004000900510078000023609180000210065008000400067920508000780690","s":"831596247952147836674832951516478329723659184489213765198365472367924518245781693"},{"d":0,"p":"023010870007005020008007396070062100284050967006970080841700200060500700059040610","s":"423619875697385421518427396975862134284153967136974582841736259362591748759248613"},{"d":0,"p":"040010600106020470837006250094830006000050000600074810015700962068040507009060040","s":"942517683156328479837496251594831726781652394623974815415783962268149537379265148"},{"d":0,"p":"014309000007261905200007061060780050082010690040036020920500006108624500000103270","s":"614359782837261945295847361369782154782415693541936827923578416178624539456193278"},{"d":0,"p":"072030050009760020604250709090816000280090013000372090108023907030081200020040380","s":"872139456359764128614258739493816572287495613561372894148523967736981245925647381"},{"d":0,"p":"001095700020860005530710290090400087000371000270009030042037059900028040008940100","s":"481295763729863415536714298193452687865371924274689531642137859917528346358946172"},{"d":1,"p":"300642000020000000069300050930004200140030095008100064080005430000000010000873009","s":"351642978827591643469387152935764281146238795278159364782915436593426817614873529"},{"d":1,"p":"040708002097000040003050000000901038385060914410805000000010200050000190200309060","s":"146798352597623841823154679762941538385267914419835726934516287658472193271389465"},{"d":1,"p":"002630048000000705009500000906380050850070092070052106000005200205000000390024500","s":"512637948638249715749518623926381457851476392473952186184765239265193874397824561"},{"d":1,"p":"009002000005071009016003700843200060000000000020006851008100420100950300000300100","s":"789642513235871649416593782843215967651789234927436851398167425162954378574328196"},{"d":1,"p":"060710800004000020030004097400070900070489050008020004350100080040000700001097060","s":"962715843714938526835264197426573918173489652598621374357146289649852731281397465"},{"d":1,"p":"730400000500000800180002000401053000095020710000190504000300087008000002000006031","s":"739468125542931876186572349471653298695824713823197564264315987318749652957286431"},{"d":1,"p":"600008157010205000030000062008750000700000006000082500490000030000509010571800009","s":"624398157917265348835417962268753491753941286149682573492176835386529714571834629"},{"d":1,"p":"001030000620000000807045060100080520952000438038050006010420805000000072000060300","s":"541632789623879154897145263164983527952716438738254916316427895485391672279568341"},{"d":1,"p":"000400000460700958073000002090370600000512000002068070100000840724006093000007000","s":"285491736461723958973685412598374621647512389312968574156239847724856193839147265"},{"d":1,"p":"000783960000090000400000080005007341784000659361900200090000003000050000043126000","s":"152783964678594132439612785925867341784231659361945278296478513817359426543126897"},{"d":1,"p":"000051000501600030240090601000100086025080710160004000702030068010002904000710000","s":"936251847581647239247893651379125486425986713168374592752439168813562974694718325"},{"d":1,"p":"009058604801040000000907028000001040003060200060500000670304000000070409204610800","s":"729158634831246795546937128952781346183469257467523981678394512315872469294615873"},{"d":1,"p":"050079014000004900040000006007000802800293007306000500200000070009700000780650040","s":"658379214172864953943125786497516832815293467326487591264938175539741628781652349"},{"d":1,"p":"050008000001900700008041600080009460046817320032600070007480500003005200000300080","s":"659728134421963758378541692785239461946817325132654879297486513863195247514372986"},{"d":1,"p":"003900040001836005000020008935000000100050009000000524700060000200743600060005400","s":"583971246421836795697524318935482167142657839876319524714268953259743681368195472"},{"d":1,"p":"080000005003650090000800003570010300040729060009060047200006000090075200100000080","s":"982341675413657892765892413576418329341729568829563147234986751698175234157234986"},{"d":1,"p":"806005070090018000020000050000107540007040300064203000050000020000860030070400108","s":"836925471495718263721634859382197546917546382564283917158379624249861735673452198"},{"d":1,"p":"100000080700083105000060040020071400036000750007630090070050000604790008080000009","s":"165247983742983165398165247829571436436829751517634892971358624654792318283416579"},{"d":1,"p":"000354700007000031500007624200800000760000012000002006832700005610000400009531000","s":"126354789947628531583917624251863947768495312394172856832746195615289473479531268"},{"d":1,"p":"050000006000496200097201300100900048400060003320005001008503610003714000500000030","s":"254378196831496275697251384176932548485167923329845761748523619963714852512689437"},{"d":1,"p":"003708200000100630406900000007094010900301002030670500000006901078009000009407300","s":"193768245782145639456923187267594813945381762831672594524836971378219456619457328"},{"d":1,"p":"040702050530000008000580000400070062210090074680050001000015000100000096060903010","s":"846732159531469728972581643493178562215396874687254931329615487154827396768943215"},{"d":1,"p":"025608340030049800000030090000700000004000700700006000040060000003410080056207430","s":"925678341631549872478132596312754968564891723789326154847963215293415687156287439"},{"d":1,"p":"090030070700005060680000931050700090300469002060008010431000086070100009020070040","s":"192836574743915268685247931854721693317469852269358417431592786576184329928673145"},{"d":1,"p":"000410290000006405409027600920000010000891000030000048002570309304200000076039000","s":"867415293213986475459327681928743516645891732731652948182574369394268157576139824"},{"d":1,"p":"800571000900020470030940000370000001048030720100000043000012080083060004000358002","s":"824571936961823475735946218379284561648135729152697843596412387283769154417358692"},{"d":1,"p":"004800090090006502520710000053600070000275000070003250000027081908300020040001300","s":"134852697897436512526719843253698174481275936679143258365927481918364725742581369"},{"d":1,"p":"000570003050060000036009070300984106080000040504731008010600280000090010900017000","s":"291578463457163892836429571372984156189256347564731928713645289648392715925817634"},{"d":1,"p":"105030060060000270080000000620008309070421050804300012000000090047000080030090106","s":"195237864463985271782146935621578349379421658854369712216853497947612583538794126"},{"d":1,"p":"706130090000007005105000700070001000802090603000300050007000109300900000080023506","s":"726135498498267315135849762573681924812594673649372851267458139354916287981723546"},{"d":2,"p":"200060005450001000001007390100000080003000100060000007014200900000400063800030001","s":"239864715457391826681527394142753689573689142968142537314276958795418263826935471"},{"d":2,"p":"000000900830006040006030800005210000080405060000073500043050600000100027002000000","s":"274581936839726145516934872465218793387495261921673584743852619658149327192367458"},{"d":2,"p":"100904000060050300700103000000000090001030600640000002000502004007010020000706008","s":"132964875869257341754183269578621493921435687643879152386592714497318526215746938"},{"d":2,"p":"050080060040000800000079500000750032003060000610004000008610005004007080020000090","s":"157482369942536817836179524489751632273968451615324978798613245564297183321845796"},{"d":2,"p":"010009000705004030400000800000300090023070060070006008006000009080400501000500000","s":"318259746765814932492637815651348297823975164974126358536781429289463571147592683"},{"d":2,"p":"000020654006014000008300010000003000600000007100500060050001900000700500487000000","s":"319827654526914783748356219872163495695248137134579862253481976961732548487695321"},{"d":2,"p":"500000003070800010900057080030005000750080029000900030000610002026000050400020006","s":"518492763274836915963157284639275841751384629842961537395618472126749358487523196"},{"d":2,"p":"009040000000109000854000006360050100040000060001092004200000391000205000000010500","s":"619548273723169458854723916367854129942371865581692734275486391198235647436917582"},{"d":2,"p":"670500030000003800000040009508000090100302000060000304300050000006200000290000045","s":"679528431415973826823146759538461297147392568962785314384659172756214983291837645"},{"d":2,"p":"000000900000309007080000340000010530006204800040090002069030010200801000003000000","s":"324187956651349287987526341792618534136254879548793162869432715275861493413975628"},{"d":2,"p":"943008000065004000000001300010900054300000008450006030007800000000700620000400873","s":"943278516165394782872651349716983254329547168458126937637812495584739621291465873"},{"d":2,"p":"061700905040005060009040300002000000900020008000000100005030400030400070407002650","s":"261783945743195862589246317872361594916524738354978126125637489638459271497812653"},{"d":2,"p":"020004100104080200000700004070300000301000500000009040200000000008040709003900010","s":"827694153164583297935712684476358921391426578582179346219837465658241739743965812"},{"d":2,"p":"005700900100000008009000041007000025080104000290000100900000800400005009001003600","s":"345781962162349578879256341617938425583124796294567183956412837438675219721893654"},{"d":2,"p":"040095000805070300600000008000609210000040000070208000500000001001020509000080040","s":"243895176815476392697312458458639217932147865176258934584963721361724589729581643"},{"d":2,"p":"040390250070800000000000009600007500020000010009200003700000000000002040086053070","s":"841396257975821634362574189638147592527639418419285763754918326193762845286453971"},{"d":2,"p":"000060300100504200000008460000800146800000005024009000000600000001205009003080000","s":"948762351176534298235918467359827146817346925624159783782693514461275839593481672"},{"d":2,"p":"420300900007000004056094000030046000005030000000820030000200160100000400000001082","s":"421358976897612354356794218739146825285937641614825739548279163162583497973461582"},{"d":2,"p":"010080300009600050502004009004000080000812000080000100700900208000005900001060030","s":"416589327879623451532174869154397682693812574287456193765931248328745916941268735"},{"d":2,"p":"010382000700900000026000000500004008807000205200700006000000680000007003000219000","s":"914382567785946321326571849563124978847693215291758436179435682452867193638219754"},{"d":2,"p":"050740080800000002300210400020400800500000003000007020000093007400000006010070090","s":"952746381841359672376218459729431865564982713138567924685193247497825136213674598"},{"d":2,"p":"000009600750206000010000005800000000139000268000000007500000010000302059002800000","s":"284159673753246981916783425827631594139574268645928137568497312471362859392815746"},{"d":2,"p":"000800030007050601040000009063002010001030800090700060400000070009020500020008000","s":"612879435987354621345261789563482917271936854894715362458193276139627548726548193"},{"d":2,"p":"000400500006090410000002080009000000320107064000003200090200000075060100601009000","s":"182436597736895412954712386519624738328157964467983251893241675275368149641579823"},{"d":2,"p":"030020058200370006005000200003007000000514080000800900001000800800032005750040060","s":"136429758298375146475681239683297514927514683514863927341756892869132475752948361"},{"d":2,"p":"290000005000940200000007640010003500900802006007500080089100000001035000500000061","s":"294361875756948213138257649812673594945812736367594182489126357671435928523789461"},{"d":2,"p":"610270040403000500007000000000930010300007006090068000000000600001000307060009025","s":"619275843423681579857493162576934218384127956192568734935742681241856397768319425"},{"d":2,"p":"400800720000040000020300004002000090094060130010000500500204010000080000068005009","s":"439856721187942365625371984852413697794568132316729548573294816941687253268135479"},{"d":2,"p":"000000000500900380080350460030070801050030070902010050043097000091005008000000000","s":"364728195517946382289351467436579821158632974972814653843297516791465238625183749"},{"d":2,"p":"000620400800005020020030000006200500900000801001006900000060070010700005008010000","s":"137628459894175326625934718386291547942357861571486932459862173213749685768513294"}];
+
+var PEERS = (function () {
+  var out = [], r, c, i, j, br, bc, seen, set, idx;
+  for (i = 0; i < 81; i++) {
+    r = Math.floor(i / 9); c = i % 9;
+    seen = {}; set = [];
+    function add(x) { if (x !== i && !seen[x]) { seen[x] = 1; set.push(x); } }
+    for (j = 0; j < 9; j++) { add(r * 9 + j); add(j * 9 + c); }
+    br = Math.floor(r / 3) * 3; bc = Math.floor(c / 3) * 3;
+    for (var a = br; a < br + 3; a++) {
+      for (var b = bc; b < bc + 3; b++) add(a * 9 + b);
+    }
+    set.sort(function (x, y) { return x - y; });
+    out.push(set);
+  }
+  return out;
+})();
+
+function parseGrid(str) {
+  var a = [];
+  for (var i = 0; i < 81; i++) a.push(parseInt(str.charAt(i), 10) || 0);
+  return a;
+}
+
+function conflicts(grid) {
+  var bad = new Array(81), i, k, seen;
+  for (i = 0; i < 81; i++) bad[i] = false;
+  for (i = 0; i < 81; i++) {
+    if (!grid[i]) continue;
+    seen = false;
+    for (k = 0; k < PEERS[i].length; k++) {
+      if (grid[PEERS[i][k]] === grid[i]) { bad[i] = true; bad[PEERS[i][k]] = true; seen = true; }
+    }
+    if (seen) bad[i] = true;
+  }
+  return bad;
+}
+
+function isComplete(grid) {
+  for (var i = 0; i < 81; i++) if (!grid[i]) return false;
+  return true;
+}
+
+function matchesSolution(grid, solution) {
+  for (var i = 0; i < 81; i++) {
+    if (grid[i] !== (parseInt(solution.charAt(i), 10) || 0)) return false;
+  }
+  return true;
+}
+
+function dayNumber(dateStr) {
+  var p = dateStr.split("-");
+  var ms = Date.UTC(parseInt(p[0], 10), parseInt(p[1], 10) - 1, parseInt(p[2], 10));
+  return Math.floor(ms / 86400000);
+}
+
+function poolFor(level) {
+  var out = [];
+  for (var i = 0; i < PUZZLES.length; i++) if (PUZZLES[i].d === level) out.push(PUZZLES[i]);
+  return out;
+}
+
+function puzzleFor(dateStr, level, offset) {
+  var pool = poolFor(level);
+  if (!pool.length) return null;
+  var off = offset || 0;
+  var idx = ((dayNumber(dateStr) + level * 7 + off) % pool.length + pool.length) % pool.length;
+  return pool[idx];
+}
+
+function fmtTime(sec) {
+  var s = Math.max(0, Math.floor(sec));
+  var h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60), r = s % 60;
+  var mm = (m < 10 ? "0" : "") + m, ss = (r < 10 ? "0" : "") + r;
+  return h ? h + ":" + mm + ":" + ss : mm + ":" + ss;
+}
+
+function todayStr(d) {
+  var dt = d || new Date();
+  var y = dt.getFullYear(), m = dt.getMonth() + 1, day = dt.getDate();
+  return y + "-" + (m < 10 ? "0" : "") + m + "-" + (day < 10 ? "0" : "") + day;
+}
+/*==CORE-END==*/
+
+(function () {
+  "use strict";
+
+  var LS_KEY = "nk_sudoku_v1";
+  var MAX_HINTS = 3;
+
+  var state = {
+    level: 0,
+    offset: 0,
+    dateStr: todayStr(),
+    puz: null,
+    grid: [],
+    solution: "",
+    notes: [],
+    hints: [],
+    sel: -1,
+    noteMode: false,
+    sec: 0,
+    tick: null,
+    history: [],
+    solved: false
+  };
+
+  var els = {};
+  var cells = [];
+
+  function readStore() {
+    try { return JSON.parse(localStorage.getItem(LS_KEY) || "{}"); } catch (e) { return {}; }
+  }
+  function writeStore(obj) {
+    try { localStorage.setItem(LS_KEY, JSON.stringify(obj)); } catch (e) {}
+  }
+  function save() {
+    var all = readStore();
+    var key = state.dateStr + "|" + state.level + "|" + state.offset;
+    if (!state.puz || state.solved) { delete all[key]; }
+    else {
+      all[key] = {
+        g: state.grid.join(""),
+        n: state.notes.map(function (s) { return s.join(""); }),
+        s: state.sec,
+        h: state.hints.slice()
+      };
+    }
+    writeStore(all);
+  }
+  function load() {
+    var all = readStore();
+    return all[state.dateStr + "|" + state.level + "|" + state.offset] || null;
+  }
+
+  function buildBoard() {
+    els.board.innerHTML = "";
+    cells = [];
+    for (var i = 0; i < 81; i++) {
+      var c = document.createElement("div");
+      var r = Math.floor(i / 9), col = i % 9;
+      c.className = "cell r" + r + " c" + col;
+      c.setAttribute("role", "gridcell");
+      c.dataset.i = String(i);
+      c.addEventListener("click", function (ev) { select(parseInt(ev.currentTarget.dataset.i, 10)); });
+      els.board.appendChild(c);
+      cells.push(c);
+    }
+  }
+
+  function buildPad() {
+    els.pad.innerHTML = "";
+    for (var n = 1; n <= 9; n++) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.dataset.n = String(n);
+      b.innerHTML = n + '<span class="c"></span>';
+      b.addEventListener("click", function (ev) { input(parseInt(ev.currentTarget.dataset.n, 10)); });
+      els.pad.appendChild(b);
+    }
+    var e = document.createElement("button");
+    e.type = "button";
+    e.className = "erase";
+    e.textContent = "⌫";
+    e.setAttribute("aria-label", "지우기");
+    e.addEventListener("click", function () { input(0); });
+    els.pad.appendChild(e);
+  }
+
+  function startTimer() {
+    stopTimer();
+    state.tick = setInterval(function () {
+      state.sec++;
+      els.timer.textContent = fmtTime(state.sec);
+      if (state.sec % 15 === 0) save();
+    }, 1000);
+  }
+  function stopTimer() { if (state.tick) { clearInterval(state.tick); state.tick = null; } }
+
+  function newPuzzle(keepOffset) {
+    if (!keepOffset) state.offset = 0;
+    var p = puzzleFor(state.dateStr, state.level, state.offset);
+    if (!p) return;
+    state.puz = p;
+    var base = parseGrid(p.p);
+    state.solution = p.s;
+    state.grid = base.slice();
+    state.notes = [];
+    for (var i = 0; i < 81; i++) state.notes.push([]);
+    state.hints = [];
+    state.history = [];
+    state.sel = -1;
+    state.solved = false;
+    state.sec = 0;
+    els.win.hidden = true;
+    els.hintMsg.textContent = "";
+    els.timer.textContent = "00:00";
+
+    var saved = load();
+    if (saved && saved.g && saved.g.length === 81) {
+      for (var k = 0; k < 81; k++) {
+        if (!base[k]) state.grid[k] = parseInt(saved.g.charAt(k), 10) || 0;
+      }
+      if (saved.n && saved.n.length === 81) {
+        for (var q = 0; q < 81; q++) {
+          var sN = saved.n[q] || "";
+          state.notes[q] = sN ? sN.split("").map(Number) : [];
+        }
+      }
+      state.sec = saved.s || 0;
+      if (saved.h && saved.h.length) state.hints = saved.h.slice();
+      els.timer.textContent = fmtTime(state.sec);
+      if (state.sec > 0) els.hintMsg.textContent = "이어서 풀고 있습니다";
+    }
+
+    document.getElementById("printMeta").textContent =
+      state.dateStr + " · " + levelName(state.level) + " · NewKingdom Studio";
+    render();
+    startTimer();
+  }
+
+  function levelName(l) { return ["쉬움 Easy", "보통 Medium", "어려움 Hard"][l]; }
+
+  function select(i) {
+    if (state.solved) return;
+    state.sel = i;
+    render();
+  }
+
+  function pushHistory(i, beforeVal, beforeNotes) {
+    state.history.push({ i: i, v: beforeVal, n: beforeNotes.slice() });
+    if (state.history.length > 200) state.history.shift();
+  }
+
+  function input(n) {
+    if (state.solved || state.sel < 0) return;
+    var i = state.sel;
+    if (state.puz.p.charAt(i) !== "0") return;  // given cell
+
+    if (state.noteMode && n > 0) {
+      pushHistory(i, state.grid[i], state.notes[i]);
+      var at = state.notes[i].indexOf(n);
+      if (at >= 0) state.notes[i].splice(at, 1); else state.notes[i].push(n);
+      if (state.grid[i]) state.grid[i] = 0;
+      render(); save(); return;
+    }
+
+    pushHistory(i, state.grid[i], state.notes[i]);
+    if (state.grid[i] === n) { state.grid[i] = 0; }
+    else {
+      state.grid[i] = n;
+      state.notes[i] = [];
+      if (n > 0) {
+        for (var k = 0; k < PEERS[i].length; k++) {
+          var p = PEERS[i][k];
+          var at2 = state.notes[p].indexOf(n);
+          if (at2 >= 0) state.notes[p].splice(at2, 1);
+        }
+      }
+    }
+    render(); save(); checkWin();
+  }
+
+  function undo() {
+    if (state.solved) return;
+    var h = state.history.pop();
+    if (!h) return;
+    state.grid[h.i] = h.v;
+    state.notes[h.i] = h.n.slice();
+    state.sel = h.i;
+    render(); save();
+  }
+
+  function hint() {
+    if (state.solved) return;
+    if (state.hints.length >= MAX_HINTS) {
+      els.hintMsg.textContent = "힌트를 모두 사용했습니다";
+      return;
+    }
+    var empties = [];
+    for (var i = 0; i < 81; i++) {
+      if (!state.grid[i] || state.grid[i] !== (parseInt(state.solution.charAt(i), 10) || 0)) empties.push(i);
+    }
+    if (!empties.length) return;
+    var pick = empties[Math.floor(Math.random() * empties.length)];
+    pushHistory(pick, state.grid[pick], state.notes[pick]);
+    state.grid[pick] = parseInt(state.solution.charAt(pick), 10);
+    state.notes[pick] = [];
+    state.hints.push(pick);
+    state.sel = pick;
+    els.hintMsg.textContent = "힌트 " + state.hints.length + "/" + MAX_HINTS;
+    render(); save(); checkWin();
+  }
+
+  function check() {
+    var bad = conflicts(state.grid);
+    var wrong = 0;
+    for (var i = 0; i < 81; i++) {
+      if (state.grid[i] && state.grid[i] !== (parseInt(state.solution.charAt(i), 10) || 0)) {
+        cells[i].classList.add("bad"); wrong++;
+      }
+    }
+    els.hintMsg.textContent = wrong ? wrong + "칸이 틀렸습니다" : "지금까지 모두 맞습니다";
+    setTimeout(render, 1600);
+  }
+
+  function checkWin() {
+    if (!isComplete(state.grid)) return;
+    if (!matchesSolution(state.grid, state.solution)) return;
+    state.solved = true;
+    stopTimer();
+    for (var i = 0; i < 81; i++) cells[i].classList.add("done");
+    els.win.hidden = false;
+    els.hintMsg.textContent = "완료 · " + fmtTime(state.sec) + (state.hints.length ? " · 힌트 " + state.hints.length : "");
+    save();
+  }
+
+  function render() {
+    var bad = conflicts(state.grid);
+    var selVal = state.sel >= 0 ? state.grid[state.sel] : 0;
+    var selR = state.sel >= 0 ? Math.floor(state.sel / 9) : -1;
+    var selC = state.sel >= 0 ? state.sel % 9 : -1;
+
+    for (var i = 0; i < 81; i++) {
+      var el = cells[i];
+      var v = state.grid[i];
+      var given = state.puz.p.charAt(i) !== "0";
+      var cls = "cell r" + Math.floor(i / 9) + " c" + (i % 9);
+      if (given) cls += " given";
+      if (state.hints.indexOf(i) >= 0) cls += " hinted";
+      if (bad[i]) cls += " bad";
+
+      if (state.sel >= 0 && i !== state.sel) {
+        var r = Math.floor(i / 9), c = i % 9;
+        if (r === selR || c === selC ||
+            (Math.floor(r / 3) === Math.floor(selR / 3) && Math.floor(c / 3) === Math.floor(selC / 3))) {
+          cls += " peer";
+        }
+        if (selVal && v === selVal) cls += " same";
+      }
+      if (i === state.sel) cls += " sel";
+
+      el.className = cls;
+
+      if (v) {
+        el.textContent = String(v);
+      } else if (state.notes[i] && state.notes[i].length) {
+        var html = '<div class="notes">';
+        for (var n = 1; n <= 9; n++) {
+          html += "<span>" + (state.notes[i].indexOf(n) >= 0 ? n : "") + "</span>";
+        }
+        el.innerHTML = html + "</div>";
+      } else {
+        el.textContent = "";
+      }
+      el.setAttribute("aria-label", "행 " + (Math.floor(i / 9) + 1) + " 열 " + (i % 9 + 1) + (v ? " 값 " + v : " 비어 있음"));
+    }
+
+    // pad remaining counts
+    var counts = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0];
+    for (var q = 0; q < 81; q++) if (state.grid[q]) counts[state.grid[q]]++;
+    var pbtns = els.pad.querySelectorAll("button[data-n]");
+    for (var b = 0; b < pbtns.length; b++) {
+      var num = parseInt(pbtns[b].dataset.n, 10);
+      var left = 9 - counts[num];
+      pbtns[b].querySelector(".c").textContent = left > 0 ? left : "";
+      pbtns[b].className = left > 0 ? "" : "zero";
+    }
+
+    var filled = 0;
+    for (var z = 0; z < 81; z++) if (state.grid[z]) filled++;
+    els.progress.textContent = filled + " / 81";
+    els.notesBtn.className = state.noteMode ? "on" : "";
+    els.notesBtn.setAttribute("aria-pressed", state.noteMode ? "true" : "false");
+    els.undoBtn.disabled = state.history.length === 0;
+    els.hintBtn.disabled = state.hints.length >= MAX_HINTS;
+    els.timer.textContent = fmtTime(state.sec);
+  }
+
+  function boot() {
+    els.board = document.getElementById("board");
+    els.pad = document.getElementById("pad");
+    els.timer = document.getElementById("timer");
+    els.progress = document.getElementById("progress");
+    els.hintMsg = document.getElementById("hintMsg");
+    els.win = document.getElementById("win");
+    els.notesBtn = document.getElementById("notesBtn");
+    els.undoBtn = document.getElementById("undoBtn");
+    els.hintBtn = document.getElementById("hintBtn");
+
+    var d = new Date();
+    var days = ["일", "월", "화", "수", "목", "금", "토"];
+    document.getElementById("dateLabel").textContent =
+      (d.getMonth() + 1) + "월 " + d.getDate() + "일 " + days[d.getDay()] + "요일";
+
+    buildBoard();
+    buildPad();
+    newPuzzle();
+
+    var tabs = document.querySelectorAll(".levels button");
+    for (var t = 0; t < tabs.length; t++) {
+      tabs[t].addEventListener("click", function (ev) {
+        var lv = parseInt(ev.currentTarget.dataset.level, 10);
+        for (var k = 0; k < tabs.length; k++) tabs[k].setAttribute("aria-selected", k === lv ? "true" : "false");
+        state.level = lv;
+        state.offset = 0;
+        newPuzzle();
+      });
+    }
+
+    els.notesBtn.addEventListener("click", function () { state.noteMode = !state.noteMode; render(); });
+    els.undoBtn.addEventListener("click", undo);
+    els.hintBtn.addEventListener("click", hint);
+    document.getElementById("checkBtn").addEventListener("click", check);
+    document.getElementById("printBtn").addEventListener("click", function () { window.print(); });
+    document.getElementById("newBtn").addEventListener("click", function () {
+      state.offset += 1;
+      newPuzzle(true);
+      els.hintMsg.textContent = "다른 퍼즐로 바꿨습니다";
+    });
+    document.getElementById("againBtn").addEventListener("click", function () {
+      state.offset += 1;
+      newPuzzle(true);
+    });
+
+    document.addEventListener("keydown", function (ev) {
+      if (ev.key >= "1" && ev.key <= "9") { input(parseInt(ev.key, 10)); ev.preventDefault(); return; }
+      if (ev.key === "Backspace" || ev.key === "Delete" || ev.key === "0") { input(0); ev.preventDefault(); return; }
+      if (ev.key === "n" || ev.key === "N") { state.noteMode = !state.noteMode; render(); return; }
+      if (ev.key === "h" || ev.key === "H") { hint(); return; }
+      if (ev.key === "p" || ev.key === "P") { window.print(); return; }
+      if (ev.key === "Escape") { state.sel = -1; render(); return; }
+      if ((ev.ctrlKey || ev.metaKey) && (ev.key === "z" || ev.key === "Z")) { undo(); ev.preventDefault(); return; }
+      if (state.sel < 0) return;
+      var r = Math.floor(state.sel / 9), c = state.sel % 9, moved = true;
+      if (ev.key === "ArrowUp") r = Math.max(0, r - 1);
+      else if (ev.key === "ArrowDown") r = Math.min(8, r + 1);
+      else if (ev.key === "ArrowLeft") c = Math.max(0, c - 1);
+      else if (ev.key === "ArrowRight") c = Math.min(8, c + 1);
+      else moved = false;
+      if (moved) { state.sel = r * 9 + c; render(); ev.preventDefault(); }
+    });
+
+    window.addEventListener("beforeunload", save);
+    document.addEventListener("visibilitychange", function () {
+      if (document.hidden) save();
+    });
+  }
+
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
+  else boot();
+})();
+</script>
+</body>
+</html>
