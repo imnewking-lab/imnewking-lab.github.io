@@ -30,3 +30,12 @@ A single-file static site (`index.html`, inline CSS, no build step, no external 
 
 GitHub Pages is served from the `main` branch root (`/`).
 Updates: edit `index.html`, commit, and push to `main`.
+
+## Comments (Giscus)
+
+Both `index.html` (home) and `play/index.html` (Free Daily Sudoku) embed [giscus](https://giscus.app) at the bottom, backed by GitHub Discussions in this repository (category **Announcements**, `DIC_kwDOWX9m_s4DNw_e`).
+
+- Mapping: `pathname` — home page → discussion titled `/`, sudoku page → `/play/`.
+- The giscus bot creates the discussion automatically the first time someone leaves a comment or reaction.
+- Read and reply to comments on GitHub: https://github.com/imnewking-lab/imnewking-lab.github.io/discussions
+- Theme: `transparent_dark` (site is always dark; `preferred_color_scheme` made the widget text unreadable in light-mode browsers).
