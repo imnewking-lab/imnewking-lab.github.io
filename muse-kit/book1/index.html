@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Muse Kit · Cheese &amp; Mint: The Starlight Wood — Book 1</title>
+<meta name="description" content="뮤즈 AI 전달용 킷 — 《치즈 & 민트의 별빛 숲》 1권 Cheese & Mint: The Starlight Wood — Book 1: The Night the Starlight Hid. 표지·장면 일러스트·캐릭터·줄거리(한/영)·해시태그·복붙용 프롬프트.">
+<meta name="theme-color" content="#07100d">
+<meta property="og:title" content="Muse Kit · Cheese & Mint: The Starlight Wood — Book 1">
+<meta property="og:description" content="《치즈 & 민트의 별빛 숲》 1권 — 뮤즈 AI용 그림·줄거리·해시태그·프롬프트 킷">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://imnewking-lab.github.io/muse-kit/book1/">
+<meta property="og:image" content="https://imnewking-lab.github.io/muse-kit/book1/assets/cover.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2307100d'/%3E%3Cpath d='M32 8l7 16 17 2-12 11 3 17-15-8-15 8 3-17L8 26l17-2z' fill='%23e8c97a'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../../assets/design-system.css">
+<style>
+  :root{ --mk-night:#0b1224; --mk-indigo:#141f3d; --mk-star:#e8c97a; }
+  body::before{
+    background:
+      radial-gradient(55% 45% at 50% 12%, rgba(52,211,153,.16), transparent 70%),
+      radial-gradient(38% 30% at 84% 6%, rgba(232,201,122,.12), transparent 70%),
+      radial-gradient(40% 32% at 10% 30%, rgba(70,110,200,.14), transparent 70%);
+  }
+  main{position:relative;z-index:1}
+  .wrap{max-width:var(--nk-maxw);margin:0 auto;padding:0 var(--nk-gutter)}
+  .topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:20px 0 0;flex-wrap:wrap}
+  .topbar .brand{display:inline-flex;align-items:center;gap:10px;font-weight:800;letter-spacing:-.01em}
+  .topbar .brand svg{width:26px;height:26px}
+  .topbar .brand small{font-weight:600;color:var(--nk-ink-subtle);letter-spacing:.08em;font-size:11px}
+  .topbar a.back{font-size:var(--nk-fs-caption);color:var(--nk-ink-subtle);text-decoration:none;border:1px solid var(--nk-hairline);border-radius:999px;padding:6px 12px}
+  .topbar a.back:hover{color:var(--nk-accent-bright);border-color:var(--nk-hairline-accent)}
+
+  .hero{display:grid;grid-template-columns:1.08fr .92fr;gap:36px;align-items:center;padding:40px 0 18px}
+  .hero .eyebrow{font-size:11px;letter-spacing:.14em;font-weight:700;color:var(--nk-gold);text-transform:uppercase}
+  .hero h1{margin-top:14px;font-size:clamp(2rem,5.4vw,3.1rem);line-height:1.04;letter-spacing:-.03em;font-weight:800}
+  .hero h1 .sub{display:block;margin-top:10px;font-size:clamp(1rem,2.6vw,1.35rem);font-weight:600;color:var(--nk-accent-bright);letter-spacing:.01em;line-height:1.3}
+  .hero .kr{margin-top:14px;color:var(--nk-ink-muted);font-size:clamp(.95rem,2.4vw,1.05rem);line-height:1.65}
+  .hero .kr b{color:var(--nk-ink)}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+  .hero .cover{margin:0;border-radius:18px;overflow:hidden;border:1px solid var(--nk-hairline-gold);box-shadow:0 24px 60px rgba(0,0,0,.55),0 0 0 1px rgba(232,201,122,.15) inset;background:#0a1020}
+  .hero .cover img{display:block;width:100%;height:auto}
+  .hero .cover figcaption{padding:10px 14px;font-size:var(--nk-fs-caption);color:var(--nk-ink-subtle);border-top:1px solid var(--nk-hairline)}
+
+  section{padding:34px 0 6px}
+  .sec-head{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+  .sec-head h2{font-size:var(--nk-fs-h2);font-weight:700;letter-spacing:-.01em}
+  .sec-head .n{font-size:11px;font-weight:700;letter-spacing:.14em;color:var(--nk-gold)}
+  .sec-head p{flex-basis:100%;color:var(--nk-ink-subtle);font-size:var(--nk-fs-small);margin:0}
+  .lead{color:var(--nk-ink-muted);font-size:var(--nk-fs-body);line-height:1.75}
+
+  /* quick ask */
+  .ask{border:1px solid var(--nk-hairline-gold);background:linear-gradient(160deg, rgba(232,201,122,.10), rgba(13,28,23,.85));border-radius:16px;padding:18px 20px;margin-top:26px}
+  .ask h3{font-size:var(--nk-fs-h3);margin:0 0 6px}
+  .ask p{color:var(--nk-ink-muted);font-size:var(--nk-fs-small);margin:0 0 12px}
+
+  /* copy blocks */
+  .prompt{position:relative;background:var(--nk-surface-1);border:1px solid var(--nk-hairline);border-radius:12px;padding:14px 16px;margin:0 0 12px}
+  .prompt .ph{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}
+  .prompt .ph b{font-size:var(--nk-fs-small);color:var(--nk-gold);letter-spacing:.02em}
+  .prompt pre{margin:0;white-space:pre-wrap;word-break:break-word;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Noto Sans KR",monospace;font-size:13px;line-height:1.65;color:var(--nk-ink)}
+  .copy{flex:0 0 auto;cursor:pointer;border:1px solid var(--nk-hairline-accent);background:var(--nk-accent-soft);color:var(--nk-accent-bright);border-radius:8px;font-size:12px;font-weight:700;padding:6px 10px;line-height:1;font-family:inherit}
+  .copy:hover{background:var(--nk-accent-soft-2)}
+  .copy.done{background:var(--nk-accent);color:var(--nk-accent-ink);border-color:transparent}
+
+  /* characters */
+  .chars{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  .char{background:var(--nk-surface-1);border:1px solid var(--nk-hairline);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:10px}
+  .char .thumb{background:radial-gradient(120% 100% at 50% 0%, #172a44, #0a1527);border-radius:10px;display:grid;place-items:center;height:210px;overflow:hidden}
+  .char .thumb img{max-width:100%;max-height:100%;object-fit:contain;display:block}
+  .char .thumb img.fill{width:100%;height:100%;object-fit:cover}
+  .char h3{font-size:var(--nk-fs-h3);margin:0}
+  .char h3 span{font-size:12px;font-weight:600;color:var(--nk-ink-subtle);margin-left:6px}
+  .char p{margin:0;font-size:var(--nk-fs-small);color:var(--nk-ink-muted);line-height:1.6}
+  .char .tags{font-size:11px;color:var(--nk-accent);letter-spacing:.02em}
+  .sheet{margin:14px 0 0;border-radius:14px;overflow:hidden;border:1px solid var(--nk-hairline)}
+  .sheet img{display:block;width:100%;height:auto}
+  .sheet figcaption{padding:10px 14px;font-size:var(--nk-fs-caption);color:var(--nk-ink-subtle);background:var(--nk-surface-1);border-top:1px solid var(--nk-hairline)}
+
+  /* gallery */
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
+  .grid figure{margin:0;background:var(--nk-surface-1);border:1px solid var(--nk-hairline);border-radius:12px;overflow:hidden}
+  .grid img{display:block;width:100%;height:auto;aspect-ratio:1/1;object-fit:cover}
+  .grid figcaption{padding:8px 10px 10px;font-size:12px;line-height:1.5;color:var(--nk-ink-muted)}
+  .grid figcaption b{display:block;color:var(--nk-gold);font-size:11px;letter-spacing:.06em;margin-bottom:2px}
+
+  /* two-col story */
+  .story{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .story .box{background:var(--nk-surface-1);border:1px solid var(--nk-hairline);border-radius:14px;padding:16px 18px}
+  .story h3{font-size:var(--nk-fs-card);margin:0 0 8px;color:var(--nk-gold)}
+  .story p{margin:0 0 10px;color:var(--nk-ink-muted);font-size:var(--nk-fs-small);line-height:1.75}
+  .story p:last-child{margin-bottom:0}
+
+  /* facts */
+  table.facts{width:100%;border-collapse:collapse;font-size:var(--nk-fs-small)}
+  table.facts th,table.facts td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--nk-hairline);vertical-align:top}
+  table.facts th{width:120px;color:var(--nk-ink-subtle);font-weight:600}
+  table.facts td{color:var(--nk-ink-muted)}
+
+  /* hashtags */
+  .tags-wrap{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+  .tag{border:1px solid var(--nk-hairline-accent);background:var(--nk-accent-soft);color:var(--nk-accent-bright);border-radius:999px;padding:4px 10px;font-size:12px;font-weight:600}
+
+  /* teaser */
+  .teaser{display:grid;grid-template-columns:220px 1fr;gap:18px;align-items:start;background:var(--nk-surface-1);border:1px solid var(--nk-hairline);border-radius:14px;padding:14px}
+  .teaser video{width:100%;border-radius:10px;display:block;background:#000}
+  .teaser h3{margin:0 0 6px;font-size:var(--nk-fs-h3)}
+  .teaser p{margin:0 0 8px;font-size:var(--nk-fs-small);color:var(--nk-ink-muted);line-height:1.65}
+  .teaser a{color:var(--nk-accent-bright);font-size:12px;word-break:break-all}
+
+  /* url list */
+  .urls{background:var(--nk-surface-1);border:1px solid var(--nk-hairline);border-radius:12px;padding:12px 16px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11.5px;line-height:1.9;color:var(--nk-ink-muted);overflow-wrap:anywhere}
+  .urls a{color:var(--nk-accent-bright);text-decoration:none}
+  .urls a:hover{text-decoration:underline}
+
+  footer{margin-top:44px;padding:26px 0 46px;border-top:1px solid var(--nk-hairline);color:var(--nk-ink-subtle);font-size:12px;position:relative;z-index:1}
+  footer .wrap{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+
+  @media (max-width:760px){
+    .hero{grid-template-columns:1fr;gap:22px}
+    .chars{grid-template-columns:1fr}
+    .story{grid-template-columns:1fr}
+    .teaser{grid-template-columns:1fr}
+    .teaser video{max-width:260px;margin:0 auto}
+  }
+</style>
+</head>
+<body>
+<main>
+<div class="wrap">
+
+  <div class="topbar">
+    <span class="brand">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#0d1c17"/><path d="M32 8l7 16 17 2-12 11 3 17-15-8-15 8 3-17L8 26l17-2z" fill="#e8c97a"/></svg>
+      뉴킹덤 스튜디오 <small>MUSE AI KIT · BOOK 01</small>
+    </span>
+    <a class="back" href="../../">← 공식 사이트</a>
+  </div>
+
+  <!-- ======== HERO ======== -->
+  <header class="hero">
+    <div>
+      <div class="eyebrow">Muse AI Kit · Starlight Wood Series #1</div>
+      <h1>Cheese &amp; Mint:<br>The Starlight Wood
+        <span class="sub">Book 1: The Night the Starlight Hid</span>
+      </h1>
+      <p class="kr"><b>《치즈 &amp; 민트의 별빛 숲》 1권</b> — 《치즈와 민트의 잃어버린 별빛》.<br>
+        별빛 숲의 첫 겨울 밤, 작은 별 하나가 치즈의 앞발에 <b>톡</b>. 3~7세를 위한 수채·색연필 취침 동화.</p>
+      <div class="chips">
+        <span class="nk-chip nk-chip--gold"><span class="dot"></span>그림책 · Picture Book</span>
+        <span class="nk-chip"><span class="dot"></span>Ages 3–7</span>
+        <span class="nk-chip"><span class="dot"></span>24 pages · 8.5 × 8.5 in</span>
+        <span class="nk-chip"><span class="dot"></span>English</span>
+        <span class="nk-chip nk-chip--accent"><span class="dot"></span>Google Play 북스</span>
+      </div>
+      <div class="chips">
+        <span class="nk-chip"><span class="dot"></span>Author · Chae Ho Ju</span>
+        <span class="nk-chip"><span class="dot"></span>Publisher · AI아르케</span>
+        <span class="nk-chip"><span class="dot"></span>Written &amp; Illustrated with AI</span>
+      </div>
+    </div>
+    <figure class="cover">
+      <img src="assets/cover.jpg" width="900" height="900" alt="Cheese & Mint: The Starlight Wood — Book 1: The Night the Starlight Hid 표지">
+      <figcaption>표지 — Cheese &amp; Mint: The Starlight Wood / Book 1: The Night the Starlight Hid</figcaption>
+    </figure>
+  </header>
+
+  <!-- ======== QUICK ASK ======== -->
+  <div class="ask">
+    <h3>① 뮤즈 AI에게 이 링크와 함께 붙여넣는 한 줄</h3>
+    <p>링크: <b>https://imnewking-lab.github.io/muse-kit/book1/</b></p>
+    <div class="prompt">
+      <div class="ph"><b>뮤즈 AI 한 줄 명령 (복붙용)</b><button class="copy" data-target="#p-ask">복사</button></div>
+      <pre id="p-ask">아래 링크는 우리 《치즈 &amp; 민트의 별빛 숲》 시리즈 1권 뮤즈 킷이야. https://imnewking-lab.github.io/muse-kit/book1/
+이 페이지의 표지·장면 그림과 캐릭터 설명, 줄거리, 해시태그를 읽고
+1) 인스타 카드뉴스 5장(첫 장 후킹 문구 포함),
+2) 스레드 짧은 글 2개,
+3) 릴스 15초 대본(한국어 내레이션 + 자막)을 만들어 줘.
+그림은 페이지에 있는 이미지 링크를 그대로 써 줘. 카드뉴스 첫 장은 "한밤중, 별 하나가 고양이 앞발에 내려앉았다"로 시작하고, 톤은 다정하고 잔잔한 취침 동화 느낌으로. 마지막 장에는 "Cheese &amp; Mint: The Starlight Wood — Book 1: The Night the Starlight Hid · Ages 3–7 · Google Play 북스"를 넣어 줘.</pre>
+    </div>
+  </div>
+
+  <!-- ======== STORY ======== -->
+  <section id="story">
+    <div class="sec-head"><span class="n">01</span><h2>줄거리 — 한/영 Synopsis</h2></div>
+    <div class="story">
+      <div class="box">
+        <h3>한국어 줄거리</h3>
+        <p>별빛 숲의 첫 겨울 밤. 하늘에서 작은 별 하나가 “톡” 하고 떨어져 치즈의 앞발에 내려앉는다. 기쁨에 달처럼 통통해진 민트, 등불을 든 길잡이 여우 핍이 나타나 말한다. “하늘은 가장 높은 언덕 위에서 시작돼. 따라와!”</p>
+        <p>셋은 반딧불이 길을 밝히는 숲길, 속삭이는 개울의 징검다리, 현명한 부엉이의 가르침, 황금빛 발자국을 따라 언덕 꼭대기로 오른다. 치즈가 별을 하늘로 높이 놓아주자 별은 제자리를 찾아 반짝이고, 셋은 달을 등불 삼아 집으로 돌아와 나란히 잠든다.</p>
+        <p><b>한 줄 소개</b> — “별 하나가 고양이 앞발에 내려앉은 밤, 작은 용기와 포근한 우정에 관한 잔잔한 취침 동화.”</p>
+      </div>
+      <div class="box">
+        <h3>English Synopsis</h3>
+        <p>On the very first night of winter in the Starlight Wood, a tiny star slips from the sky and lands — plop! — right on Cheese’s paw. Mint puffs up round with joy, and Pip the little fox arrives with his lantern: “The sky begins on the tallest hill. Follow me!”</p>
+        <p>Past fireflies, a giggling brook, a wise old owl, and a trail of golden footprints, the three friends climb to the hilltop. Cheese lifts the star up into the night — and the sky shines one little light brighter.</p>
+        <p><b>Logline</b> — A soft, rhythmic bedtime story about small courage, cozy friendship, and finding your way home. Ages 3–7.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======== CHARACTERS ======== -->
+  <section id="characters">
+    <div class="sec-head"><span class="n">02</span><h2>캐릭터 — Cheese · Mint · Pip</h2>
+      <p>그림을 새로 만들거나 편집할 때는 아래 캐릭터 설명을 프롬프트에 그대로 넣어 주세요. (동화책 화풍 = 수채·색연필 밤 장면 / 스티커·굿즈 화풍 = 굵은 외곽선 평면 파스텔)</p>
+    </div>
+    <div class="chars">
+      <article class="char">
+        <div class="thumb"><img src="assets/cheese.png" width="360" height="360" alt="치즈 캐릭터 (스티커 원본)"></div>
+        <h3>치즈 <span>Cheese</span></h3>
+        <p>느긋한 크림색 아기 고양이. 연갈색 줄무늬(이마·귀·꼬리), 분홍 귀 안쪽과 발바닥, 동그란 갈색 눈, 짧고 끝이 말린 줄무늬 꼬리. 간식과 낮잠을 좋아하고, 칭찬받으면 앞발을 들어 발바닥 인사.</p>
+        <div class="tags">cream kitten · tabby stripes · pink paw pads</div>
+      </article>
+      <article class="char">
+        <div class="thumb"><img src="assets/mint.png" width="360" height="360" alt="민트 캐릭터 (스티커 원본)"></div>
+        <h3>민트 <span>Mint</span></h3>
+        <p>머리·몸 구분 없는 민트색 물방울 슬라임. 감정이 몸 모양으로 드러나 —— 기쁘면 통통, 졸리면 아래로 퍼져 납작. 작은 팔·발, 진한 청록 외곽선, 반짝이는 큰 눈, 광택 하이라이트.</p>
+        <div class="tags">mint-green slime · teal outline · puffs up / melts flat</div>
+      </article>
+      <article class="char">
+        <div class="thumb"><img class="fill" src="assets/scene05.jpg" width="720" height="720" alt="핍 (별빛 숲의 길잡이 여우)"></div>
+        <h3>핍 <span>Pip</span></h3>
+        <p>별빛 숲의 길잡이 아기 여우. 주황빛 털, 흰 가슴, 청록 니트 목도리, 작은 놋 등불. 《Pip and the Lost Starlight》에서 이어지는 조연.</p>
+        <div class="tags">little fox · teal scarf · brass lantern</div>
+      </article>
+    </div>
+    <figure class="sheet">
+      <img src="assets/characters_storybook.jpg" width="900" height="562" alt="치즈와 민트 수채화 캐릭터 레퍼런스 시트">
+      <figcaption>동화책 화풍 캐릭터 레퍼런스 — 치즈(왼쪽) · 민트(오른쪽). 영문 프롬프트는 아래 05번에 있습니다.</figcaption>
+    </figure>
+  </section>
+
+  <!-- ======== SCENES ======== -->
+  <section id="scenes">
+    <div class="sec-head"><span class="n">03</span><h2>장면 일러스트 11컷 (텍스트 없는 원화)</h2>
+      <p>본문 24쪽의 장면 순서 그대로. 각 이미지 주소는 페이지 맨 아래 <a href="#urls" style="color:var(--nk-accent-bright)">이미지 주소</a>에 있습니다.</p>
+    </div>
+    <div class="grid">
+      <figure><img src="assets/scene01.jpg" width="720" height="720" loading="lazy" alt="장면 1 — 별이 치즈의 앞발에 톡"><figcaption><b>SCENE 01</b>별이 치즈의 앞발에 톡. “너 따뜻하다.”</figcaption></figure>
+      <figure><img src="assets/scene02.jpg" width="720" height="720" loading="lazy" alt="장면 2 — 민트가 달처럼 통통, 등불을 든 핍 등장"><figcaption><b>SCENE 02</b>민트는 달처럼 통통. 도토리 모자에 별을 담고, 등불 든 핍이 나타난다.</figcaption></figure>
+      <figure><img src="assets/scene03.jpg" width="720" height="720" loading="lazy" alt="장면 3 — 반딧불이와 졸려서 납작해진 민트"><figcaption><b>SCENE 03</b>반딧불이 길을 밝히고, 졸린 민트는 납작.</figcaption></figure>
+      <figure><img src="assets/scene04.jpg" width="720" height="720" loading="lazy" alt="장면 4 — 속삭이는 개울의 징검다리"><figcaption><b>SCENE 04</b>“왼발, 오른발, 하나—둘—셋!” 속삭이는 개울의 징검다리.</figcaption></figure>
+      <figure><img src="assets/scene05.jpg" width="720" height="720" loading="lazy" alt="장면 5 — 현명한 부엉이"><figcaption><b>SCENE 05</b>현명한 부엉이: “하늘은 가장 높은 언덕 위에서 시작된단다.”</figcaption></figure>
+      <figure><img src="assets/scene06.jpg" width="720" height="720" loading="lazy" alt="장면 6 — 황금 발자국을 따라 언덕을 올라간다"><figcaption><b>SCENE 06</b>은빛 바위와 잠든 소나무를 지나, 황금 발자국을 따라 언덕 위로.</figcaption></figure>
+      <figure><img src="assets/scene07.jpg" width="720" height="720" loading="lazy" alt="장면 7 — 언덕 꼭대기, 별을 하늘로 놓아준다"><figcaption><b>SCENE 07</b>언덕 꼭대기, “가렴. 네 하늘이 기다려.” 별이 하늘로 떠오른다.</figcaption></figure>
+      <figure><img src="assets/scene08.jpg" width="720" height="720" loading="lazy" alt="장면 8 — 별이 제자를 찾다"><figcaption><b>SCENE 08</b>별이 제자리를 찾아 반짝. “잘 자, 별빛 탐험가들.”</figcaption></figure>
+      <figure><img src="assets/scene09.jpg" width="720" height="720" loading="lazy" alt="장면 9 — 셋이 나란히 앉아 별을 올려다본다"><figcaption><b>SCENE 09</b>셋이 나란히 앉아 별에게 손을 흔든다. 민트는 동그랗게 통통.</figcaption></figure>
+      <figure><img src="assets/scene10.jpg" width="720" height="720" loading="lazy" alt="장면 10 — 달을 등불 삼아 집으로"><figcaption><b>SCENE 10</b>“잘 자, 부엉이. 잘 자, 개울.” 달을 등불 삼아 집으로.</figcaption></figure>
+      <figure><img src="assets/scene11.jpg" width="720" height="720" loading="lazy" alt="장면 11 — 치즈의 작은 집에서 셋이 나란히 잠든다"><figcaption><b>SCENE 11</b>치즈의 작은 집, 셋은 나란히 잠든다. 창밖엔 그 별이 반짝.</figcaption></figure>
+    </div>
+  </section>
+
+  <!-- ======== FACTS ======== -->
+  <section id="facts">
+    <div class="sec-head"><span class="n">04</span><h2>책 정보 — Book Facts</h2></div>
+    <div class="story" style="grid-template-columns:1.1fr .9fr">
+      <div class="box" style="padding:8px 14px">
+        <table class="facts">
+          <tr><th>Title</th><td>Cheese &amp; Mint: The Starlight Wood</td></tr>
+          <tr><th>Subtitle</th><td>Book 1: The Night the Starlight Hid</td></tr>
+          <tr><th>한국어 제목</th><td>《치즈와 민트의 잃어버린 별빛》 — 《치즈 &amp; 민트의 별빛 숲》 1권</td></tr>
+          <tr><th>Series</th><td>Cheese &amp; Mint: The Starlight Wood (Book 1 of 2)</td></tr>
+          <tr><th>Author / Publisher</th><td>Chae Ho Ju (채호주) · AI아르케</td></tr>
+          <tr><th>Language</th><td>English</td></tr>
+          <tr><th>Format</th><td>24 pages · 8.5 × 8.5 in · Ages 3–7 · full-color picture book</td></tr>
+          <tr><th>Status</th><td>Google Play 북스 게시 (전자책, ₩6,900 / $4.99 · 66개국) — 처리 중 · Amazon KDP 페이퍼백 12/28주 제출 예정</td></tr>
+        </table>
+      </div>
+      <div class="box">
+        <h3>소개 문단 (복붙용 · 한국어)</h3>
+        <p id="p-kr-copy">별빛 숲의 첫 겨울 밤, 작은 별 하나가 치즈의 앞발에 “톡” 하고 내려앉는다. 신난 민트는 달처럼 통통해지고, 등불을 든 길잡이 여우 핍이 “하늘은 가장 높은 언덕 위에서 시작돼!”라고 말한다. 반딧불이와 속삭이는 개울, 현명한 부엉이와 황금 발자국을 지나 언덕 꼭대기에서 치즈가 별을 하늘로 놓아주는 — 3~7세를 위한 잔잔한 취침 동화. 《치즈 &amp; 민트의 별빛 숲》 1권, Cheese &amp; Mint: The Starlight Wood — Book 1: The Night the Starlight Hid.</p>
+        <h3 style="margin-top:14px">소개 문단 (복붙용 · English)</h3>
+        <p id="p-en-copy">One night, a tiny star slips out of the sky and lands — plop! — right on Cheese’s paw. Mint puffs up round with joy, and Pip the little fox arrives with his lantern: “The sky begins on the tallest hill. Follow me!” Cheese &amp; Mint: The Starlight Wood — Book 1: The Night the Starlight Hid is a soft, rhythmic read-aloud bedtime story about small courage, cozy friendship, and finding your way home. Ages 3–7.</p>
+        <button class="copy" data-target="#p-kr-copy" style="margin-right:6px">한국어 문단 복사</button>
+        <button class="copy" data-target="#p-en-copy">English 문단 복사</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======== PROMPTS ======== -->
+  <section id="prompts">
+    <div class="sec-head"><span class="n">05</span><h2>뮤즈 AI 복붙용 프롬프트</h2>
+      <p>각 블록 오른쪽 <b>복사</b> 버튼을 누르면 그대로 붙여넣을 수 있습니다.</p>
+    </div>
+
+    <div class="prompt">
+      <div class="ph"><b>① 카드뉴스 5장 구성안 (인스타그램)</b><button class="copy" data-target="#p-card">복사</button></div>
+      <pre id="p-card">[인스타 카드뉴스 5장 — 《치즈 &amp; 민트의 별빛 숲》 1권]
+
+1장 (표지) — 후킹: "한밤중, 별 하나가 고양이 앞발에 내려앉았다."
+  부제: 《치즈 &amp; 민트의 별빛 숲》 1권 · 별이 숨은 밤
+  그림: 표지 (cover.jpg)
+
+2장 — "민트는 신나면 통통, 졸리면 납작."
+  한 줄 더: "별을 보자마자 길잡이 여우 핍이 등불을 들고 나타났다."
+  그림: scene02.jpg
+
+3장 — "하늘은 가장 높은 언덕 위에서 시작돼."
+  한 줄 더: 반딧불이, 속삭이는 개울, 현명한 부엉이, 황금 발자국을 지나 언덕 위로.
+  그림: scene04.jpg (또는 scene05.jpg)
+
+4장 — "가장 높은 언덕에서, 치즈가 별을 하늘로 놓아주었다."
+  한 줄 더: "그날 밤 하늘에 별이 하나 더 밝아졌다."
+  그림: scene07.jpg (또는 scene08.jpg)
+
+5장 (마무리·CTA) — "달을 등불 삼아 셋은 나란히 잠들었다."
+  "Cheese &amp; Mint: The Starlight Wood — Book 1: The Night the Starlight Hid"
+  "Ages 3–7 · Google Play 북스에서 만나요"
+  그림: scene11.jpg 또는 cover.jpg
+
+※ 공통 톤: 다정하고 잔잔한 취침 동화. 카드당 문장 1~2개, 18~22px 본문, 밤하늘 남색(#0b1224) + 별 노랑(#e8c97a) 포인트. 모든 카드 아래 작게 "© NewKingdom" 크레딧.</pre>
+    </div>
+
+    <div class="prompt">
+      <div class="ph"><b>② 릴스·쇼츠 15초 대본 (한국어 내레이션 + 자막)</b><button class="copy" data-target="#p-reels">복사</button></div>
+      <pre id="p-reels">[릴스/쇼츠 15초 대본 — 9:16 세로]
+
+0~4초 · 장면01(별이 치즈 앞발에)
+  내레이션: "별빛 숲에 작은 별이 톡, 치즈의 앞발에 내려앉았어요."
+  자막: 별빛 숲에 작은 별이 톡, / 치즈의 앞발에 내려앉았어요.
+
+4~7초 · 장면02(민트 통통 + 핍 등장)
+  내레이션: "민트는 신나서 통통,"
+  자막: 민트는 신나서 통통,
+
+7~9초 · 장면03(반딧불이 + 납작한 민트)
+  내레이션: "졸리면 납작."
+  자막: 졸리면 납작.
+
+9~11초 · 장면06(등불과 황금 발자국)
+  내레이션: "핍의 등불을 따라"
+  자막: 핍의 등불을 따라
+
+11~13초 · 장면08(별이 제자리로)
+  내레이션: "별을 하늘로 돌려보내요."
+  자막: 별을 하늘로 돌려보내요.
+
+13~15초 · 표지
+  자막: 《치즈 &amp; 민트의 별빛 숲》 첫 번째 이야기
+
+BGM: 오르골·첼레스타 멜로디의 아주 느린 자장가 (보컬 없음) · 내레이션: 차분한 여성 동화 구연가 목소리
+캡션: 한밤중, 별 하나가 고양이 앞발에 내려앉았다 ✨ 《치즈 &amp; 민트의 별빛 숲》 1권 — Cheese &amp; Mint: The Starlight Wood, Book 1. Ages 3–7.</pre>
+    </div>
+
+    <div class="prompt">
+      <div class="ph"><b>③ 스레드·블로그 짧은 글 2개</b><button class="copy" data-target="#p-threads">복사</button></div>
+      <pre id="p-threads">[스레드 글 1 — 동화 소개]
+한밤중, 별 하나가 고양이 앞발에 내려앉았어요. 🌟
+졸리면 납작해지는 민트 슬라임, 등불을 든 여우 핍과 함께 별을 하늘로 돌려보내는 밤 산책.
+《치즈 &amp; 민트의 별빛 숲》 1권 · Cheese &amp; Mint: The Starlight Wood — Book 1: The Night the Starlight Hid
+3~7세 취침 동화 · Google Play 북스.
+
+[스레드 글 2 — 비하인드]
+치즈는 느긋한 크림 고양이, 민트는 머리·몸 구분 없는 민트 슬라임.
+기쁘면 통통, 졸리면 납작 — 감정이 몸 모양으로 드러나요.
+그림은 수채·색연필 밤 풍경, 글로는 짧은 2~4문장씩. 오늘 밤 아이와 한 장면씩 읽어 보세요. 🌙
+
+[블로그 제목 예]
+치즈와 민트 그림책 | 한밤중 별이 고양이 앞발에 내려앉은 밤, 《치즈 &amp; 민트의 별빛 숲》 1권</pre>
+    </div>
+
+    <div class="prompt">
+      <div class="ph"><b>④ 이미지 생성·편집 프롬프트 (캐릭터 일관성 유지 · English)</b><button class="copy" data-target="#p-img">복사</button></div>
+      <pre id="p-img">[CHARACTER SHEET — keep these designs exactly]
+Cheese: chubby cream-colored kitten with warm light-beige tabby stripes on its forehead, ears and curled tail, pink inner ears, pink paw pads, big round dark-brown eyes with white highlights, tiny pink nose, rosy pink cheeks, short curly striped tail.
+Mint: round mint-green teardrop-shaped slime with no separate head or neck, thick deep-teal outline, tiny stubby arms and rounded feet, big glossy dark-teal eyes with white highlights, rosy pink blush cheeks, glossy pale highlight on top of its head. Puffs up round when happy, melts flat like a puddle when sleepy.
+Pip: small brave little fox with orange fur, white chest, a teal knitted scarf and a small brass lantern.
+
+[STYLE SUFFIX — storybook layer]
+Soft watercolor and colored-pencil children's picture book illustration, deep indigo starry night, warm golden glow, gentle bedtime mood, no text, no lettering, no watermark.
+
+[SCENE PROMPT TEMPLATE]
+Square 1:1 composition. Using the exact same three characters above in the same soft watercolor and colored-pencil storybook style, create a brand new scene: {장면 설명}. No text, no lettering, no watermark.
+
+[장면 설명 예 — 밤 산책]
+the three friends walking down a sleepy forest path at night, fireflies glowing like tiny lanterns, the kitten carrying a small glowing golden star in an acorn cap, the mint-green slime melted flat like a sleepy pancake, the little fox holding his brass lantern high.
+
+[표지]
+children's picture book cover illustration, the cream kitten holding a glowing golden star in its paws on a mossy hilltop, the mint-green slime beside it, the little fox with teal scarf and lantern, one big radiant golden star in a deep indigo starry sky.</pre>
+    </div>
+
+    <div class="prompt">
+      <div class="ph"><b>⑤ 영상(숏폼) 생성 프롬프트 · English</b><button class="copy" data-target="#p-video">복사</button></div>
+      <pre id="p-video">15-second vertical 9:16 children's picture book teaser, soft watercolor and colored-pencil night scenes, gentle slow push-in camera, crossfades:
+(1) a tiny golden star lands on a chubby cream kitten's paw in a mossy forest clearing at night, a round mint-green slime puffs up beside it;
+(2) the mint slime melts flat like a sleepy pancake while fireflies glow; a little fox with a teal scarf and brass lantern arrives;
+(3) the three friends hop across stepping stones on a giggling brook under a crescent moon;
+(4) on the hilltop the kitten lifts the star into the starry sky — the star floats up and shines as one bright new star;
+(5) end card: the book cover — Cheese & Mint: The Starlight Wood, Book 1: The Night the Starlight Hid.
+Warm lullaby music box and soft piano, gentle Korean female storyteller narration. Dreamy, cozy bedtime mood. No on-screen text except subtitles.</pre>
+    </div>
+
+    <div class="prompt">
+      <div class="ph"><b>⑥ 배경음악·목소리 프롬프트</b><button class="copy" data-target="#p-audio">복사</button></div>
+      <pre id="p-audio">[BGM — instrumental]
+Soft, gentle bedtime lullaby instrumental for a children's picture book teaser: music box and celesta melody, warm soft piano, light string pad, twinkling starlight magic, very slow and calm, dreamy and cozy, no vocals. About 15–20 seconds.
+
+[VOICE — 한국어]
+차분하고 다정한 여성 동화 구연가 목소리. 천천히, 속삭이듯, 15초 안에 읽도록:
+"별빛 숲에 작은 별이 톡, 치즈의 앞발에 내려앉았어요. 민트는 신나서 통통, 졸리면 납작. 핍의 등불을 따라 별을 하늘로 돌려보내요."
+
+[VOICE — English]
+Warm, gentle female storyteller voice, slow and soothing:
+"One night, a tiny star lands — plop! — right on Cheese's paw. Mint puffs up round; sleepy Mint melts flat. Follow Pip's lantern to the hilltop where the sky begins."</pre>
+    </div>
+  </section>
+
+  <!-- ======== HASHTAGS ======== -->
+  <section id="hashtags">
+    <div class="sec-head"><span class="n">06</span><h2>해시태그</h2></div>
+    <div class="tags-wrap" id="taglist">
+      <span class="tag">#치즈와민트</span><span class="tag">#별빛숲</span><span class="tag">#치즈앤민트</span><span class="tag">#어린이그림책</span><span class="tag">#취침동화</span><span class="tag">#잠자리동화</span><span class="tag">#그림책추천</span><span class="tag">#그림책육아</span><span class="tag">#아기고양이</span><span class="tag">#슬라임</span>
+      <span class="tag">#CheeseAndMint</span><span class="tag">#TheStarlightWood</span><span class="tag">#bedtimestory</span><span class="tag">#picturebook</span><span class="tag">#kidsbooks</span><span class="tag">#readaloud</span><span class="tag">#childrensbook</span><span class="tag">#Ages3to7</span>
+    </div>
+    <div class="prompt">
+      <div class="ph"><b>해시태그 한 줄 (한국어)</b><button class="copy" data-target="#p-tagko">복사</button></div>
+      <pre id="p-tagko">#치즈와민트 #별빛숲 #치즈앤민트 #어린이그림책 #취침동화 #잠자리동화 #그림책추천 #그림책육아 #아기고양이 #슬라임</pre>
+    </div>
+    <div class="prompt">
+      <div class="ph"><b>Hashtags (English)</b><button class="copy" data-target="#p-tagen">복사</button></div>
+      <pre id="p-tagen">#CheeseAndMint #TheStarlightWood #bedtimestory #picturebook #kidsbooks #readaloud #childrensbook #Ages3to7 #kitten #slime</pre>
+    </div>
+  </section>
+
+  <!-- ======== TEASER ======== -->
+  <section id="teaser">
+    <div class="sec-head"><span class="n">07</span><h2>15초 맛보기 티저 쇼츠 샘플</h2></div>
+    <div class="teaser">
+      <video controls preload="none" playsinline poster="assets/teaser_poster.jpg" src="assets/teaser_shorts_15s_720.mp4"></video>
+      <div>
+        <h3>teaser_shorts_15s.mp4 · 1080×1920 · 15.0초</h3>
+        <p>장면 5컷(01 → 02 → 03 → 06 → 08)과 표지 카드, 한국어 내레이션(차분한 여성 구연가), 오르골 자장가 BGM, 한글 자막이 들어간 세로형 티저 샘플입니다. 아래는 페이지용 720p 경량본이고, 원본 1080p는 <code>downloads/kdp-book-2/teaser_shorts_15s.mp4</code>에 있습니다.</p>
+        <p>내레이션: “별빛 숲에 작은 별이 톡, 치즈의 앞발에 내려앉았어요. 민트는 신나서 통통, 졸리면 납작. 핍의 등불을 따라 별을 하늘로 돌려보내요.”</p>
+        <p><a href="assets/teaser_shorts_15s_720.mp4">assets/teaser_shorts_15s_720.mp4</a><br><a href="assets/teaser_poster.jpg">assets/teaser_poster.jpg</a></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======== URLS ======== -->
+  <section id="urls">
+    <div class="sec-head"><span class="n">08</span><h2>이미지 주소 (뮤즈 AI가 바로 읽을 수 있는 절대 링크)</h2></div>
+    <div class="urls">
+      <div>표지 · <a href="assets/cover.jpg">https://imnewking-lab.github.io/muse-kit/book1/assets/cover.jpg</a></div>
+      <div>표지 아트(텍스트 없음) · <a href="assets/cover_art_notext.jpg">https://imnewking-lab.github.io/muse-kit/book1/assets/cover_art_notext.jpg</a></div>
+      <div>캐릭터 시트(수채화) · <a href="assets/characters_storybook.jpg">https://imnewking-lab.github.io/muse-kit/book1/assets/characters_storybook.jpg</a></div>
+      <div>치즈(투명 PNG) · <a href="assets/cheese.png">https://imnewking-lab.github.io/muse-kit/book1/assets/cheese.png</a></div>
+      <div>민트(투명 PNG) · <a href="assets/mint.png">https://imnewking-lab.github.io/muse-kit/book1/assets/mint.png</a></div>
+      <div>장면 01 · <a href="assets/scene01.jpg">https://imnewking-lab.github.io/muse-kit/book1/assets/scene01.jpg</a></div>
+      <div>장면 02 · <a href="assets/scene02.jpg">https://imnewking-lab.github.io/muse-kit/book1/assets/scene02.jpg</a></div>
+      <div>장면 03 · <a href="assets/scene03.jpg">https://imnewking-lab.github.io/muse-kit/book1/assets/scene03.jpg</a></div>
+      <div>장면 04 · <a href="assets/scene04.jpg">https://imnewking-lab.github.io/muse-kit/book1/assets/scene04.jpg</a></div>
+      <div>장면 05 · <a href="assets/scene05.jpg">https://imnewking-lab.github.io/muse-kit/book1/assets/scene05.jpg</a></div>
+      <div>장면 06 · <a href="assets/scene06.jpg">https://imnewking-lab.github.io/muse-kit/book1/assets/scene06.jpg</a></div>
+      <div>장면 07 · <a href="assets/scene07.jpg">https://imnewking-lab.github.io/muse-kit/book1/assets/scene07.jpg</a></div>
+      <div>장면 08 · <a href="assets/scene08.jpg">https://imnewking-lab.github.io/muse-kit/book1/assets/scene08.jpg</a></div>
+      <div>장면 09 · <a href="assets/scene09.jpg">https://imnewking-lab.github.io/muse-kit/book1/assets/scene09.jpg</a></div>
+      <div>장면 10 · <a href="assets/scene10.jpg">https://imnewking-lab.github.io/muse-kit/book1/assets/scene10.jpg</a></div>
+      <div>장면 11 · <a href="assets/scene11.jpg">https://imnewking-lab.github.io/muse-kit/book1/assets/scene11.jpg</a></div>
+      <div>티저 영상(720p) · <a href="assets/teaser_shorts_15s_720.mp4">https://imnewking-lab.github.io/muse-kit/book1/assets/teaser_shorts_15s_720.mp4</a></div>
+    </div>
+  </section>
+
+</div>
+</main>
+<footer>
+  <div class="wrap">
+    <span>© 2026 NewKingdom Studio · 뉴킹덤 스튜디오 · Muse AI Kit (Book 01)</span>
+    <span>검색 비공개 페이지 (noindex, nofollow) · 링크를 아는 사람에게만 공유</span>
+  </div>
+</footer>
+
+<script>
+document.querySelectorAll('.copy').forEach(function(btn){
+  btn.addEventListener('click', function(){
+    var el = document.querySelector(btn.getAttribute('data-target'));
+    if(!el) return;
+    var text = (el.innerText || el.textContent || '').trim();
+    function done(ok){
+      btn.textContent = ok ? '복사됨 ✓' : '복사 실패';
+      btn.classList.toggle('done', ok);
+      setTimeout(function(){ btn.textContent = '복사'; btn.classList.remove('done'); }, 1600);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function(){done(true);}, function(){done(false);});
+    } else {
+      try {
+        var ta = document.createElement('textarea');
+        ta.value = text; document.body.appendChild(ta); ta.select();
+        var ok = document.execCommand('copy'); document.body.removeChild(ta); done(ok);
+      } catch(e){ done(false); }
+    }
+  });
+});
+</script>
+</body>
+</html>
