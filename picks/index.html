@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>NewKingdom Picks · 겨울 추천 아이템 | 뉴킹덤 스튜디오</title>
+<meta name="description" content="유튜브 쇼츠에서 소개한 겨울 추천 아이템 3종 — 1번 손난로, 2번 가습기, 3번 셀카봉 삼각대. 번호를 누르면 쿠팡에서 바로 확인할 수 있습니다.">
+<meta name="theme-color" content="#07100d">
+<link rel="canonical" href="https://imnewking-lab.github.io/picks/">
+<meta property="og:title" content="NewKingdom Picks · 겨울 추천 아이템">
+<meta property="og:description" content="쇼츠에서 본 번호 1·2·3을 눌러 쿠팡에서 바로 확인하세요. 뉴킹덤 스튜디오 겨울 추천 3종.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://imnewking-lab.github.io/picks/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2307100d'/%3E%3Cpath d='M16 46V18h6l14 18V18h6v28h-6L22 28v18z' fill='%2334d399'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/design-system.css">
+<style>
+  /* ============================================================
+     NewKingdom Picks (/picks/) — page styles built on
+     assets/design-system.css tokens. Rules & rationale: /DESIGN.md
+     Mobile-first (YouTube profile link → 1-second lookup by number).
+     ============================================================ */
+  *{-webkit-tap-highlight-color:transparent}
+  .wrap{max-width:640px;margin:0 auto;padding:0 var(--nk-gutter)}
+  body{padding-bottom:24px}
+  #main:focus,#main:focus-visible{outline:none}
+
+  /* ---------- Top bar ---------- */
+  .top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 0 4px}
+  .top .brand{display:inline-flex;align-items:center;gap:9px;min-height:36px;font-size:var(--nk-fs-small);font-weight:700;color:var(--nk-ink);letter-spacing:.01em}
+  .top .brand .n{
+    width:26px;height:26px;border-radius:8px;display:grid;place-items:center;
+    background:var(--nk-accent-soft);border:1px solid var(--nk-hairline-accent);
+    color:var(--nk-accent);font-size:.75rem;font-weight:800;
+  }
+  .top .brand:hover .n{background:var(--nk-accent-soft-2)}
+  .top .top-chip{font-size:.625rem;padding:5px 11px;letter-spacing:.1em}
+
+  /* ---------- Intro ---------- */
+  .intro{text-align:center;padding:20px 0 2px}
+  .intro .nk-chip{margin-bottom:14px}
+  h1{
+    font-size:clamp(1.75rem,6.4vw,2.5rem);font-weight:800;line-height:1.08;
+    letter-spacing:-.03em;word-break:keep-all;
+  }
+  h1 .kr{
+    display:block;margin-top:8px;
+    font-size:clamp(1.0625rem,3.6vw,1.375rem);font-weight:700;line-height:1.3;
+    letter-spacing:.01em;color:var(--nk-accent);
+  }
+  .intro .sub{
+    margin:12px auto 0;max-width:440px;
+    color:var(--nk-ink-muted);font-size:.875rem;line-height:1.6;
+    word-break:keep-all;overflow-wrap:break-word;text-wrap:balance;
+  }
+  .intro .sub b{color:var(--nk-ink);font-weight:700}
+
+  /* ---------- Quick number jump nav ---------- */
+  .quick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:20px}
+  .quick a{
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
+    min-height:86px;padding:12px 6px;border-radius:var(--nk-radius-xl);
+    border:1px solid var(--nk-hairline);background:var(--nk-surface-1);
+    box-shadow:var(--nk-highlight-top);text-align:center;
+    transition:border-color var(--nk-dur) var(--nk-ease),background-color var(--nk-dur) var(--nk-ease),
+               transform var(--nk-dur) var(--nk-ease);
+  }
+  .quick a:focus-visible{outline:2px solid var(--nk-accent-bright);outline-offset:3px}
+  .quick .q-num{
+    font-size:1.875rem;font-weight:800;line-height:1;color:var(--nk-accent);
+    letter-spacing:-.02em;font-variant-numeric:tabular-nums;
+  }
+  .quick .q-label{font-size:var(--nk-fs-caption);font-weight:600;color:var(--nk-ink-muted);line-height:1.3;word-break:keep-all}
+  @media (hover:hover) and (pointer:fine){
+    .quick a:hover{border-color:var(--nk-hairline-accent);background:var(--nk-accent-soft);transform:translateY(-2px)}
+    .quick a:hover .q-num{color:var(--nk-accent-bright)}
+  }
+  .quick a:active{transform:translateY(0)}
+
+  /* ---------- Section head ---------- */
+  .picks-head{margin-top:28px}
+  .nk-sec-head__title{word-break:keep-all}
+
+  /* ---------- Pick cards ---------- */
+  .picks{display:flex;flex-direction:column;gap:12px}
+  .pick{display:block;padding:18px 20px;scroll-margin-top:16px}
+  .pick__head{display:flex;align-items:flex-start;gap:14px;padding-right:32px}
+  .pick__num{
+    width:60px;height:60px;flex:0 0 auto;border-radius:var(--nk-radius-xl);
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    background:linear-gradient(150deg, var(--nk-accent-bright), var(--nk-accent) 58%, var(--nk-accent-strong));
+    color:var(--nk-accent-ink);
+    box-shadow:0 8px 22px rgba(16,185,129,.24), inset 0 1px 0 rgba(255,255,255,.35);
+  }
+  .pick__num b{font-size:1.875rem;font-weight:800;line-height:.95;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+  .pick__num i{font-style:normal;font-size:.6875rem;font-weight:700;line-height:1.1;margin-top:3px;letter-spacing:.02em}
+  .pick__body{flex:1;min-width:0}
+  .eyebrow-line{
+    display:block;margin-bottom:4px;
+    font-size:var(--nk-fs-eyebrow);font-weight:700;letter-spacing:.1em;text-transform:uppercase;
+    color:var(--nk-accent);
+  }
+  .pick__title{
+    font-size:1.0625rem;font-weight:700;line-height:1.35;letter-spacing:-.005em;
+    word-break:keep-all;overflow-wrap:break-word;
+  }
+  .pick__desc{
+    margin-top:8px;font-size:var(--nk-fs-small);line-height:1.55;color:var(--nk-ink-muted);
+    word-break:keep-all;overflow-wrap:break-word;
+  }
+  .pick__stats{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+  .stat{
+    display:inline-flex;align-items:center;gap:4px;padding:4px 10px;
+    border-radius:var(--nk-radius-pill);border:1px solid var(--nk-hairline);
+    background:rgba(255,255,255,.03);
+    font-size:var(--nk-fs-caption);font-weight:600;line-height:1.4;color:var(--nk-ink-muted);
+    font-variant-numeric:tabular-nums;white-space:nowrap;
+  }
+  .stat b{color:var(--nk-ink);font-weight:700}
+  .pick__foot{
+    display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
+    margin-top:14px;padding-top:14px;border-top:1px solid var(--nk-hairline);
+  }
+  .price{
+    display:inline-flex;align-items:baseline;gap:5px;
+    font-size:1.25rem;font-weight:800;line-height:1.2;letter-spacing:-.01em;
+    color:var(--nk-ink);font-variant-numeric:tabular-nums;white-space:nowrap;
+  }
+  .price small{font-size:var(--nk-fs-caption);font-weight:500;color:var(--nk-ink-subtle);letter-spacing:0}
+  .pick__btn{pointer-events:none}
+  @media (hover:hover) and (pointer:fine){
+    .nk-card--interactive:hover .pick__btn{background:var(--nk-accent-bright);transform:translateY(-1px)}
+  }
+  .pick:target{border-color:var(--nk-hairline-accent)}
+
+  /* ---------- Notes ---------- */
+  .fine{
+    margin-top:12px;font-size:var(--nk-fs-caption);line-height:1.6;color:var(--nk-ink-subtle);
+    word-break:keep-all;overflow-wrap:break-word;
+  }
+  .disclosure{
+    display:flex;align-items:flex-start;gap:11px;margin-top:18px;
+    padding:16px 18px;border:1px solid var(--nk-hairline);border-radius:var(--nk-radius-xl);
+    background:var(--nk-surface-1);box-shadow:var(--nk-highlight-top);
+  }
+  .disclosure svg{width:18px;height:18px;flex:0 0 auto;margin-top:2px;color:var(--nk-ink-subtle)}
+  .disclosure p{font-size:var(--nk-fs-small);line-height:1.6;color:var(--nk-ink-muted);word-break:keep-all;overflow-wrap:break-word}
+
+  /* ---------- More links ---------- */
+  .more{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:18px}
+  .more a{width:100%;min-height:46px;padding:0 12px}
+  .more small{font-weight:500;color:var(--nk-ink-subtle);font-size:.6875rem;margin-left:2px}
+
+  /* ---------- Responsive ---------- */
+  @media (max-width:640px){
+    .top{padding-top:14px}
+    .intro{padding:16px 0 0}
+    .quick{gap:8px;margin-top:16px}
+    .quick a{min-height:80px;border-radius:var(--nk-radius-lg)}
+    .pick{padding:16px}
+    .pick__head{gap:12px;padding-right:26px}
+    .pick__num{width:54px;height:54px;border-radius:var(--nk-radius-lg)}
+    .pick__num b{font-size:1.625rem}
+    .pick__title{font-size:1rem}
+    .disclosure{padding:14px 16px}
+    .nk-footer{margin-top:36px}
+  }
+  @media (max-width:360px){
+    .more{grid-template-columns:1fr}
+    .pick__foot{gap:8px}
+  }
+</style>
+</head>
+<body>
+<a class="nk-skip" href="#main">본문으로 건너뛰기</a>
+
+<!--
+  ==================================================================
+  [쿠팡 파트너스 단축 링크 교체 위치 · 3곳]
+  지금은 파트너스 단축 URL이 없어 쿠팡 검색 URL로 연결돼 있습니다.
+  partners.coupang.com 에서 상품별 단축 링크(https://link.coupang.com/a/...)를
+  만든 뒤, 아래 카드 3개(a[data-pick])의 href 값만 바꾸면 끝입니다.
+    1) 누아트 충전식 듀얼 마그네틱 손난로 6000mAh  →  a[data-pick="1"]
+    2) 홈플래닛 초음파 가습기 4L (RD210)           →  a[data-pick="2"]
+    3) 스틸덕 155cm 최고봉 셀카봉 삼각대 올인원    →  a[data-pick="3"]
+  ==================================================================
+-->
+<div class="wrap nk-wrap">
+
+  <div class="top">
+    <a class="brand" href="../"><span class="n">N</span>뉴킹덤 스튜디오</a>
+    <span class="nk-chip top-chip">겨울 추천 3종</span>
+  </div>
+
+  <header class="intro">
+    <div class="nk-chip nk-chip--accent"><span class="dot"></span>YouTube Shorts · 번호로 찾기</div>
+    <h1>NewKingdom Picks<span class="kr">겨울 추천 아이템</span></h1>
+    <p class="sub">쇼츠에서 본 <b>번호(1 · 2 · 3)</b>를 누르면<br>쿠팡에서 해당 상품을 바로 확인할 수 있습니다.</p>
+  </header>
+
+  <main id="main" tabindex="-1">
+
+    <!-- 빠른 번호 이동 -->
+    <nav class="quick" aria-label="상품 번호로 바로가기">
+      <a href="#pick-1"><span class="q-num">1</span><span class="q-label">손난로</span></a>
+      <a href="#pick-2"><span class="q-num">2</span><span class="q-label">가습기</span></a>
+      <a href="#pick-3"><span class="q-num">3</span><span class="q-label">셀카봉 삼각대</span></a>
+    </nav>
+
+    <div class="nk-sec-head picks-head">
+      <h2 class="nk-sec-head__title">
+        <span class="nk-sec-head__icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h16l-1.5 12h-13L4 8Z"/><path d="M8 8V6a4 4 0 0 1 8 0v2"/></svg>
+        </span>
+        추천 아이템 <span class="nk-sec-head__kr">· 겨울 3종</span>
+      </h2>
+      <span class="nk-sec-head__sub">2026.12 기준</span>
+    </div>
+
+    <section class="picks" aria-label="겨울 추천 아이템 3종">
+
+      <!-- COUPANG-LINK 1 · 교체: href="https://link.coupang.com/a/..." (지금은 쿠팡 검색 URL) -->
+      <a class="nk-card nk-card--interactive pick" id="pick-1" data-pick="1" data-coupang-link
+         href="https://www.coupang.com/np/search?component=&amp;q=%EB%88%84%EC%95%84%ED%8A%B8%20%EC%B6%A9%EC%A0%84%EC%8B%9D%20%EB%93%80%EC%96%BC%20%EB%A7%88%EA%B7%B8%EB%84%A4%ED%8B%B1%20%EC%86%90%EB%82%9C%EB%A1%9C%206000mAh"
+         target="_blank" rel="noopener noreferrer">
+        <div class="pick__head">
+          <span class="pick__num" aria-hidden="true"><b>1</b><i>번</i></span>
+          <div class="pick__body">
+            <span class="eyebrow-line">Pick 1 · 손난로</span>
+            <h3 class="pick__title">누아트 충전식 듀얼 마그네틱 손난로 6000mAh</h3>
+          </div>
+        </div>
+        <p class="pick__desc">자석처럼 붙었다 반으로 쪼개지는 양손 손난로</p>
+        <div class="pick__stats">
+          <span class="stat">한 달 <b>1,000+</b> 구매</span>
+        </div>
+        <div class="pick__foot">
+          <span class="price">약 17,900원 <small>쿠팡 기준</small></span>
+          <span class="nk-btn nk-btn--primary pick__btn">쿠팡에서 보기 <span aria-hidden="true">→</span></span>
+        </div>
+        <span class="nk-arrow-chip" aria-hidden="true">↗</span>
+      </a>
+
+      <!-- COUPANG-LINK 2 · 교체: href="https://link.coupang.com/a/..." (지금은 쿠팡 검색 URL) -->
+      <a class="nk-card nk-card--interactive pick" id="pick-2" data-pick="2" data-coupang-link
+         href="https://www.coupang.com/np/search?component=&amp;q=%ED%99%88%ED%94%8C%EB%9E%98%EB%8B%9B%20%EC%B4%88%EC%9D%8C%ED%8C%8C%20%EA%B0%80%EC%8A%B5%EA%B8%B0%204L%20RD210"
+         target="_blank" rel="noopener noreferrer">
+        <div class="pick__head">
+          <span class="pick__num" aria-hidden="true"><b>2</b><i>번</i></span>
+          <div class="pick__body">
+            <span class="eyebrow-line">Pick 2 · 가습기</span>
+            <h3 class="pick__title">홈플래닛 초음파 가습기 4L (RD210)</h3>
+          </div>
+        </div>
+        <p class="pick__desc">뚜껑 안 열고 위에서 붓는 상부급수 가습기</p>
+        <div class="pick__stats">
+          <span class="stat">리뷰 <b>5.2만+</b></span>
+          <span class="stat">한 달 <b>10,000+</b> 구매</span>
+        </div>
+        <div class="pick__foot">
+          <span class="price">약 23,690원 <small>쿠팡 기준</small></span>
+          <span class="nk-btn nk-btn--primary pick__btn">쿠팡에서 보기 <span aria-hidden="true">→</span></span>
+        </div>
+        <span class="nk-arrow-chip" aria-hidden="true">↗</span>
+      </a>
+
+      <!-- COUPANG-LINK 3 · 교체: href="https://link.coupang.com/a/..." (지금은 쿠팡 검색 URL) -->
+      <a class="nk-card nk-card--interactive pick" id="pick-3" data-pick="3" data-coupang-link
+         href="https://www.coupang.com/np/search?component=&amp;q=%EC%8A%A4%ED%8B%B8%EB%8D%95%20155cm%20%EC%B5%9C%EA%B3%A0%EB%B4%89%20%EC%85%80%EC%B9%B4%EB%B4%89%20%EC%82%BC%EA%B0%81%EB%8C%80%20%EC%98%AC%EC%9D%B8%EC%9B%90"
+         target="_blank" rel="noopener noreferrer">
+        <div class="pick__head">
+          <span class="pick__num" aria-hidden="true"><b>3</b><i>번</i></span>
+          <div class="pick__body">
+            <span class="eyebrow-line">Pick 3 · 셀카봉 삼각대</span>
+            <h3 class="pick__title">스틸덕 155cm 최고봉 셀카봉 삼각대 올인원</h3>
+          </div>
+        </div>
+        <p class="pick__desc">한 손 크기에서 155cm까지 펴지는 리모컨 삼각대</p>
+        <div class="pick__stats">
+          <span class="stat">리뷰 <b>5,300+</b></span>
+          <span class="stat">한 달 <b>1,000+</b> 구매</span>
+        </div>
+        <div class="pick__foot">
+          <span class="price">약 28,510원 <small>쿠팡 기준</small></span>
+          <span class="nk-btn nk-btn--primary pick__btn">쿠팡에서 보기 <span aria-hidden="true">→</span></span>
+        </div>
+        <span class="nk-arrow-chip" aria-hidden="true">↗</span>
+      </a>
+
+    </section>
+
+    <p class="fine">가격·리뷰·구매 수는 2026년 12월 확인 기준이며, 쿠팡 사정에 따라 수시로 바뀔 수 있습니다. 구매 전 쿠팡 상품 페이지에서 최종 가격과 옵션을 확인해 주세요.</p>
+
+    <!-- 쿠팡 파트너스 필수 고지 문구 (문구 임의 수정 금지) -->
+    <aside class="disclosure" aria-label="쿠팡 파트너스 고지">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><path d="M12 7.6h.01"/></svg>
+      <p>이 페이지는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받을 수 있습니다.</p>
+    </aside>
+
+    <nav class="more" aria-label="뉴킹덤 스튜디오 더 보기">
+      <a class="nk-btn nk-btn--secondary" href="../">뉴킹덤 스튜디오 홈 <span aria-hidden="true">→</span></a>
+      <a class="nk-btn nk-btn--secondary" href="../play/">무료 스도쿠 풀기 <span aria-hidden="true">→</span></a>
+    </nav>
+
+  </main>
+
+  <footer class="nk-footer">
+    <div class="nk-footer__brand">NewKingdom Studio <span>· 뉴킹덤 스튜디오</span></div>
+    <div class="nk-footer__meta">© 2026 NewKingdom Studio · NewKing (뉴킹)</div>
+    <div class="nk-footer__links">
+      <a href="../">공식 링크 허브</a>
+      <a href="../play/">무료 스도쿠</a>
+      <a href="https://github.com/imnewking-lab" target="_blank" rel="noopener noreferrer">github.com/imnewking-lab</a>
+    </div>
+  </footer>
+
+</div>
+</body>
+</html>
