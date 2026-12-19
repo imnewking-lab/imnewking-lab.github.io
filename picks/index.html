@@ -144,6 +144,13 @@
   }
   .disclosure svg{width:18px;height:18px;flex:0 0 auto;margin-top:2px;color:var(--nk-ink-subtle)}
   .disclosure p{font-size:var(--nk-fs-small);line-height:1.6;color:var(--nk-ink-muted);word-break:keep-all;overflow-wrap:break-word}
+  /* 상단 고지 배너 — 헤더 바로 아래, 빠른 번호 이동 위 */
+  .disclosure--top{
+    margin:16px 0 0;padding:12px 14px;
+    border-color:var(--nk-hairline-accent);background:var(--nk-accent-soft);
+  }
+  .disclosure--top svg{color:var(--nk-accent)}
+  .disclosure--top p{font-size:var(--nk-fs-caption);line-height:1.55;color:var(--nk-ink);font-weight:600}
 
   /* ---------- More links ---------- */
   .more{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:18px}
@@ -162,6 +169,7 @@
     .pick__num b{font-size:1.625rem}
     .pick__title{font-size:1rem}
     .disclosure{padding:14px 16px}
+    .disclosure--top{padding:11px 13px;margin-top:14px}
     .nk-footer{margin-top:36px}
   }
   @media (max-width:360px){
@@ -197,6 +205,12 @@
   </header>
 
   <main id="main" tabindex="-1">
+
+    <!-- 상단 쿠팡 파트너스 고지 (문구 임의 수정 금지 · 하단 고지와 동일 문구) -->
+    <aside class="disclosure disclosure--top" aria-label="쿠팡 파트너스 고지">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><path d="M12 7.6h.01"/></svg>
+      <p>이 페이지는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받을 수 있습니다.</p>
+    </aside>
 
     <!-- 빠른 번호 이동 -->
     <nav class="quick" aria-label="상품 번호로 바로가기">
