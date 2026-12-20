@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <title>Muse Kit · Cheese &amp; Mint: The Starlight Wood — Book 1</title>
-<meta name="description" content="뮤즈 AI 전달용 킷 — 《치즈 & 민트의 별빛 숲》 1권 Cheese & Mint: The Starlight Wood — Book 1: The Night the Starlight Hid. 표지·장면 일러스트·캐릭터·줄거리(한/영)·해시태그·복붙용 프롬프트.">
+<meta name="description" content="뮤즈 AI 전달용 킷 — 《치즈 & 민트의 별빛 숲》 1권 Cheese & Mint: The Starlight Wood — Book 1: The Night the Starlight Hid. 표지·장면 일러스트·캐릭터·줄거리(한/영)·에피소드 쇼츠 2편(1화·2화)·해시태그·복붙용 프롬프트.">
 <meta name="theme-color" content="#07100d">
 <meta property="og:title" content="Muse Kit · Cheese & Mint: The Starlight Wood — Book 1">
 <meta property="og:description" content="《치즈 & 민트의 별빛 숲》 1권 — 뮤즈 AI용 그림·줄거리·해시태그·프롬프트 킷">
@@ -107,6 +107,12 @@
   .teaser h3{margin:0 0 6px;font-size:var(--nk-fs-h3)}
   .teaser p{margin:0 0 8px;font-size:var(--nk-fs-small);color:var(--nk-ink-muted);line-height:1.65}
   .teaser a{color:var(--nk-accent-bright);font-size:12px;word-break:break-all}
+  .ep-card + .ep-card{margin-top:16px}
+  .ep-meta{display:inline-block;margin-left:8px;font-size:12px;font-weight:600;color:var(--nk-ink-subtle);vertical-align:middle}
+  .ep-links{margin:0 0 10px}
+  .ep-links a{font-size:13px;font-weight:700;color:var(--nk-accent-bright);text-decoration:none}
+  .ep-links a:hover{text-decoration:underline}
+  .ep-links span{color:var(--nk-ink-subtle);font-size:12px;margin:0 4px}
 
   /* url list */
   .urls{background:var(--nk-surface-1);border:1px solid var(--nk-hairline);border-radius:12px;padding:12px 16px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11.5px;line-height:1.9;color:var(--nk-ink-muted);overflow-wrap:anywhere}
@@ -437,9 +443,62 @@ Warm, gentle female storyteller voice, slow and soothing:
     </div>
   </section>
 
+  <!-- ======== EPISODE SHORTS ======== -->
+  <section id="episodes">
+    <div class="sec-head"><span class="n">08</span><h2>에피소드 쇼츠 2편 — 1화 · 2화</h2>
+      <p>《치즈 & 민트의 별빛 숲》 1권 원화 12점으로 만든 세로형(9:16) 에피소드 쇼츠입니다. <b>1화</b>는 전반부 도입(장면 01~06), <b>2화</b>는 결말(장면 07~11 + 표지 · Google Play 북스 안내). 한국어 내레이션 · 오르골 자장가 BGM · 한글 자막이 들어가며, AI 이미지·동영상 생성 없이 기존 원화에 켄 번즈(줌/팬) 모션만 넣어 만들었습니다. 웹에는 720×1280 경량본(약 4~5MB), 원본 1080×1920은 <code>downloads/kdp-book-2/ep1_starlight_lost.mp4</code> · <code>ep2_starlight_found.mp4</code>에 있습니다.</p>
+    </div>
+
+    <article class="teaser ep-card">
+      <video controls preload="none" playsinline poster="assets/ep1_starlight_lost_poster.jpg" src="assets/ep1_starlight_lost_720.mp4"></video>
+      <div>
+        <h3>1화 — 사라진 별빛을 찾아서 <span class="ep-meta">9:16 · 34초 · 1080×1920 원본</span></h3>
+        <p>별빛 숲의 첫 겨울 밤, 치즈의 앞발에 내려앉은 작은 별. 신난 민트와 등불을 든 여우 핍이 “하늘은 가장 높은 언덕에서 시작돼!”라고 말하며 셋의 모험이 시작됩니다. 장면 01 → 02 → 03 → 04 → 05 → 06.</p>
+        <p>내레이션: “별빛 숲 첫 겨울 밤, 작은 별이 톡, 치즈의 앞발에 내려앉았어요. 신난 민트는 통통! 등불 든 핍이 ‘하늘은 가장 높은 언덕에서 시작돼!’ 반딧불이 길을 밝히고, 졸린 민트는 납작. 징검다리 하나, 둘, 셋! 개울을 건넜어요. 부엉이의 귀띔. 떨어진 별은 달이 가늘기 전에 집으로 가야 해요. 별빛 모험은 다음 화에서 계속돼요!”</p>
+        <p class="ep-links"><a href="assets/ep1_starlight_lost_720.mp4" download="ep1_starlight_lost_720.mp4">⬇ ep1_starlight_lost_720.mp4 다운로드 (약 5.1MB)</a><span>·</span><a href="assets/ep1_starlight_lost_poster.jpg" download="ep1_starlight_lost_poster.jpg">포스터 jpg</a></p>
+        <div class="prompt">
+          <div class="ph"><b>유튜브 쇼츠 제목 · 설명 (복붙용)</b><button class="copy" data-target="#p-ep1-copy">복사</button></div>
+          <pre id="p-ep1-copy">[제목]
+《치즈 & 민트의 별빛 숲》 1화 — 사라진 별빛을 찾아서 | 취침동화 쇼츠
+
+[설명]
+별빛 숲의 첫 겨울 밤, 작은 별 하나가 치즈의 앞발에 톡.
+신난 민트와 등불을 든 여우 핍이 “하늘은 가장 높은 언덕에서 시작돼!”라고 말하며
+별을 하늘로 돌려보내는 셋의 모험이 시작됩니다. ✨
+
+3~7세 취침 동화 《치즈 & 민트의 별빛 숲》 1권 — Google Play 북스에서 만나요.
+#치즈와민트 #별빛숲 #취침동화 #잠자리동화 #그림책 #Shorts</pre>
+        </div>
+      </div>
+    </article>
+
+    <article class="teaser ep-card">
+      <video controls preload="none" playsinline poster="assets/ep2_starlight_found_poster.jpg" src="assets/ep2_starlight_found_720.mp4"></video>
+      <div>
+        <h3>2화 — 다시 켜진 별빛 숲 <span class="ep-meta">9:16 · 33초 · 1080×1920 원본</span></h3>
+        <p>언덕 꼭대기에서 치즈가 별을 하늘로 높이 들어 올립니다. “가렴. 네 하늘이 기다려.” 별이 제자리를 찾자 하늘 전체가 환하게 빛나고, 셋은 달을 등불 삼아 집으로 돌아와 나란히 잠듭니다. 마지막은 표지 카드와 <b>Google Play 북스</b> 안내. 장면 07 → 08 → 09 → 10 → 11 → 표지.</p>
+        <p>내레이션: “치즈가 별을 하늘로 높이 들었어요. ‘가렴, 네 하늘이 기다려.’ 별이 제자리를 찾아 반짝! 하늘 전체가 환하게 빛났어요. 셋은 나란히 앉아 별에게 손을 흔들었어요. 달을 등불 삼아 셋은 집으로 돌아왔어요. 셋은 나란히 잠들었어요. 잘 자, 별빛 탐험가들. 치즈와 민트의 잃어버린 별빛, 지금 Google Play 북스에서 만나요.”</p>
+        <p class="ep-links"><a href="assets/ep2_starlight_found_720.mp4" download="ep2_starlight_found_720.mp4">⬇ ep2_starlight_found_720.mp4 다운로드 (약 4.2MB)</a><span>·</span><a href="assets/ep2_starlight_found_poster.jpg" download="ep2_starlight_found_poster.jpg">포스터 jpg</a></p>
+        <div class="prompt">
+          <div class="ph"><b>유튜브 쇼츠 제목 · 설명 (복붙용)</b><button class="copy" data-target="#p-ep2-copy">복사</button></div>
+          <pre id="p-ep2-copy">[제목]
+《치즈 & 민트의 별빛 숲》 2화 — 다시 켜진 별빛 숲 | 취침동화 쇼츠
+
+[설명]
+언덕 꼭대기에서 치즈가 별을 하늘로 높이 들어 올려요. “가렴. 네 하늘이 기다려.”
+별이 제자리를 찾자 하늘 전체가 환하게 빛났어요. ✨
+
+3~7세 취침 동화 《치즈 & 민트의 별빛 숲》 1권 — Google Play 북스에서 만나요.
+https://play.google.com/store/books/details?id=TrVBEgAAQBAJ
+#치즈와민트 #별빛숲 #취침동화 #잠자리동화 #그림책 #Shorts</pre>
+        </div>
+      </div>
+    </article>
+  </section>
+
   <!-- ======== URLS ======== -->
   <section id="urls">
-    <div class="sec-head"><span class="n">08</span><h2>이미지 주소 (뮤즈 AI가 바로 읽을 수 있는 절대 링크)</h2></div>
+    <div class="sec-head"><span class="n">09</span><h2>영상 · 이미지 주소 (뮤즈 AI가 바로 읽을 수 있는 절대 링크)</h2></div>
     <div class="urls">
       <div>표지 · <a href="assets/cover.jpg">https://imnewking-lab.github.io/muse-kit/book1/assets/cover.jpg</a></div>
       <div>표지 아트(텍스트 없음) · <a href="assets/cover_art_notext.jpg">https://imnewking-lab.github.io/muse-kit/book1/assets/cover_art_notext.jpg</a></div>
@@ -458,6 +517,10 @@ Warm, gentle female storyteller voice, slow and soothing:
       <div>장면 10 · <a href="assets/scene10.jpg">https://imnewking-lab.github.io/muse-kit/book1/assets/scene10.jpg</a></div>
       <div>장면 11 · <a href="assets/scene11.jpg">https://imnewking-lab.github.io/muse-kit/book1/assets/scene11.jpg</a></div>
       <div>티저 영상(720p) · <a href="assets/teaser_shorts_15s_720.mp4">https://imnewking-lab.github.io/muse-kit/book1/assets/teaser_shorts_15s_720.mp4</a></div>
+      <div>에피소드 1화 영상(720p) · <a href="assets/ep1_starlight_lost_720.mp4">https://imnewking-lab.github.io/muse-kit/book1/assets/ep1_starlight_lost_720.mp4</a></div>
+      <div>에피소드 1화 포스터 · <a href="assets/ep1_starlight_lost_poster.jpg">https://imnewking-lab.github.io/muse-kit/book1/assets/ep1_starlight_lost_poster.jpg</a></div>
+      <div>에피소드 2화 영상(720p) · <a href="assets/ep2_starlight_found_720.mp4">https://imnewking-lab.github.io/muse-kit/book1/assets/ep2_starlight_found_720.mp4</a></div>
+      <div>에피소드 2화 포스터 · <a href="assets/ep2_starlight_found_poster.jpg">https://imnewking-lab.github.io/muse-kit/book1/assets/ep2_starlight_found_poster.jpg</a></div>
     </div>
   </section>
 
