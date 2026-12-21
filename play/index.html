@@ -3,18 +3,31 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>오늘의 무료 스도쿠 · Free Daily Sudoku — NewKingdom Studio</title>
-<meta name="description" content="가입 없이 바로 푸는 오늘의 무료 스도쿠. 쉬움·보통·어려움 3단계, 하루 한 판. 뉴킹덤 스튜디오가 만든 인쇄용 스도쿠 책의 맛보기 퍼즐입니다.">
+<title>Free Sudoku Puzzles — Play Online Free, No Signup | Daily Sudoku</title>
+<meta name="description" content="Play free Sudoku puzzles online — no signup, no ads, right in your browser. Easy, medium and hard 9×9 Sudoku, new every day, printable PDF. 가입 없이 무료 스도쿠.">
 <meta name="theme-color" content="#07100d">
 <link rel="canonical" href="https://imnewking-lab.github.io/play/">
-<meta property="og:title" content="오늘의 무료 스도쿠 · Free Daily Sudoku">
-<meta property="og:description" content="가입 없이 바로 푸는 오늘의 무료 스도쿠 — 쉬움·보통·어려움 3단계.">
+<meta property="og:site_name" content="NewKingdom Studio">
+<meta property="og:title" content="Free Sudoku Puzzles — Play Online Free, No Signup">
+<meta property="og:description" content="Play free Sudoku puzzles in your browser — easy, medium and hard, no signup, no ads. A new daily Sudoku every day, plus a printable PDF sample and 120-puzzle books.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://imnewking-lab.github.io/play/">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:image" content="https://imnewking-lab.github.io/play/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Free Sudoku Puzzles — play online free, no signup">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Free Sudoku Puzzles — Play Online Free, No Signup">
+<meta name="twitter:description" content="Easy, medium and hard 9×9 Sudoku in your browser — no signup, no ads. New free puzzle every day.">
+<meta name="twitter:image" content="https://imnewking-lab.github.io/play/og-image.png">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2307100d'/%3E%3Cpath d='M16 46V18h6l14 18V18h6v28h-6L22 28v18z' fill='%2334d399'/%3E%3C/svg%3E">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"WebApplication","name":"오늘의 무료 스도쿠 (Free Daily Sudoku)","url":"https://imnewking-lab.github.io/play/","applicationCategory":"GameApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"NewKingdom Studio","url":"https://imnewking-lab.github.io/"}}
+{"@context":"https://schema.org","@type":"WebApplication","name":"Free Sudoku Puzzles — Daily Sudoku (오늘의 무료 스도쿠)","url":"https://imnewking-lab.github.io/play/","description":"Play free Sudoku puzzles online in your browser — no signup, no ads. Easy, medium and hard 9×9 Sudoku with a new free daily puzzle, a printable PDF sample and 120-puzzle books.","applicationCategory":"GameApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","inLanguage":["ko","en"],"isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"NewKingdom Studio","url":"https://imnewking-lab.github.io/"}}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"이 퍼즐은 정말 무료인가요?","acceptedAnswer":{"@type":"Answer","text":"네. 회원가입도, 결제도, 광고도 없습니다. 매일 자정(한국 시간)에 새 퍼즐로 바뀝니다."}},{"@type":"Question","name":"책과 같은 문제인가요?","acceptedAnswer":{"@type":"Answer","text":"아니요. 책에 들어 있는 120문제와 겹치지 않게 따로 만든 맛보기 퍼즐입니다. 인쇄용 샘플 3문제는 PDF로도 받을 수 있습니다."}},{"@type":"Question","name":"인쇄해서 풀 수 있나요?","acceptedAnswer":{"@type":"Answer","text":"보드 아래 인쇄 버튼을 누르면 종이에 맞게 크게 출력됩니다. 연필로 푸는 걸 좋아한다면 책이 더 편합니다."}},{"@type":"Question","name":"정답은 어디 있나요?","acceptedAnswer":{"@type":"Answer","text":"힌트 버튼으로 한 칸씩 열 수 있고, 다 풀면 자동으로 채점됩니다."}}]}
 </script>
 <link rel="stylesheet" href="../assets/design-system.css">
 <style>
@@ -47,7 +60,10 @@
   .intro{text-align:center;padding:22px 0 6px}
   .intro .eyebrow{font-size:var(--nk-fs-eyebrow);letter-spacing:.16em;text-transform:uppercase;color:var(--nk-accent);font-weight:700}
   h1{font-size:clamp(1.75rem,6.4vw,2.375rem);font-weight:800;letter-spacing:-.03em;line-height:1.15;margin-top:8px}
-  .intro .sub{color:var(--nk-ink-muted);font-size:.875rem;margin-top:8px}
+  h1 .en{display:block}
+  h1 .ko{display:block;margin-top:6px;font-size:clamp(.9375rem,3.4vw,1.0625rem);font-weight:600;letter-spacing:.06em;color:var(--nk-accent)}
+  .intro .sub{color:var(--nk-ink-muted);font-size:.875rem;margin-top:8px;line-height:1.55}
+  .intro .sub .en{display:block}
   .intro .sub b{color:var(--nk-ink);font-weight:600}
 
   /* ---------- Toolbar ---------- */
@@ -96,15 +112,32 @@
   .win{
     position:absolute;inset:0;display:grid;place-items:center;text-align:center;
     background:rgba(7,16,13,.94);border:1px solid var(--nk-hairline-accent);border-radius:14px;
-    padding:18px;animation:fade .3s ease;
+    padding:18px;animation:fade .3s ease;overflow-y:auto;
   }
   @keyframes fade{from{opacity:0}to{opacity:1}}
   .win[hidden]{display:none}
-  .win .big{font-size:1.625rem;font-weight:800;letter-spacing:-.02em}
+  .win .big{font-size:clamp(1.375rem,5.8vw,1.625rem);font-weight:800;letter-spacing:-.02em}
   .win .big span{color:var(--nk-accent)}
   .win .t{font-size:.875rem;color:var(--nk-ink-muted);margin-top:8px;line-height:1.55}
   .win .t b{color:var(--nk-ink)}
-  .win .btnrow{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:14px}
+  .win .buyMain{
+    display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px;padding:10px 12px;
+    border-radius:var(--nk-radius-md);border:1px solid var(--nk-hairline-accent);background:var(--nk-accent-soft);
+    color:var(--nk-accent-bright);text-align:left;font-size:var(--nk-fs-caption);font-weight:700;line-height:1.3;
+    transition:background-color var(--nk-dur) var(--nk-ease),border-color var(--nk-dur) var(--nk-ease);
+  }
+  .win .buyMain:hover{border-color:rgba(52,211,153,.6);background:var(--nk-accent-soft-2)}
+  .win .buyMain small{display:block;margin-top:1px;font-size:.6875rem;font-weight:500;color:var(--nk-ink-subtle)}
+  .win .buyMain .p{font-size:.875rem;font-weight:800;white-space:nowrap;font-variant-numeric:tabular-nums}
+  .win .row{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px}
+  .win .row a{
+    display:flex;align-items:center;justify-content:center;min-height:34px;padding:4px 6px;
+    border-radius:var(--nk-radius-md);border:1px solid var(--nk-hairline);background:var(--nk-surface-1);
+    color:var(--nk-ink-muted);font-size:.6875rem;font-weight:600;line-height:1.25;text-align:center;
+    transition:color var(--nk-dur) var(--nk-ease),border-color var(--nk-dur) var(--nk-ease),background-color var(--nk-dur) var(--nk-ease);
+  }
+  .win .row a:hover{color:var(--nk-ink);border-color:var(--nk-hairline-strong);background:var(--nk-surface-2)}
+  .win .btnrow{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:10px}
   .win .go{
     display:inline-flex;align-items:center;justify-content:center;min-height:38px;padding:0 14px;
     border-radius:var(--nk-radius-md);font-size:var(--nk-fs-caption);font-weight:700;
@@ -160,11 +193,12 @@
 
   /* ---------- Free sample PDF ---------- */
   .sample{
-    display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:12px;
+    display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px 12px;margin-top:12px;
     padding:12px 14px;border:1px solid var(--nk-hairline-accent);border-radius:var(--nk-radius-lg);
     background:var(--nk-accent-soft);font-size:var(--nk-fs-caption);color:var(--nk-ink-muted);line-height:1.45;
   }
   .sample b{color:var(--nk-ink);font-weight:600;display:block;font-size:var(--nk-fs-small)}
+  .sampleBtns{display:flex;flex-wrap:wrap;gap:6px;flex:0 0 auto;justify-content:flex-end}
 
   /* ---------- Store CTA ---------- */
   .cta{
@@ -185,9 +219,37 @@
   .cta .buy a .p{font-weight:800;white-space:nowrap;font-variant-numeric:tabular-nums}
   .cta .buy a.best .p{color:var(--nk-accent-bright)}
   .cta .buy a small{display:block;font-size:.6875rem;color:var(--nk-ink-subtle);font-weight:500;margin-top:2px}
+  .cta .label{margin-top:16px;font-size:var(--nk-fs-eyebrow);font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--nk-gold)}
+  .cta .also{display:grid;gap:8px;margin-top:8px}
+  .cta .alsoRow{
+    display:flex;align-items:center;justify-content:space-between;gap:8px 12px;padding:12px 14px;
+    border-radius:var(--nk-radius-lg);border:1px solid var(--nk-hairline);background:var(--nk-surface-1);
+    font-size:.875rem;font-weight:600;line-height:1.4;
+  }
+  .cta .alsoRow small{display:block;font-size:.6875rem;color:var(--nk-ink-subtle);font-weight:500;margin-top:2px}
+  .cta a.alsoRow{transition:background-color var(--nk-dur) var(--nk-ease),border-color var(--nk-dur) var(--nk-ease)}
+  .cta a.alsoRow:hover{border-color:var(--nk-hairline-strong);background:var(--nk-surface-2)}
+  .cta .alsoRow .p{font-weight:800;white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--nk-gold)}
+  .cta .gplay{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end}
+  .cta .gplay a{
+    display:inline-flex;align-items:center;min-height:32px;padding:0 10px;border-radius:var(--nk-radius-pill);
+    border:1px solid var(--nk-hairline-accent);background:var(--nk-accent-soft);color:var(--nk-accent-bright);
+    font-size:var(--nk-fs-caption);font-weight:700;white-space:nowrap;
+    transition:background-color var(--nk-dur) var(--nk-ease),border-color var(--nk-dur) var(--nk-ease);
+  }
+  .cta .gplay a:hover{background:var(--nk-accent-soft-2);border-color:rgba(52,211,153,.55)}
+  @media (max-width:480px){
+    .cta .alsoRow{flex-wrap:wrap;align-items:flex-start}
+    .cta .gplay{justify-content:flex-start}
+  }
   .cta .fine{font-size:var(--nk-fs-caption);color:var(--nk-ink-subtle);margin-top:12px;line-height:1.6}
   .cta .fine a{color:var(--nk-accent);border-bottom:1px solid rgba(52,211,153,.3)}
   .cta .fine a:hover{color:var(--nk-accent-bright)}
+
+  /* ---------- About (indexable English copy) ---------- */
+  .about{margin-top:28px;border-top:1px solid var(--nk-hairline);padding-top:16px}
+  .about h2{font-size:var(--nk-fs-body);font-weight:700}
+  .about p{font-size:var(--nk-fs-small);color:var(--nk-ink-muted);margin-top:6px;line-height:1.65}
 
   /* ---------- FAQ ---------- */
   .faq{margin-top:28px;border-top:1px solid var(--nk-hairline);padding-top:16px}
@@ -210,7 +272,7 @@
   .comments .giscus{min-height:120px}
 
   /* Korean line-breaking: wrap between words, not inside a word */
-  .intro .sub,.win .t,.sample span,.cta p,.cta .buy a,.cta .fine,.faq summary,.faq p,.comments .note{word-break:keep-all;overflow-wrap:break-word}
+  .intro .sub,.win .t,.win .buyMain,.sample span,.cta p,.cta .buy a,.cta .alsoRow,.cta .fine,.faq summary,.faq p,.comments .note{word-break:keep-all;overflow-wrap:break-word}
 
   /* ---------- Print header (screen hidden) ---------- */
   .printHead{display:none}
@@ -248,13 +310,13 @@
 
   <div class="top">
     <a class="brand" href="../"><span class="n">N</span>뉴킹덤 스튜디오</a>
-    <a class="store" href="https://newkingdom3.gumroad.com/l/daily-sudoku-vol-1-2-bundle" target="_blank" rel="noopener noreferrer">스도쿠 책 120퍼즐 · $7.99</a>
+    <a class="store" href="https://newkingdom3.gumroad.com/l/daily-sudoku-vol-1-2-bundle" target="_blank" rel="noopener noreferrer">합본 240퍼즐 · $7.99</a>
   </div>
 
   <section class="intro">
-    <div class="eyebrow">Daily Free Sudoku</div>
-    <h1>오늘의 무료 스도쿠</h1>
-    <p class="sub">가입 없이, 광고 없이, 하루 한 판. <b id="dateLabel"></b></p>
+    <div class="eyebrow">Free Sudoku Puzzles · No Signup</div>
+    <h1><span class="en" lang="en">Free Sudoku Puzzles</span><span class="ko">오늘의 무료 스도쿠</span></h1>
+    <p class="sub"><span class="en" lang="en">Play online free — no signup, no ads, right in your browser.</span>가입 없이, 광고 없이, 하루 한 판. <b id="dateLabel"></b></p>
   </section>
 
   <div class="printHead"><b>NewKingdom Studio · 오늘의 무료 스도쿠</b><br><span id="printMeta"></span></div>
@@ -277,9 +339,16 @@
       <div>
         <div class="big">정답입니다 <span>✓</span></div>
         <div class="t">이 퍼즐은 <b>무료</b>였습니다.<br>같은 방식으로 만든 <b>120문제</b>가 책에 들어 있습니다.</div>
+        <a class="buyMain" href="https://newkingdom3.gumroad.com/l/daily-sudoku-vol-1-2-bundle" target="_blank" rel="noopener noreferrer">
+          <span>Vol.1 + Vol.2 합본 · 240문제<small>PDF 2개 · 가장 저렴 · Gumroad</small></span><span class="p">$7.99 →</span>
+        </a>
+        <div class="row">
+          <a href="https://newkingdom3.gumroad.com/l/daily-sudoku-vol-1" target="_blank" rel="noopener noreferrer">Vol.1 $4.99</a>
+          <a href="https://newkingdom3.gumroad.com/l/daily-sudoku-vol-2" target="_blank" rel="noopener noreferrer">Vol.2 $4.99</a>
+          <a href="https://www.amazon.com/dp/B0HWPCCNKG" target="_blank" rel="noopener noreferrer">Amazon 페이퍼백 $9.99</a>
+          <a href="https://play.google.com/store/books/details?id=5sY_EgAAQBAJ" target="_blank" rel="noopener noreferrer">Google Play Books</a>
+        </div>
         <div class="btnrow">
-          <a class="go" href="https://newkingdom3.gumroad.com/l/daily-sudoku-vol-1-2-bundle" target="_blank" rel="noopener noreferrer">합본 $7.99 →</a>
-          <a class="go gold" href="https://newkingdom3.gumroad.com/l/daily-sudoku-vol-1" target="_blank" rel="noopener noreferrer">Vol.1 $4.99</a>
           <button class="again" id="againBtn">한 판 더</button>
         </div>
       </div>
@@ -322,22 +391,41 @@
 
   <div class="sample">
     <span><b>인쇄용 샘플 3문제 (PDF)</b>쉬움·보통·어려움 한 문제씩 + 정답</span>
-    <a class="nk-btn nk-btn--primary nk-btn--sm" href="free-sudoku-sample.pdf" download>PDF 받기</a>
+    <span class="sampleBtns">
+      <a class="nk-btn nk-btn--primary nk-btn--sm" href="free-sudoku-sample.pdf" download>PDF 받기</a>
+      <a class="nk-btn nk-btn--gold nk-btn--sm" href="#books">전체 책 보기</a>
+    </span>
   </div>
 
-  <section class="cta">
-    <h2>종이로 풀고 싶다면</h2>
+  <section class="cta" id="books" aria-labelledby="books-title">
+    <h2 id="books-title">더 풀고 싶다면 — Daily Sudoku Challenge</h2>
     <p>같은 방식으로 만든 인쇄용 스도쿠 책입니다. 한 페이지에 한 문제, 정답 전체 수록, 집 프린터로 바로 출력.</p>
     <div class="buy">
       <a class="best" href="https://newkingdom3.gumroad.com/l/daily-sudoku-vol-1-2-bundle" target="_blank" rel="noopener noreferrer">
-        <span>Vol.1 + Vol.2 합본<small>240문제 · PDF 2개 · 가장 저렴</small></span><span class="p">$7.99</span>
+        <span>Vol.1 + Vol.2 합본<small>240문제 · PDF 2개 · 가장 저렴 · Gumroad</small></span><span class="p">$7.99</span>
       </a>
       <a href="https://newkingdom3.gumroad.com/l/daily-sudoku-vol-1" target="_blank" rel="noopener noreferrer">
-        <span>Daily Sudoku Challenge Vol.1<small>120문제 · 96쪽 · 8.5×11in</small></span><span class="p">$4.99</span>
+        <span>Daily Sudoku Challenge Vol.1<small>120문제 · 96쪽 · 8.5×11in · Gumroad</small></span><span class="p">$4.99</span>
       </a>
       <a href="https://newkingdom3.gumroad.com/l/daily-sudoku-vol-2" target="_blank" rel="noopener noreferrer">
-        <span>Daily Sudoku Challenge Vol.2<small>120문제 · 난이도 한 단계 위</small></span><span class="p">$4.99</span>
+        <span>Daily Sudoku Challenge Vol.2<small>120문제 · 난이도 한 단계 위 · Gumroad</small></span><span class="p">$4.99</span>
       </a>
+    </div>
+    <div class="label">Print &amp; eBook</div>
+    <div class="also">
+      <a class="alsoRow" href="https://www.amazon.com/dp/B0HWPCCNKG" target="_blank" rel="noopener noreferrer">
+        <span><b>Amazon 페이퍼백 · Vol.1</b><small>Daily Sudoku Challenge Vol. 1 — 120문제 · 96쪽 · 종이 책</small></span><span class="p">$9.99 ↗</span>
+      </a>
+      <div class="alsoRow">
+        <span><b>Google Play Books · Vol.1~5</b><small>전자책 — 각 ₩9,000 · 66개국</small></span>
+        <span class="gplay">
+          <a href="https://play.google.com/store/books/details?id=5sY_EgAAQBAJ" target="_blank" rel="noopener noreferrer" aria-label="Daily Sudoku Challenge Vol. 1 on Google Play Books">Vol.1</a>
+          <a href="https://play.google.com/store/books/details?id=m39AEgAAQBAJ" target="_blank" rel="noopener noreferrer" aria-label="Daily Sudoku Challenge Vol. 2 on Google Play Books">Vol.2</a>
+          <a href="https://play.google.com/store/books/details?id=uiFBEgAAQBAJ" target="_blank" rel="noopener noreferrer" aria-label="Daily Sudoku Challenge Vol. 3 on Google Play Books">Vol.3</a>
+          <a href="https://play.google.com/store/books/details?id=naFBEgAAQBAJ" target="_blank" rel="noopener noreferrer" aria-label="Daily Sudoku Challenge Vol. 4 on Google Play Books">Vol.4</a>
+          <a href="https://play.google.com/store/books/details?id=URZCEgAAQBAJ" target="_blank" rel="noopener noreferrer" aria-label="Daily Sudoku Challenge Vol. 5 on Google Play Books">Vol.5</a>
+        </span>
+      </div>
     </div>
     <p class="fine">결제 즉시 PDF 다운로드 · 원하는 만큼 인쇄 가능 · <a href="https://newkingdom3.gumroad.com/" target="_blank" rel="noopener noreferrer">스토어 전체 보기</a></p>
   </section>
@@ -348,6 +436,11 @@
     <details><summary>책과 같은 문제인가요?</summary><p>아니요. 책에 들어 있는 120문제와 겹치지 않게 따로 만든 맛보기 퍼즐입니다. 인쇄용 샘플 3문제는 PDF로도 받을 수 있습니다.</p></details>
     <details><summary>인쇄해서 풀 수 있나요?</summary><p>보드 아래 <b>인쇄</b> 버튼을 누르면 종이에 맞게 크게 출력됩니다. 연필로 푸는 걸 좋아한다면 책이 더 편합니다.</p></details>
     <details><summary>정답은 어디 있나요?</summary><p>힌트 버튼으로 한 칸씩 열 수 있고, 다 풀면 자동으로 채점됩니다.</p></details>
+  </section>
+
+  <section class="about" lang="en">
+    <h2>Free Sudoku Puzzles — play online, no signup</h2>
+    <p>Daily Sudoku by NewKingdom Studio is a free Sudoku puzzle you can play right in your browser — no account, no download, no ads. Pick Easy, Medium or Hard, and use pencil notes, hints, undo, check and print. A new free Sudoku puzzle is ready every day (KST). When you finish, keep going with the printable Daily Sudoku Challenge books: 120 classic 9×9 puzzles each, with full solutions, on Gumroad, Google Play Books and Amazon.</p>
   </section>
 
   <section class="comments" id="comments" aria-labelledby="comments-title">
