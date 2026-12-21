@@ -202,7 +202,7 @@ components:
 > 같은 토큰·컴포넌트를 쓰도록 `assets/design-system.css`의 값과 이 문서를 항상 같이 맞춥니다.
 >
 > - 구현: `assets/design-system.css` (모든 토큰 접두사 `--nk-`)
-> - 페이지: `index.html` (허브), `play/index.html` (게임 — 페이지 전용 CSS는 인라인, 토큰은 공유)
+> - 페이지: `index.html` (허브), `play/index.html` (게임 — 영어 기본판), `play/ko/index.html` (한국어판), `play/printable-sudoku/index.html`·`play/how-to-play-sudoku/index.html` (영문 롱테일 안내 페이지). 게임 페이지 전용 CSS는 인라인, 토큰은 공유
 > - 외부 의존성 없음 · 빌드 단계 없음 · 폰트는 시스템 스택
 
 ## 1. Visual Theme & Atmosphere

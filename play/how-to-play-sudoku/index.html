@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>How to Play Sudoku — Rules, Tips for Beginners &amp; Free Practice</title>
+<meta name="description" content="Learn how to play Sudoku in a minute: the three rules of a 9×9 grid, how to solve your first puzzle step by step, simple solving tips, and how to use the free online board with notes, hints and print.">
+<meta name="theme-color" content="#07100d">
+<link rel="canonical" href="https://imnewking-lab.github.io/play/how-to-play-sudoku/">
+<meta property="og:site_name" content="NewKingdom Studio">
+<meta property="og:title" content="How to Play Sudoku — Rules, Tips for Beginners &amp; Free Practice">
+<meta property="og:description" content="The three rules of Sudoku, a step-by-step first puzzle, and simple tips for beginners — then practice free online, no signup.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://imnewking-lab.github.io/play/how-to-play-sudoku/">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://imnewking-lab.github.io/play/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Free Sudoku Puzzles — play online free, no signup">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="How to Play Sudoku — Rules, Tips for Beginners &amp; Free Practice">
+<meta name="twitter:description" content="The three rules of Sudoku, a step-by-step first puzzle, and simple tips — then practice free online, no signup.">
+<meta name="twitter:image" content="https://imnewking-lab.github.io/play/og-image.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2307100d'/%3E%3Cpath d='M16 46V18h6l14 18V18h6v28h-6L22 28v18z' fill='%2334d399'/%3E%3C/svg%3E">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"HowTo","name":"How to Play Sudoku","description":"Learn the three rules of Sudoku and how to solve your first 9×9 puzzle step by step.","inLanguage":"en","totalTime":"PT1M","tool":[{"@type":"HowToTool","name":"A 9×9 Sudoku grid (or the free online board)"}],"step":[{"@type":"HowToStep","name":"Learn the three rules","text":"Fill the empty cells so that every row, every column and every 3×3 box contains each digit from 1 to 9 exactly once."},{"@type":"HowToStep","name":"Start with a full unit","text":"Scan rows, columns and boxes for one that already has eight numbers. Only one digit is missing, so it goes in the last empty cell."},{"@type":"HowToStep","name":"Cross-hatch one number at a time","text":"Pick a digit, say 5. Check where 5 already appears in rows and columns to see which cells in a box it cannot go in. When one cell is left, place the 5."},{"@type":"HowToStep","name":"Use pencil notes when stuck","text":"Write small candidate digits in a cell to keep track of the numbers that could go there. Remove a candidate whenever that number appears in the same row, column or box."},{"@type":"HowToStep","name":"Never guess","text":"A proper Sudoku puzzle has exactly one solution and can be solved by logic alone. If you find yourself guessing, look for a different row, column or box with only one missing number."}]}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is Sudoku hard to learn?","acceptedAnswer":{"@type":"Answer","text":"No. The rules take about a minute: every row, column and 3×3 box must contain the digits 1 to 9 exactly once. Easy puzzles can be finished in a few minutes."}},{"@type":"Question","name":"Do I need to guess in Sudoku?","acceptedAnswer":{"@type":"Answer","text":"No. Every puzzle on the free Daily Sudoku board has one unique solution and can be solved by logic alone. Guessing usually leads to mistakes."}},{"@type":"Question","name":"Is Sudoku a math game?","acceptedAnswer":{"@type":"Answer","text":"Not really. Sudoku is a logic puzzle — the digits 1 to 9 are simply nine different symbols. You never add, subtract or multiply."}},{"@type":"Question","name":"Can a Sudoku puzzle have more than one solution?","acceptedAnswer":{"@type":"Answer","text":"A well-made Sudoku puzzle has exactly one solution. The puzzles on this site are generated and checked to have a single solution."}}]}
+</script>
+<link rel="stylesheet" href="../../assets/design-system.css">
+<style>
+  *{-webkit-tap-highlight-color:transparent}
+  body{padding-bottom:24px}
+  .wrap{position:relative;z-index:1;max-width:720px;margin:0 auto;padding:0 var(--nk-gutter)}
+
+  /* Top bar */
+  .top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:16px 0 4px}
+  .top .brand{display:inline-flex;align-items:center;gap:9px;min-height:36px;font-size:var(--nk-fs-small);font-weight:700;color:var(--nk-ink);letter-spacing:.01em}
+  .top .brand .n{width:26px;height:26px;border-radius:8px;display:grid;place-items:center;background:var(--nk-accent-soft);border:1px solid var(--nk-hairline-accent);color:var(--nk-accent);font-size:.75rem;font-weight:800}
+  .top .playlink{display:inline-flex;align-items:center;gap:6px;min-height:34px;padding:0 12px;border:1px solid var(--nk-hairline-accent);border-radius:var(--nk-radius-pill);background:var(--nk-accent-soft);color:var(--nk-accent-bright);font-size:var(--nk-fs-caption);font-weight:700;white-space:nowrap;transition:background-color var(--nk-dur) var(--nk-ease),border-color var(--nk-dur) var(--nk-ease)}
+  .top .playlink:hover{background:var(--nk-accent-soft-2);border-color:rgba(52,211,153,.55)}
+
+  /* Hero */
+  .hero{padding:26px 0 0}
+  .hero h1{font-size:clamp(1.75rem,6vw,2.375rem);font-weight:800;letter-spacing:-.03em;line-height:1.12;margin-top:12px}
+  .lead{font-size:var(--nk-fs-body);color:var(--nk-ink-muted);margin-top:10px;line-height:1.65;max-width:58ch}
+  .heroBtns{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+
+  /* Sections */
+  .block{margin-top:32px;border-top:1px solid var(--nk-hairline);padding-top:20px}
+  .block h2{font-size:var(--nk-fs-h2);font-weight:700;letter-spacing:-.01em;line-height:1.3}
+  .block h3{font-size:var(--nk-fs-h3);font-weight:700;letter-spacing:-.005em;margin-top:16px}
+  .block p{font-size:var(--nk-fs-small);color:var(--nk-ink-muted);line-height:1.65;margin-top:8px}
+  .block a.inline{color:var(--nk-accent);border-bottom:1px solid rgba(52,211,153,.3)}
+  .block a.inline:hover{color:var(--nk-accent-bright)}
+  .list,.steps{margin:12px 0 0;padding-left:20px;display:grid;gap:7px;font-size:var(--nk-fs-small);color:var(--nk-ink-muted);line-height:1.6}
+  .list li::marker,.steps li::marker{color:var(--nk-accent);font-weight:700}
+  .list b,.steps b{color:var(--nk-ink);font-weight:600}
+
+  /* Rules cards */
+  .rules{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
+  .rule{padding:14px;border:1px solid var(--nk-hairline);border-radius:var(--nk-radius-lg);background:var(--nk-surface-1)}
+  .rule .k{font-size:var(--nk-fs-eyebrow);font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--nk-accent)}
+  .rule b{display:block;margin-top:4px;font-size:.875rem;font-weight:700}
+  .rule small{display:block;margin-top:4px;font-size:var(--nk-fs-caption);color:var(--nk-ink-subtle);line-height:1.5}
+
+  /* Mini demo box */
+  .demo{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin-top:14px;padding:14px;border:1px solid var(--nk-hairline);border-radius:var(--nk-radius-lg);background:var(--nk-surface-1)}
+  .demoGrid{display:grid;grid-template-columns:repeat(3,34px);grid-template-rows:repeat(3,34px);border:2px solid rgba(255,255,255,.26);border-radius:8px;overflow:hidden;background:#091712;flex:0 0 auto}
+  .demoGrid span{display:grid;place-items:center;font-size:1rem;font-weight:700;color:var(--nk-ink);border-right:1px solid rgba(255,255,255,.075);border-bottom:1px solid rgba(255,255,255,.075)}
+  .demoGrid span:nth-child(3n){border-right:0}
+  .demoGrid span:nth-child(n+7){border-bottom:0}
+  .demoGrid span.missing{color:var(--nk-accent-bright);background:var(--nk-accent-soft-2)}
+  .demoCap{font-size:var(--nk-fs-small);color:var(--nk-ink-muted);line-height:1.6;flex:1 1 180px}
+
+  /* Keyboard keys */
+  kbd{display:inline-block;min-width:22px;padding:1px 6px;border:1px solid var(--nk-hairline-strong);border-radius:6px;background:var(--nk-surface-2);color:var(--nk-ink);font-family:inherit;font-size:.75rem;font-weight:600;text-align:center;line-height:1.5}
+
+  /* FAQ */
+  .faq{margin-top:32px;border-top:1px solid var(--nk-hairline);padding-top:20px}
+  .faq h2{font-size:var(--nk-fs-h2);font-weight:700;letter-spacing:-.01em}
+  .faq details{border-bottom:1px solid var(--nk-hairline)}
+  .faq summary{font-size:.875rem;font-weight:600;cursor:pointer;list-style:none;min-height:46px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"+";color:var(--nk-accent);font-weight:700}
+  .faq details[open] summary::after{content:"−"}
+  .faq p{font-size:var(--nk-fs-small);color:var(--nk-ink-muted);padding-bottom:12px;line-height:1.65}
+
+  /* CTA panel */
+  .cta{margin-top:32px;padding:20px;border:1px solid var(--nk-hairline-accent);border-radius:var(--nk-radius-2xl);background:linear-gradient(155deg, rgba(52,211,153,.13), rgba(52,211,153,.02) 55%), var(--nk-surface-1);box-shadow:var(--nk-shadow-accent),var(--nk-highlight-top)}
+  .cta h2{font-size:var(--nk-fs-h3);font-weight:700}
+  .cta p{font-size:var(--nk-fs-small);color:var(--nk-ink-muted);margin-top:6px;line-height:1.6}
+  .ctaBtns{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+
+  .next{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
+  .next a{display:block;padding:14px 16px;border:1px solid var(--nk-hairline);border-radius:var(--nk-radius-lg);background:var(--nk-surface-1);transition:background-color var(--nk-dur) var(--nk-ease),border-color var(--nk-dur) var(--nk-ease)}
+  .next a:hover{border-color:var(--nk-hairline-accent);background:var(--nk-surface-2)}
+  .next b{display:block;font-size:.875rem;font-weight:700}
+  .next small{display:block;margin-top:2px;font-size:var(--nk-fs-caption);color:var(--nk-ink-subtle);line-height:1.45}
+
+  @media (max-width:520px){
+    .rules{grid-template-columns:1fr}
+  }
+  @media (max-width:480px){
+    .next{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <a class="brand" href="../../"><span class="n">N</span>NewKingdom Studio</a>
+    <a class="playlink" href="../">Play free Sudoku <span aria-hidden="true">→</span></a>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="nk-chip nk-chip--accent"><span class="dot"></span>How to Play Sudoku · Beginner Guide</div>
+      <h1>How to Play Sudoku</h1>
+      <p class="lead">Sudoku looks like a wall of numbers, but the rules take about a minute to learn. Here are the three rules, how to solve your first 9×9 puzzle step by step, and a few simple tips — then you can practice free online, no signup.</p>
+      <div class="heroBtns">
+        <a class="nk-btn nk-btn--primary" href="../">Play free Sudoku online</a>
+        <a class="nk-btn nk-btn--gold" href="../printable-sudoku/">Get the printable PDF</a>
+      </div>
+    </section>
+
+    <section class="block">
+      <h2>The rules of Sudoku</h2>
+      <p>A Sudoku board is a 9×9 grid, divided into nine 3×3 boxes. Some cells already hold numbers (the <b>givens</b>); the rest are empty. Your job is to fill every empty cell using the digits 1 to 9 so that all three rules hold:</p>
+      <div class="rules">
+        <div class="rule">
+          <span class="k">Rule 1</span>
+          <b>Every row</b>
+          <small>Each row of 9 cells contains the digits 1 to 9, once each.</small>
+        </div>
+        <div class="rule">
+          <span class="k">Rule 2</span>
+          <b>Every column</b>
+          <small>Each column of 9 cells contains the digits 1 to 9, once each.</small>
+        </div>
+        <div class="rule">
+          <span class="k">Rule 3</span>
+          <b>Every 3×3 box</b>
+          <small>Each of the nine boxes contains the digits 1 to 9, once each.</small>
+        </div>
+      </div>
+      <p>That is the whole game. There is no adding or multiplying — the digits 1 to 9 are just nine different symbols. No digit may repeat in the same row, column or box.</p>
+    </section>
+
+    <section class="block">
+      <h2>How to solve your first puzzle, step by step</h2>
+      <ol class="steps">
+        <li><b>Look for a unit with eight numbers.</b> Check every row, column and box for one that is almost full — it has eight digits, so the single empty cell must be the ninth digit.</li>
+        <li><b>Cross-hatch one digit at a time.</b> Pick a digit, say 5. Find where 5 already appears in the rows and columns that cross a box. Those cells cannot be 5, so if only one cell in the box is free, that is where 5 goes.</li>
+        <li><b>Go back and forth.</b> Every number you place rules out that number for its row, its column and its box. Each placement makes the next one easier.</li>
+        <li><b>Use pencil notes when you get stuck.</b> Write small candidate digits in a cell to remember what could go there, and cross a candidate out whenever that digit is placed in the same row, column or box.</li>
+        <li><b>Never guess.</b> A well-made Sudoku has exactly one solution and can be solved by logic alone. If you find yourself guessing, there is a simpler move somewhere else on the board.</li>
+      </ol>
+
+      <h3>A first move in one picture</h3>
+      <p>Here is a single 3×3 box with eight digits already placed. The box still needs all digits from 1 to 9, so the last cell can only be <b>9</b>.</p>
+      <div class="demo">
+        <div class="demoGrid" role="img" aria-label="A 3 by 3 Sudoku box with the digits 1 to 8 placed and the last cell filled in with 9">
+          <span>1</span><span>2</span><span>3</span>
+          <span>4</span><span>5</span><span>6</span>
+          <span>7</span><span>8</span><span class="missing">9</span>
+        </div>
+        <p class="demoCap">The same idea works for a full row or column: eight digits filled in means the last cell has only one possible answer.</p>
+      </div>
+    </section>
+
+    <section class="block">
+      <h2>Simple tips to solve Sudoku faster</h2>
+      <ul class="list">
+        <li><b>Start with the most common digit.</b> If 7 appears often on the board, it will be the easiest digit to place in the remaining boxes.</li>
+        <li><b>Scan by box, then by row and column.</b> Cross-hatching is faster than checking cells one by one.</li>
+        <li><b>Watch for a cell with only one candidate.</b> If every other digit is already used in the cell's row, column or box, that digit is the answer (a “naked single”).</li>
+        <li><b>Watch for a digit with only one possible cell.</b> If a digit can go in just one cell of a row, column or box, it must go there (a “hidden single”).</li>
+        <li><b>Start on Easy.</b> Easy puzzles need only these two moves, so they are the best place to build speed.</li>
+      </ul>
+    </section>
+
+    <section class="block">
+      <h2>How to use the free online Sudoku board</h2>
+      <p>The free <a class="inline" href="../">Daily Sudoku</a> works right in your browser — no account, no download, no ads. Pick <b>Easy</b>, <b>Medium</b> or <b>Hard</b>, tap a cell and enter a digit from the number pad. The small number in the corner of each pad button shows how many of that digit are still left to place.</p>
+      <ul class="list">
+        <li><b>Notes</b> — pencil mode for candidates. Every digit you place is automatically removed from the notes of cells that can see it.</li>
+        <li><b>Undo</b> — take back the last move. <b>Check</b> marks any wrong cells in red.</li>
+        <li><b>Hint</b> — reveals one cell. You get up to 3 hints per puzzle.</li>
+        <li><b>Print</b> — prints a large black-and-white grid ready for pencil. <b>New puzzle</b> switches to another puzzle of the same level.</li>
+        <li><b>Keyboard</b> — <kbd>1</kbd>–<kbd>9</kbd> to enter, <kbd>Backspace</kbd> to erase, arrows to move, <kbd>N</kbd> notes, <kbd>H</kbd> hint, <kbd>P</kbd> print, <kbd>Ctrl+Z</kbd> undo.</li>
+      </ul>
+      <p>Your progress is saved in the browser automatically, so you can come back and finish later. A new free puzzle is ready every day at midnight KST.</p>
+    </section>
+
+    <section class="faq" aria-labelledby="faq-title">
+      <h2 id="faq-title">How to Play Sudoku — frequently asked questions</h2>
+      <details><summary>Is Sudoku hard to learn?</summary><p>No. The rules take about a minute: every row, column and 3×3 box must contain the digits 1 to 9 exactly once. Easy puzzles can be finished in a few minutes.</p></details>
+      <details><summary>Do I need to guess in Sudoku?</summary><p>No. Every puzzle on the free Daily Sudoku board has one unique solution and can be solved by logic alone. Guessing usually leads to mistakes.</p></details>
+      <details><summary>Is Sudoku a math game?</summary><p>Not really. Sudoku is a logic puzzle — the digits 1 to 9 are simply nine different symbols. You never add, subtract or multiply.</p></details>
+      <details><summary>Can a Sudoku puzzle have more than one solution?</summary><p>A well-made Sudoku puzzle has exactly one solution. The puzzles on this site are generated and checked to have a single solution.</p></details>
+    </section>
+
+    <section class="cta" aria-labelledby="cta-title">
+      <h2 id="cta-title">Ready to play?</h2>
+      <p>Play today's free puzzle online, or print a set and solve it with a pencil.</p>
+      <div class="ctaBtns">
+        <a class="nk-btn nk-btn--primary" href="../">Play free Sudoku</a>
+        <a class="nk-btn nk-btn--gold" href="../printable-sudoku/">Printable Sudoku PDF</a>
+      </div>
+    </section>
+
+    <section class="block">
+      <h2>Keep reading</h2>
+      <div class="next">
+        <a href="../printable-sudoku/">
+          <b>Printable Sudoku Puzzles →</b>
+          <small>Free PDF sample and 120-puzzle books with full solutions</small>
+        </a>
+        <a href="../">
+          <b>Free Sudoku Puzzles →</b>
+          <small>Play online free — a new Easy, Medium or Hard puzzle every day</small>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="nk-footer">
+    <div class="nk-footer__brand">NewKingdom Studio</div>
+    <div class="nk-footer__meta">© 2026 NewKingdom Studio · NewKing</div>
+    <div class="nk-footer__links">
+      <a href="../../">Official link hub</a>
+      <a href="../">Free Sudoku Puzzles</a>
+      <a href="../printable-sudoku/">Printable Sudoku</a>
+      <a href="https://newkingdom3.gumroad.com/" target="_blank" rel="noopener noreferrer">Gumroad store</a>
+    </div>
+  </footer>
+</div>
+</body>
+</html>

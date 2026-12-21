@@ -1,19 +1,22 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Free Sudoku Puzzles — Play Online Free, No Signup | Daily Sudoku</title>
-<meta name="description" content="Play free Sudoku puzzles online — no signup, no ads, right in your browser. Easy, medium and hard 9×9 Sudoku, new every day, printable PDF. 가입 없이 무료 스도쿠.">
+<meta name="description" content="Play free Sudoku puzzles online — no signup, no ads, right in your browser. Easy, medium and hard 9×9 Sudoku, a new puzzle every day, plus a printable PDF sample.">
 <meta name="theme-color" content="#07100d">
 <link rel="canonical" href="https://imnewking-lab.github.io/play/">
+<link rel="alternate" hreflang="en" href="https://imnewking-lab.github.io/play/">
+<link rel="alternate" hreflang="ko" href="https://imnewking-lab.github.io/play/ko/">
+<link rel="alternate" hreflang="x-default" href="https://imnewking-lab.github.io/play/">
 <meta property="og:site_name" content="NewKingdom Studio">
 <meta property="og:title" content="Free Sudoku Puzzles — Play Online Free, No Signup">
 <meta property="og:description" content="Play free Sudoku puzzles in your browser — easy, medium and hard, no signup, no ads. A new daily Sudoku every day, plus a printable PDF sample and 120-puzzle books.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://imnewking-lab.github.io/play/">
-<meta property="og:locale" content="ko_KR">
-<meta property="og:locale:alternate" content="en_US">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ko_KR">
 <meta property="og:image" content="https://imnewking-lab.github.io/play/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -24,10 +27,10 @@
 <meta name="twitter:image" content="https://imnewking-lab.github.io/play/og-image.png">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2307100d'/%3E%3Cpath d='M16 46V18h6l14 18V18h6v28h-6L22 28v18z' fill='%2334d399'/%3E%3C/svg%3E">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"WebApplication","name":"Free Sudoku Puzzles — Daily Sudoku (오늘의 무료 스도쿠)","url":"https://imnewking-lab.github.io/play/","description":"Play free Sudoku puzzles online in your browser — no signup, no ads. Easy, medium and hard 9×9 Sudoku with a new free daily puzzle, a printable PDF sample and 120-puzzle books.","applicationCategory":"GameApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","inLanguage":["ko","en"],"isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"NewKingdom Studio","url":"https://imnewking-lab.github.io/"}}
+{"@context":"https://schema.org","@type":"WebApplication","name":"Free Sudoku Puzzles — Daily Sudoku","url":"https://imnewking-lab.github.io/play/","description":"Play free Sudoku puzzles online in your browser — no signup, no ads. Easy, medium and hard 9×9 Sudoku with a new free daily puzzle, a printable PDF sample and 120-puzzle books.","applicationCategory":"GameApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","inLanguage":["en"],"isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"NewKingdom Studio","url":"https://imnewking-lab.github.io/"}}
 </script>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"이 퍼즐은 정말 무료인가요?","acceptedAnswer":{"@type":"Answer","text":"네. 회원가입도, 결제도, 광고도 없습니다. 매일 자정(한국 시간)에 새 퍼즐로 바뀝니다."}},{"@type":"Question","name":"책과 같은 문제인가요?","acceptedAnswer":{"@type":"Answer","text":"아니요. 책에 들어 있는 120문제와 겹치지 않게 따로 만든 맛보기 퍼즐입니다. 인쇄용 샘플 3문제는 PDF로도 받을 수 있습니다."}},{"@type":"Question","name":"인쇄해서 풀 수 있나요?","acceptedAnswer":{"@type":"Answer","text":"보드 아래 인쇄 버튼을 누르면 종이에 맞게 크게 출력됩니다. 연필로 푸는 걸 좋아한다면 책이 더 편합니다."}},{"@type":"Question","name":"정답은 어디 있나요?","acceptedAnswer":{"@type":"Answer","text":"힌트 버튼으로 한 칸씩 열 수 있고, 다 풀면 자동으로 채점됩니다."}}]}
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is this puzzle really free?","acceptedAnswer":{"@type":"Answer","text":"Yes. No signup, no payment, no ads. A new puzzle appears every day at midnight KST (10:00 a.m. ET / 7:00 a.m. PT)."}},{"@type":"Question","name":"Are these the puzzles from the books?","acceptedAnswer":{"@type":"Answer","text":"No. They are sample puzzles made separately so they don't repeat the 120 puzzles in each book. A 3-puzzle printable sample is also available as a PDF."}},{"@type":"Question","name":"Can I print it?","acceptedAnswer":{"@type":"Answer","text":"Press Print below the board for a large, paper-ready page. If you prefer pencil, the books are easier."}},{"@type":"Question","name":"Where are the solutions?","acceptedAnswer":{"@type":"Answer","text":"Use Hint to reveal one cell at a time; when the board is full it is checked automatically."}}]}
 </script>
 <link rel="stylesheet" href="../assets/design-system.css">
 <style>
@@ -40,7 +43,7 @@
   body{padding-bottom:24px}
 
   /* ---------- Top bar ---------- */
-  .top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 0 4px}
+  .top{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:16px 0 4px}
   .top .brand{display:inline-flex;align-items:center;gap:9px;min-height:36px;font-size:var(--nk-fs-small);font-weight:700;color:var(--nk-ink);letter-spacing:.01em}
   .top .brand .n{
     width:26px;height:26px;border-radius:8px;display:grid;place-items:center;
@@ -54,7 +57,16 @@
     border-radius:var(--nk-radius-pill);font-size:var(--nk-fs-caption);font-weight:700;white-space:nowrap;
     transition:background-color var(--nk-dur) var(--nk-ease),border-color var(--nk-dur) var(--nk-ease);
   }
+  .top .store{margin-left:auto}
   .top .store:hover{background:rgba(232,201,122,.2);border-color:rgba(232,201,122,.55)}
+  .topLeft{display:inline-flex;align-items:center;gap:8px;min-width:0}
+  .top .lang{
+    display:inline-flex;align-items:center;min-height:30px;padding:0 10px;
+    border:1px solid var(--nk-hairline);border-radius:var(--nk-radius-pill);
+    font-size:var(--nk-fs-caption);font-weight:700;color:var(--nk-ink-muted);white-space:nowrap;
+    transition:color var(--nk-dur) var(--nk-ease),border-color var(--nk-dur) var(--nk-ease);
+  }
+  .top .lang:hover{color:var(--nk-ink);border-color:var(--nk-hairline-strong)}
 
   /* ---------- Intro ---------- */
   .intro{text-align:center;padding:22px 0 6px}
@@ -250,6 +262,9 @@
   .about{margin-top:28px;border-top:1px solid var(--nk-hairline);padding-top:16px}
   .about h2{font-size:var(--nk-fs-body);font-weight:700}
   .about p{font-size:var(--nk-fs-small);color:var(--nk-ink-muted);margin-top:6px;line-height:1.65}
+  .about p + p{margin-top:8px}
+  .about a{color:var(--nk-accent);border-bottom:1px solid rgba(52,211,153,.3)}
+  .about a:hover{color:var(--nk-accent-bright)}
 
   /* ---------- FAQ ---------- */
   .faq{margin-top:28px;border-top:1px solid var(--nk-hairline);padding-top:16px}
@@ -278,8 +293,11 @@
   .printHead{display:none}
 
   @media (max-width:420px){
+    .top{padding-top:12px}
     .top .store{font-size:.6875rem;min-height:32px;padding:0 10px}
-    .top .brand{font-size:var(--nk-fs-caption)}
+    .top .brand{font-size:.6875rem}
+    .top .brand .n{width:22px;height:22px;border-radius:7px}
+    .top .lang{min-height:28px;padding:0 8px;font-size:.6875rem}
   }
   @media (max-width:380px){
     .actions{grid-template-columns:repeat(3,1fr)}
@@ -309,23 +327,26 @@
 <div class="wrap">
 
   <div class="top">
-    <a class="brand" href="../"><span class="n">N</span>뉴킹덤 스튜디오</a>
-    <a class="store" href="https://newkingdom3.gumroad.com/l/daily-sudoku-vol-1-2-bundle" target="_blank" rel="noopener noreferrer">합본 240퍼즐 · $7.99</a>
+    <div class="topLeft">
+      <a class="brand" href="../"><span class="n">N</span>NewKingdom Studio</a>
+      <a class="lang" href="ko/" hreflang="ko" lang="ko">한국어</a>
+    </div>
+    <a class="store" href="https://newkingdom3.gumroad.com/l/daily-sudoku-vol-1-2-bundle" target="_blank" rel="noopener noreferrer">240-puzzle bundle · $7.99</a>
   </div>
 
   <section class="intro">
     <div class="eyebrow">Free Sudoku Puzzles · No Signup</div>
-    <h1><span class="en" lang="en">Free Sudoku Puzzles</span><span class="ko">오늘의 무료 스도쿠</span></h1>
-    <p class="sub"><span class="en" lang="en">Play online free — no signup, no ads, right in your browser.</span>가입 없이, 광고 없이, 하루 한 판. <b id="dateLabel"></b></p>
+    <h1><span class="en">Free Sudoku Puzzles</span><span class="ko">Daily Free Sudoku</span></h1>
+    <p class="sub">Play online free — no signup, no ads, right in your browser. <b id="dateLabel"></b></p>
   </section>
 
-  <div class="printHead"><b>NewKingdom Studio · 오늘의 무료 스도쿠</b><br><span id="printMeta"></span></div>
+  <div class="printHead"><b>NewKingdom Studio · Daily Free Sudoku</b><br><span id="printMeta"></span></div>
 
   <section class="toolbar">
-    <div class="levels" role="tablist" aria-label="난이도">
-      <button role="tab" data-level="0" aria-selected="true">쉬움</button>
-      <button role="tab" data-level="1" aria-selected="false">보통</button>
-      <button role="tab" data-level="2" aria-selected="false">어려움</button>
+    <div class="levels" role="tablist" aria-label="Difficulty">
+      <button role="tab" data-level="0" aria-selected="true">Easy</button>
+      <button role="tab" data-level="1" aria-selected="false">Medium</button>
+      <button role="tab" data-level="2" aria-selected="false">Hard</button>
     </div>
     <div class="timer">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7.5V12l3 2"/></svg>
@@ -334,22 +355,22 @@
   </section>
 
   <section class="boardWrap">
-    <div class="board" id="board" role="grid" aria-label="스도쿠 보드"></div>
+    <div class="board" id="board" role="grid" aria-label="Sudoku board"></div>
     <div class="win" id="win" hidden>
       <div>
-        <div class="big">정답입니다 <span>✓</span></div>
-        <div class="t">이 퍼즐은 <b>무료</b>였습니다.<br>같은 방식으로 만든 <b>120문제</b>가 책에 들어 있습니다.</div>
+        <div class="big">Solved! <span>✓</span></div>
+        <div class="t">This puzzle was <b>free</b>.<br>The book has <b>120 more puzzles</b> built the same way.</div>
         <a class="buyMain" href="https://newkingdom3.gumroad.com/l/daily-sudoku-vol-1-2-bundle" target="_blank" rel="noopener noreferrer">
-          <span>Vol.1 + Vol.2 합본 · 240문제<small>PDF 2개 · 가장 저렴 · Gumroad</small></span><span class="p">$7.99 →</span>
+          <span>Vol. 1 + 2 Bundle · 240 puzzles<small>2 PDFs · Best value · Gumroad</small></span><span class="p">$7.99 →</span>
         </a>
         <div class="row">
           <a href="https://newkingdom3.gumroad.com/l/daily-sudoku-vol-1" target="_blank" rel="noopener noreferrer">Vol.1 $4.99</a>
           <a href="https://newkingdom3.gumroad.com/l/daily-sudoku-vol-2" target="_blank" rel="noopener noreferrer">Vol.2 $4.99</a>
-          <a href="https://www.amazon.com/dp/B0HWPCCNKG" target="_blank" rel="noopener noreferrer">Amazon 페이퍼백 $9.99</a>
+          <a href="https://www.amazon.com/dp/B0HWPCCNKG" target="_blank" rel="noopener noreferrer">Amazon paperback $9.99</a>
           <a href="https://play.google.com/store/books/details?id=5sY_EgAAQBAJ" target="_blank" rel="noopener noreferrer">Google Play Books</a>
         </div>
         <div class="btnrow">
-          <button class="again" id="againBtn">한 판 더</button>
+          <button class="again" id="againBtn">Play again</button>
         </div>
       </div>
     </div>
@@ -363,61 +384,61 @@
   <div class="pad" id="pad"></div>
 
   <div class="actions">
-    <button id="notesBtn" type="button" aria-pressed="false" title="메모 (N)">
+    <button id="notesBtn" type="button" aria-pressed="false" title="Notes (N)">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16v4Z"/><path d="m14 6 4 4"/></svg>
-      메모
+      Notes
     </button>
-    <button id="undoBtn" type="button" title="되돌리기 (Ctrl+Z)">
+    <button id="undoBtn" type="button" title="Undo (Ctrl+Z)">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5"/><path d="M4 9h9a6 6 0 0 1 0 12H8"/></svg>
-      되돌리기
+      Undo
     </button>
-    <button id="hintBtn" type="button" title="힌트 (H)">
+    <button id="hintBtn" type="button" title="Hint (H)">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9V15h7v-1.1A6 6 0 0 0 12 3Z"/></svg>
-      힌트
+      Hint
     </button>
-    <button id="checkBtn" type="button" title="확인">
+    <button id="checkBtn" type="button" title="Check">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7"/></svg>
-      확인
+      Check
     </button>
-    <button id="printBtn" type="button" title="인쇄 (P)">
+    <button id="printBtn" type="button" title="Print (P)">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M7 9V4h10v5"/><rect x="4" y="9" width="16" height="7" rx="2"/><path d="M7 16h10v4H7z"/></svg>
-      인쇄
+      Print
     </button>
-    <button id="newBtn" type="button" title="다른 퍼즐">
+    <button id="newBtn" type="button" title="New puzzle">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></svg>
-      다른 퍼즐
+      New puzzle
     </button>
   </div>
 
   <div class="sample">
-    <span><b>인쇄용 샘플 3문제 (PDF)</b>쉬움·보통·어려움 한 문제씩 + 정답</span>
+    <span><b>3-puzzle printable sample (PDF)</b>One Easy, Medium and Hard + solutions</span>
     <span class="sampleBtns">
-      <a class="nk-btn nk-btn--primary nk-btn--sm" href="free-sudoku-sample.pdf" download>PDF 받기</a>
-      <a class="nk-btn nk-btn--gold nk-btn--sm" href="#books">전체 책 보기</a>
+      <a class="nk-btn nk-btn--primary nk-btn--sm" href="free-sudoku-sample.pdf" download>Download PDF</a>
+      <a class="nk-btn nk-btn--gold nk-btn--sm" href="#books">See all books</a>
     </span>
   </div>
 
   <section class="cta" id="books" aria-labelledby="books-title">
-    <h2 id="books-title">더 풀고 싶다면 — Daily Sudoku Challenge</h2>
-    <p>같은 방식으로 만든 인쇄용 스도쿠 책입니다. 한 페이지에 한 문제, 정답 전체 수록, 집 프린터로 바로 출력.</p>
+    <h2 id="books-title">Want more? — Daily Sudoku Challenge</h2>
+    <p>Printable puzzle books built the same way. Two puzzles per page, all solutions included, print at home.</p>
     <div class="buy">
       <a class="best" href="https://newkingdom3.gumroad.com/l/daily-sudoku-vol-1-2-bundle" target="_blank" rel="noopener noreferrer">
-        <span>Vol.1 + Vol.2 합본<small>240문제 · PDF 2개 · 가장 저렴 · Gumroad</small></span><span class="p">$7.99</span>
+        <span>Vol. 1 + 2 Bundle<small>240 puzzles · 2 PDFs · Best value · Gumroad</small></span><span class="p">$7.99</span>
       </a>
       <a href="https://newkingdom3.gumroad.com/l/daily-sudoku-vol-1" target="_blank" rel="noopener noreferrer">
-        <span>Daily Sudoku Challenge Vol.1<small>120문제 · 96쪽 · 8.5×11in · Gumroad</small></span><span class="p">$4.99</span>
+        <span>Daily Sudoku Challenge Vol. 1<small>120 puzzles · 96 pages · 8.5×11 in · Gumroad</small></span><span class="p">$4.99</span>
       </a>
       <a href="https://newkingdom3.gumroad.com/l/daily-sudoku-vol-2" target="_blank" rel="noopener noreferrer">
-        <span>Daily Sudoku Challenge Vol.2<small>120문제 · 난이도 한 단계 위 · Gumroad</small></span><span class="p">$4.99</span>
+        <span>Daily Sudoku Challenge Vol. 2<small>120 puzzles · one level harder · Gumroad</small></span><span class="p">$4.99</span>
       </a>
     </div>
     <div class="label">Print &amp; eBook</div>
     <div class="also">
       <a class="alsoRow" href="https://www.amazon.com/dp/B0HWPCCNKG" target="_blank" rel="noopener noreferrer">
-        <span><b>Amazon 페이퍼백 · Vol.1</b><small>Daily Sudoku Challenge Vol. 1 — 120문제 · 96쪽 · 종이 책</small></span><span class="p">$9.99 ↗</span>
+        <span><b>Amazon paperback · Vol. 1</b><small>Daily Sudoku Challenge Vol. 1 — 120 puzzles · 96 pages · paperback</small></span><span class="p">$9.99 ↗</span>
       </a>
       <div class="alsoRow">
-        <span><b>Google Play Books · Vol.1~5</b><small>전자책 — 각 ₩9,000 · 66개국</small></span>
+        <span><b>Google Play Books · Vol. 1–5</b><small>Ebooks — US$6.49 each · 66 countries</small></span>
         <span class="gplay">
           <a href="https://play.google.com/store/books/details?id=5sY_EgAAQBAJ" target="_blank" rel="noopener noreferrer" aria-label="Daily Sudoku Challenge Vol. 1 on Google Play Books">Vol.1</a>
           <a href="https://play.google.com/store/books/details?id=m39AEgAAQBAJ" target="_blank" rel="noopener noreferrer" aria-label="Daily Sudoku Challenge Vol. 2 on Google Play Books">Vol.2</a>
@@ -427,20 +448,21 @@
         </span>
       </div>
     </div>
-    <p class="fine">결제 즉시 PDF 다운로드 · 원하는 만큼 인쇄 가능 · <a href="https://newkingdom3.gumroad.com/" target="_blank" rel="noopener noreferrer">스토어 전체 보기</a></p>
+    <p class="fine">Instant PDF download · print as many copies as you like · <a href="https://newkingdom3.gumroad.com/" target="_blank" rel="noopener noreferrer">Visit the store</a></p>
   </section>
 
   <section class="faq">
-    <h2>자주 묻는 것</h2>
-    <details><summary>이 퍼즐은 정말 무료인가요?</summary><p>네. 회원가입도, 결제도, 광고도 없습니다. 매일 자정(한국 시간)에 새 퍼즐로 바뀝니다.</p></details>
-    <details><summary>책과 같은 문제인가요?</summary><p>아니요. 책에 들어 있는 120문제와 겹치지 않게 따로 만든 맛보기 퍼즐입니다. 인쇄용 샘플 3문제는 PDF로도 받을 수 있습니다.</p></details>
-    <details><summary>인쇄해서 풀 수 있나요?</summary><p>보드 아래 <b>인쇄</b> 버튼을 누르면 종이에 맞게 크게 출력됩니다. 연필로 푸는 걸 좋아한다면 책이 더 편합니다.</p></details>
-    <details><summary>정답은 어디 있나요?</summary><p>힌트 버튼으로 한 칸씩 열 수 있고, 다 풀면 자동으로 채점됩니다.</p></details>
+    <h2>Frequently asked questions</h2>
+    <details><summary>Is this puzzle really free?</summary><p>Yes. No signup, no payment, no ads. A new puzzle appears every day at midnight KST (10:00 a.m. ET / 7:00 a.m. PT).</p></details>
+    <details><summary>Are these the puzzles from the books?</summary><p>No. They are sample puzzles made separately so they don't repeat the 120 puzzles in each book. A 3-puzzle printable sample is also available as a PDF.</p></details>
+    <details><summary>Can I print it?</summary><p>Press <b>Print</b> below the board for a large, paper-ready page. If you prefer pencil, the books are easier.</p></details>
+    <details><summary>Where are the solutions?</summary><p>Use <b>Hint</b> to reveal one cell at a time; when the board is full it is checked automatically.</p></details>
   </section>
 
-  <section class="about" lang="en">
+  <section class="about">
     <h2>Free Sudoku Puzzles — play online, no signup</h2>
     <p>Daily Sudoku by NewKingdom Studio is a free Sudoku puzzle you can play right in your browser — no account, no download, no ads. Pick Easy, Medium or Hard, and use pencil notes, hints, undo, check and print. A new free Sudoku puzzle is ready every day (KST). When you finish, keep going with the printable Daily Sudoku Challenge books: 120 classic 9×9 puzzles each, with full solutions, on Gumroad, Google Play Books and Amazon.</p>
+    <p>New to the game? Read <a href="how-to-play-sudoku/">how to play Sudoku</a>, or grab a <a href="printable-sudoku/">printable Sudoku PDF</a> to solve on paper.</p>
   </section>
 
   <section class="comments" id="comments" aria-labelledby="comments-title">
@@ -449,10 +471,10 @@
         <span class="nk-sec-head__icon" aria-hidden="true">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5H6l-3 2.5V11.5a8.5 8.5 0 1 1 18 0Z"/><path d="M8 10h8M8 13.5h5"/></svg>
         </span>
-        Comments &amp; Feedback <span class="nk-sec-head__kr">· 방명록 &amp; 의견</span>
+        Comments &amp; Feedback
       </h2>
     </div>
-    <p class="note">퍼즐 관련 질문이나 하고 싶은 말을 남겨 주세요. GitHub 계정으로 로그인하면 바로 댓글을 달 수 있고, <a href="https://github.com/imnewking-lab/imnewking-lab.github.io/discussions" target="_blank" rel="noopener noreferrer">GitHub Discussions</a>에서도 같은 댓글을 볼 수 있습니다.</p>
+    <p class="note">Questions or feedback about the puzzle? Leave a comment below — a free GitHub account is required to post. You can also read the same comments on <a href="https://github.com/imnewking-lab/imnewking-lab.github.io/discussions" target="_blank" rel="noopener noreferrer">GitHub Discussions</a>.</p>
     <div class="giscus"></div>
   </section>
 
@@ -468,18 +490,20 @@
           data-emit-metadata="0"
           data-input-position="top"
           data-theme="transparent_dark"
-          data-lang="ko"
+          data-lang="en"
           data-loading="lazy"
           crossorigin="anonymous"
           async>
   </script>
 
   <footer class="nk-footer">
-    <div class="nk-footer__brand">NewKingdom Studio <span>· 뉴킹덤 스튜디오</span></div>
-    <div class="nk-footer__meta">© 2026 NewKingdom Studio · NewKing (뉴킹)</div>
+    <div class="nk-footer__brand">NewKingdom Studio</div>
+    <div class="nk-footer__meta">© 2026 NewKingdom Studio · NewKing</div>
     <div class="nk-footer__links">
-      <a href="../">공식 링크 허브</a>
-      <a href="https://newkingdom3.gumroad.com/" target="_blank" rel="noopener noreferrer">Gumroad 스토어</a>
+      <a href="../">Official link hub</a>
+      <a href="printable-sudoku/">Printable Sudoku</a>
+      <a href="how-to-play-sudoku/">How to play Sudoku</a>
+      <a href="https://newkingdom3.gumroad.com/" target="_blank" rel="noopener noreferrer">Gumroad store</a>
     </div>
   </footer>
 </div>
@@ -651,7 +675,7 @@ function todayStr(d) {
     e.type = "button";
     e.className = "erase";
     e.textContent = "⌫";
-    e.setAttribute("aria-label", "지우기");
+    e.setAttribute("aria-label", "Erase");
     e.addEventListener("click", function () { input(0); });
     els.pad.appendChild(e);
   }
@@ -699,7 +723,7 @@ function todayStr(d) {
       state.sec = saved.s || 0;
       if (saved.h && saved.h.length) state.hints = saved.h.slice();
       els.timer.textContent = fmtTime(state.sec);
-      if (state.sec > 0) els.hintMsg.textContent = "이어서 풀고 있습니다";
+      if (state.sec > 0) els.hintMsg.textContent = "Resuming your puzzle";
     }
 
     document.getElementById("printMeta").textContent =
@@ -708,7 +732,7 @@ function todayStr(d) {
     startTimer();
   }
 
-  function levelName(l) { return ["쉬움 Easy", "보통 Medium", "어려움 Hard"][l]; }
+  function levelName(l) { return ["Easy", "Medium", "Hard"][l]; }
 
   function select(i) {
     if (state.solved) return;
@@ -763,7 +787,7 @@ function todayStr(d) {
   function hint() {
     if (state.solved) return;
     if (state.hints.length >= MAX_HINTS) {
-      els.hintMsg.textContent = "힌트를 모두 사용했습니다";
+      els.hintMsg.textContent = "No hints left";
       return;
     }
     var empties = [];
@@ -777,7 +801,7 @@ function todayStr(d) {
     state.notes[pick] = [];
     state.hints.push(pick);
     state.sel = pick;
-    els.hintMsg.textContent = "힌트 " + state.hints.length + "/" + MAX_HINTS;
+    els.hintMsg.textContent = "Hints " + state.hints.length + "/" + MAX_HINTS;
     render(); save(); checkWin();
   }
 
@@ -789,7 +813,7 @@ function todayStr(d) {
         cells[i].classList.add("bad"); wrong++;
       }
     }
-    els.hintMsg.textContent = wrong ? wrong + "칸이 틀렸습니다" : "지금까지 모두 맞습니다";
+    els.hintMsg.textContent = wrong ? (wrong === 1 ? "1 cell is wrong" : wrong + " cells are wrong") : "All correct so far";
     setTimeout(render, 1600);
   }
 
@@ -800,7 +824,7 @@ function todayStr(d) {
     stopTimer();
     for (var i = 0; i < 81; i++) cells[i].classList.add("done");
     els.win.hidden = false;
-    els.hintMsg.textContent = "완료 · " + fmtTime(state.sec) + (state.hints.length ? " · 힌트 " + state.hints.length : "");
+    els.hintMsg.textContent = "Done · " + fmtTime(state.sec) + (state.hints.length ? " · " + state.hints.length + (state.hints.length === 1 ? " hint" : " hints") : "");
     save();
   }
 
@@ -842,7 +866,7 @@ function todayStr(d) {
       } else {
         el.textContent = "";
       }
-      el.setAttribute("aria-label", "행 " + (Math.floor(i / 9) + 1) + " 열 " + (i % 9 + 1) + (v ? " 값 " + v : " 비어 있음"));
+      el.setAttribute("aria-label", "row " + (Math.floor(i / 9) + 1) + ", column " + (i % 9 + 1) + (v ? ", value " + v : ", empty"));
     }
 
     // pad remaining counts
@@ -878,9 +902,10 @@ function todayStr(d) {
     els.hintBtn = document.getElementById("hintBtn");
 
     var d = new Date();
-    var days = ["일", "월", "화", "수", "목", "금", "토"];
+    var days = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+    var months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
     document.getElementById("dateLabel").textContent =
-      (d.getMonth() + 1) + "월 " + d.getDate() + "일 " + days[d.getDay()] + "요일";
+      days[d.getDay()] + ", " + months[d.getMonth()] + " " + d.getDate();
 
     buildBoard();
     buildPad();
@@ -905,7 +930,7 @@ function todayStr(d) {
     document.getElementById("newBtn").addEventListener("click", function () {
       state.offset += 1;
       newPuzzle(true);
-      els.hintMsg.textContent = "다른 퍼즐로 바꿨습니다";
+      els.hintMsg.textContent = "Switched to a new puzzle";
     });
     document.getElementById("againBtn").addEventListener("click", function () {
       state.offset += 1;

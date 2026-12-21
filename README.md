@@ -3,7 +3,10 @@
 Official links & portfolio hub for **NewKingdom Studio (뉴킹덤 스튜디오)** — creator **NewKing (뉴킹)**.
 
 - Live site: https://imnewking-lab.github.io/
-- Free daily sudoku: https://imnewking-lab.github.io/play/
+- Free daily sudoku (English): https://imnewking-lab.github.io/play/
+- Free daily sudoku (한국어): https://imnewking-lab.github.io/play/ko/
+- Printable sudoku guide: https://imnewking-lab.github.io/play/printable-sudoku/
+- How to play sudoku guide: https://imnewking-lab.github.io/play/how-to-play-sudoku/
 - Repository: https://github.com/imnewking-lab/imnewking-lab.github.io
 
 ## What's inside
@@ -13,10 +16,13 @@ Static site, no build step, no external dependencies (system font stack, inline 
 | Path | Purpose |
 |---|---|
 | `index.html` | Official links hub — free sudoku CTA, Digital Store, Character Goods, Creator Channels, Giscus comments |
-| `play/index.html` | Free Daily Sudoku — playable 9×9 board (easy / medium / hard), print sheet, store CTA, FAQ, Giscus comments |
+| `play/index.html` | Free Daily Sudoku — **English default** (`lang="en"`): playable 9×9 board (easy / medium / hard), print sheet, store CTA, FAQ (English FAQPage JSON-LD), Giscus (`data-lang="en"`) |
+| `play/ko/index.html` | Free Daily Sudoku — **Korean version** (`lang="ko"`, same game, Korean UI + FAQ JSON-LD, Giscus `data-lang="ko"`) |
+| `play/printable-sudoku/index.html` | English long-tail page: printable Sudoku PDF sample + book CTA |
+| `play/how-to-play-sudoku/index.html` | English long-tail page: Sudoku rules, first-puzzle steps, tips, board guide (HowTo + FAQ JSON-LD) |
 | `assets/design-system.css` | Single source of design tokens (`--nk-*`) + shared primitives (`.nk-btn`, `.nk-card`, `.nk-chip`, `.nk-footer`, …) |
 | `DESIGN.md` | Design system document (colors, type scale, components, do's & don'ts, responsive rules) — read before changing any UI |
-| `sitemap.xml` | `/` and `/play/` |
+| `sitemap.xml` | `/`, `/play/`, `/play/ko/`, `/play/printable-sudoku/`, `/play/how-to-play-sudoku/` (with hreflang alternates for `/play/` ↔ `/play/ko/`) |
 
 Page-specific CSS stays inline in each page's `<style>` block and only consumes the shared `--nk-*` tokens.
 
@@ -59,7 +65,7 @@ After pushing, confirm the Pages build (`gh api repos/imnewking-lab/imnewking-la
 
 Both `index.html` (home) and `play/index.html` (Free Daily Sudoku) embed [giscus](https://giscus.app) at the bottom, backed by GitHub Discussions in this repository (category **Announcements**, `DIC_kwDOWX9m_s4DNw_e`).
 
-- Mapping: `pathname` — home page → discussion titled `/`, sudoku page → `/play/`.
+- Mapping: `pathname` — home page → discussion titled `/`, English sudoku page → `/play/`, Korean sudoku page → `/play/ko/`.
 - The giscus bot creates the discussion automatically the first time someone leaves a comment or reaction.
 - Read and reply to comments on GitHub: https://github.com/imnewking-lab/imnewking-lab.github.io/discussions
 - Theme: `transparent_dark` (site is always dark; `preferred_color_scheme` made the widget text unreadable in light-mode browsers).
@@ -67,6 +73,11 @@ Both `index.html` (home) and `play/index.html` (Free Daily Sudoku) embed [giscus
 
 ## Sudoku page notes (`/play/`)
 
+- Language split (2026-12-21): `/play/` is the 100% English default (`x-default`), `/play/ko/` keeps the Korean UI. Both carry
+  reciprocal `hreflang` links (`en`, `ko`, `x-default`). Korean copy only lives in the Korean file — keep `/play/index.html` free of
+  Korean UI strings except the top-bar `한국어` language-switch link (`lang="ko"`).
+- Relative paths differ by one level: `/play/` uses `../assets/…` and `free-sudoku-sample.pdf`; `/play/ko/` and the two long-tail
+  pages use `../../assets/…` (and `../free-sudoku-sample.pdf`).
 - Puzzle data and game logic live in the inline `<script>` block (`/*==CORE-START==*/` …). When restyling, keep the ids and
   classes that JS touches: `#board`, `#pad`, `#win`, `#againBtn`, `#hintMsg`, `#progress`, `#timer`, `#dateLabel`, `#printMeta`,
   `#notesBtn`, `#undoBtn`, `#hintBtn`, `#checkBtn`, `#printBtn`, `#newBtn`; `.cell` (+ `given/peer/same/sel/bad/hinted/done`),
