@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>어디뒀지 (Stow) — 물건 위치 기억 | 뉴킹덤 스튜디오</title>
+<meta name="description" content="여권·계절용품·여분 타일… 사진 한 장과 보관 위치만 적어 두고, 초성으로 바로 찾는 무료 물건 위치 기록 도구. 브라우저에만 저장됩니다.">
+<meta name="theme-color" content="#07100d">
+<link rel="canonical" href="https://imnewking-lab.github.io/where/">
+<meta property="og:site_name" content="NewKingdom Studio">
+<meta property="og:title" content="어디뒀지 (Stow) — 물건 위치 기억">
+<meta property="og:description" content="사진 한 장과 보관 위치만 적어 두고, 초성으로 바로 찾는 무료 물건 위치 기록 도구. 브라우저에만 저장됩니다.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://imnewking-lab.github.io/where/">
+<meta property="og:locale" content="ko_KR">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2307100d'/%3E%3Cpath d='M16 46V18h6l14 18V18h6v28h-6L22 28v18z' fill='%2334d399'/%3E%3C/svg%3E">
+<style>
+/* ============================================================
+   어디다 뒀더라 (prototype, single file · no external deps)
+   Tokens mirror 뉴킹덤 스튜디오 assets/design-system.css
+   ============================================================ */
+:root{
+  color-scheme:dark;
+  --nk-canvas:#07100d; --nk-canvas-soft:#0a1612;
+  --nk-surface-1:#0d1c17; --nk-surface-2:#12261f; --nk-surface-3:#17332a;
+  --nk-hairline:rgba(255,255,255,.08); --nk-hairline-strong:rgba(255,255,255,.14);
+  --nk-hairline-accent:rgba(52,211,153,.35); --nk-hairline-gold:rgba(232,201,122,.32);
+  --nk-accent:#34d399; --nk-accent-strong:#10b981; --nk-accent-bright:#6ee7b7;
+  --nk-accent-soft:rgba(52,211,153,.12); --nk-accent-soft-2:rgba(52,211,153,.20);
+  --nk-accent-ink:#04130d; --nk-gold:#e8c97a; --nk-gold-soft:rgba(232,201,122,.12);
+  --nk-ink:#eaf3ef; --nk-ink-muted:#b7c9c1; --nk-ink-subtle:#93aaa1;
+  --nk-danger:#f87171; --nk-danger-soft:rgba(248,113,113,.16);
+  --nk-font-sans:"Pretendard",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic","Helvetica Neue",Arial,sans-serif;
+  --nk-radius-sm:8px; --nk-radius-md:10px; --nk-radius-lg:12px; --nk-radius-xl:16px; --nk-radius-2xl:20px; --nk-radius-pill:999px;
+  --nk-ease:cubic-bezier(.2,.7,.3,1); --nk-dur:.18s; --nk-dur-fast:.14s;
+  --nk-gutter:16px; --nk-maxw:680px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-behavior:smooth}
+body{
+  margin:0;min-height:100vh;overflow-x:hidden;
+  font-family:var(--nk-font-sans);font-size:.9375rem;line-height:1.6;
+  background:var(--nk-canvas);color:var(--nk-ink);
+  -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;
+}
+body::before{
+  content:"";position:fixed;inset:-24% -20% auto -20%;height:72vh;pointer-events:none;z-index:0;
+  background:
+    radial-gradient(55% 45% at 50% 14%, rgba(16,185,129,.20), transparent 70%),
+    radial-gradient(34% 28% at 82% 8%, rgba(232,201,122,.07), transparent 70%);
+}
+h1,h2,h3,p{margin:0}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+img,svg{display:block;max-width:100%}
+::selection{background:rgba(52,211,153,.28);color:#fff}
+:focus-visible{outline:2px solid var(--nk-accent-bright);outline-offset:3px;border-radius:6px}
+.sr-only{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.wrap{position:relative;z-index:1;width:100%;max-width:var(--nk-maxw);margin:0 auto;padding:0 var(--nk-gutter) 8px}
+
+/* top bar */
+.top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 12px;padding:16px 0 6px}
+.brand{display:inline-flex;align-items:center;gap:9px;min-height:40px;font-size:.8125rem;font-weight:700;letter-spacing:.01em}
+.brand .n{width:28px;height:28px;border-radius:8px;display:grid;place-items:center;background:var(--nk-accent-soft);border:1px solid var(--nk-hairline-accent);color:var(--nk-accent);font-size:.75rem;font-weight:800}
+.brand:hover .n{background:var(--nk-accent-soft-2)}
+.top-nav{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:6px}
+.top-nav a{display:inline-flex;align-items:center;min-height:32px;padding:0 11px;border-radius:var(--nk-radius-pill);border:1px solid var(--nk-hairline);background:rgba(255,255,255,.02);font-size:.75rem;font-weight:600;color:var(--nk-ink-muted);white-space:nowrap;transition:border-color var(--nk-dur),color var(--nk-dur),background-color var(--nk-dur)}
+.top-nav a:hover{border-color:var(--nk-hairline-accent);background:var(--nk-accent-soft);color:var(--nk-accent-bright)}
+.top-nav a[aria-current="page"]{border-color:var(--nk-hairline-accent);background:var(--nk-accent-soft);color:var(--nk-accent)}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border-radius:var(--nk-radius-pill);border:1px solid var(--nk-hairline-accent);background:var(--nk-accent-soft);color:var(--nk-accent);font-size:.6875rem;font-weight:700;letter-spacing:.05em;white-space:nowrap}
+.chip--gold{color:var(--nk-gold);border-color:var(--nk-hairline-gold);background:var(--nk-gold-soft)}
+
+/* intro */
+.intro{text-align:center;padding:22px 0 6px}
+.intro h1{font-size:clamp(1.9rem,7vw,2.6rem);font-weight:800;letter-spacing:-.03em;line-height:1.1}
+.intro h1 .h1-en{display:inline-block;margin-left:4px;font-size:.42em;font-weight:700;letter-spacing:.06em;color:var(--nk-accent);vertical-align:middle}
+.intro .sub{margin:12px auto 0;max-width:440px;color:var(--nk-ink-muted);font-size:.9rem;line-height:1.65;word-break:keep-all}
+
+/* search */
+.search-box{position:sticky;top:8px;z-index:5;margin-top:18px}
+.search-inner{display:flex;align-items:center;gap:8px;padding:0 14px;min-height:54px;border:1px solid var(--nk-hairline-strong);border-radius:var(--nk-radius-xl);background:rgba(13,28,23,.94);backdrop-filter:blur(8px);box-shadow:0 12px 28px rgba(0,0,0,.35)}
+.search-inner:focus-within{border-color:var(--nk-hairline-accent);box-shadow:0 0 0 3px rgba(52,211,153,.12),0 12px 28px rgba(0,0,0,.35)}
+.search-inner svg{width:20px;height:20px;flex:0 0 auto;color:var(--nk-accent)}
+.search-inner input{flex:1;min-width:0;height:52px;border:0;background:transparent;color:var(--nk-ink);font:inherit;font-size:16px;outline:none}
+.search-inner input::placeholder{color:var(--nk-ink-subtle);opacity:.9}
+.clear-btn{width:34px;height:34px;flex:0 0 auto;border-radius:50%;display:grid;place-items:center;color:var(--nk-ink-subtle);font-size:1.1rem;line-height:1}
+.clear-btn:hover{background:var(--nk-surface-2);color:var(--nk-ink)}
+.search-meta{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:8px 2px 0;font-size:.75rem;color:var(--nk-ink-subtle)}
+
+/* toolbar */
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 16px;border-radius:var(--nk-radius-md);border:1px solid transparent;font-size:.8125rem;font-weight:700;line-height:1;letter-spacing:.01em;white-space:nowrap;text-decoration:none;transition:background-color var(--nk-dur),border-color var(--nk-dur),color var(--nk-dur),transform var(--nk-dur)}
+.btn:active{transform:translateY(1px)}
+.btn--primary{background:var(--nk-accent);color:var(--nk-accent-ink);box-shadow:0 8px 22px rgba(16,185,129,.22)}
+.btn--primary:hover{background:var(--nk-accent-bright)}
+.btn--secondary{background:var(--nk-surface-2);border-color:var(--nk-hairline-strong);color:var(--nk-ink)}
+.btn--secondary:hover{border-color:var(--nk-hairline-accent);color:var(--nk-accent-bright)}
+.btn--ghost{background:transparent;border-color:var(--nk-hairline);color:var(--nk-ink-muted)}
+.btn--ghost:hover{color:var(--nk-ink);border-color:var(--nk-hairline-strong)}
+.btn--sm{min-height:36px;padding:0 12px;font-size:.75rem;border-radius:var(--nk-radius-sm)}
+.btn--danger{color:var(--nk-danger);border-color:rgba(248,113,113,.32);background:var(--nk-danger-soft)}
+
+/* cards */
+.card{margin-top:14px;padding:18px;border:1px solid var(--nk-hairline);border-radius:var(--nk-radius-xl);background:var(--nk-surface-1);box-shadow:inset 0 1px 0 rgba(255,255,255,.045)}
+.card--accent{border-color:var(--nk-hairline-accent);background:linear-gradient(155deg,rgba(52,211,153,.12),rgba(52,211,153,.02) 55%),var(--nk-surface-1)}
+.sec-title{display:flex;align-items:center;gap:8px;font-size:1.0625rem;font-weight:700;letter-spacing:-.01em}
+.sec-title .dot{width:8px;height:8px;border-radius:50%;background:var(--nk-accent);box-shadow:0 0 10px var(--nk-accent);flex:0 0 auto}
+.sec-sub{margin-top:4px;font-size:.8125rem;color:var(--nk-ink-subtle);line-height:1.6;word-break:keep-all}
+
+/* form */
+.form-panel{margin-top:14px;scroll-margin-top:96px}
+.form-grid{display:grid;gap:12px;margin-top:14px}
+.field label{display:block;margin-bottom:6px;font-size:.8125rem;font-weight:700;color:var(--nk-ink-muted)}
+.req{color:var(--nk-accent);margin-left:2px}
+.field input[type=text],.field textarea{width:100%;padding:12px 14px;border:1px solid var(--nk-hairline-strong);border-radius:var(--nk-radius-md);background:var(--nk-canvas-soft);color:var(--nk-ink);font:inherit;font-size:16px;line-height:1.5;outline:none;transition:border-color var(--nk-dur),box-shadow var(--nk-dur)}
+.field input[type=text]:focus,.field textarea:focus{border-color:var(--nk-hairline-accent);box-shadow:0 0 0 3px rgba(52,211,153,.12)}
+.field textarea{min-height:74px;resize:vertical}
+.field input::placeholder,.field textarea::placeholder{color:var(--nk-ink-subtle);opacity:.85}
+.hint{margin-top:5px;font-size:.75rem;color:var(--nk-ink-subtle);line-height:1.5}
+.photo-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.photo-row input[type=file]{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden}
+.photo-preview{position:relative;margin-top:10px;display:none}
+.photo-preview.show{display:block}
+.photo-preview img{max-height:220px;width:auto;border-radius:var(--nk-radius-lg);border:1px solid var(--nk-hairline-strong)}
+.photo-preview .rm{position:absolute;left:8px;bottom:8px}
+.form-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+
+/* item list */
+.list{display:flex;flex-direction:column;gap:10px;margin-top:14px}
+.item{display:flex;gap:14px;padding:14px;border:1px solid var(--nk-hairline);border-radius:var(--nk-radius-xl);background:var(--nk-surface-1);box-shadow:inset 0 1px 0 rgba(255,255,255,.045)}
+.thumb{width:84px;height:84px;flex:0 0 auto;border-radius:var(--nk-radius-lg);border:1px solid var(--nk-hairline);background:var(--nk-surface-2);overflow:hidden;display:grid;place-items:center;color:var(--nk-accent)}
+.thumb img{width:100%;height:100%;object-fit:cover}
+.thumb svg{width:30px;height:30px;opacity:.8}
+.item-body{flex:1;min-width:0}
+.item-top{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
+.item-name{font-size:1.0625rem;font-weight:700;line-height:1.35;word-break:keep-all;overflow-wrap:anywhere}
+.item-loc{display:flex;align-items:flex-start;gap:5px;margin-top:5px;color:var(--nk-accent-bright);font-size:.875rem;font-weight:700;line-height:1.45;overflow-wrap:anywhere}
+.item-loc svg{width:15px;height:15px;flex:0 0 auto;margin-top:2px}
+.item-memo{margin-top:4px;color:var(--nk-ink-muted);font-size:.8125rem;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere}
+.item-meta{margin-top:6px;font-size:.6875rem;color:var(--nk-ink-subtle)}
+.item-actions{display:flex;gap:6px;margin-top:8px}
+.tag{display:inline-flex;align-items:center;padding:2px 7px;border-radius:6px;border:1px solid var(--nk-hairline-gold);background:var(--nk-gold-soft);color:var(--nk-gold);font-size:.625rem;font-weight:700;white-space:nowrap}
+.empty{padding:28px 16px;text-align:center;border:1px dashed var(--nk-hairline-strong);border-radius:var(--nk-radius-xl);color:var(--nk-ink-subtle);font-size:.875rem;line-height:1.7}
+.empty strong{display:block;margin-bottom:4px;color:var(--nk-ink);font-size:1rem}
+
+/* promo */
+.promo{margin-top:26px}
+.promo-head{display:flex;align-items:center;gap:8px;margin-bottom:10px;font-size:.75rem;font-weight:700;letter-spacing:.08em;color:var(--nk-accent)}
+.promo-cards{display:grid;grid-template-columns:1fr;gap:10px}
+.promo-card{display:flex;align-items:center;gap:14px;padding:16px;border:1px solid var(--nk-hairline);border-radius:var(--nk-radius-xl);background:var(--nk-surface-1);transition:border-color var(--nk-dur),background-color var(--nk-dur),transform var(--nk-dur)}
+.promo-card:hover{border-color:var(--nk-hairline-accent);background:var(--nk-surface-2);transform:translateY(-2px)}
+.promo-icon{width:46px;height:46px;flex:0 0 auto;border-radius:var(--nk-radius-lg);display:grid;place-items:center;border:1px solid var(--nk-hairline-accent);background:var(--nk-accent-soft);color:var(--nk-accent)}
+.promo-icon svg{width:22px;height:22px}
+.promo-icon--gold{color:var(--nk-gold);border-color:var(--nk-hairline-gold);background:var(--nk-gold-soft)}
+.promo-body{flex:1;min-width:0}
+.promo-title{display:block;font-size:.9375rem;font-weight:700;line-height:1.35}
+.promo-desc{display:block;margin-top:3px;font-size:.75rem;color:var(--nk-ink-subtle);line-height:1.5}
+.promo-arrow{color:var(--nk-ink-subtle);font-size:1.1rem;flex:0 0 auto}
+.promo-note{margin-top:10px;font-size:.6875rem;line-height:1.6;color:var(--nk-ink-subtle)}
+
+/* footer — shared site footer (mirrors assets/design-system.css .nk-footer) */
+.nk-footer{margin-top:48px;padding:28px 0 44px;border-top:1px solid var(--nk-hairline);text-align:center;color:var(--nk-ink-subtle);font-size:.75rem;line-height:1.7}
+.nk-footer__brand{color:var(--nk-ink);font-weight:700;font-size:.875rem;letter-spacing:.01em}
+.nk-footer__brand span{color:var(--nk-accent)}
+.nk-footer__meta{margin-top:4px}
+.nk-footer__links{margin-top:4px;display:flex;flex-wrap:wrap;justify-content:center;gap:2px 16px}
+.nk-footer a{color:var(--nk-accent);border-bottom:1px solid rgba(52,211,153,.3);transition:color var(--nk-dur-fast),border-color var(--nk-dur-fast)}
+.nk-footer a:hover{color:var(--nk-accent-bright);border-color:var(--nk-accent-bright)}
+
+/* toast */
+.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,20px);z-index:50;max-width:calc(100vw - 32px);padding:11px 16px;border-radius:var(--nk-radius-pill);border:1px solid var(--nk-hairline-accent);background:#0d2a20;color:var(--nk-ink);font-size:.8125rem;font-weight:600;box-shadow:0 14px 34px rgba(0,0,0,.5);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+@media (min-width:560px){
+  .form-grid{grid-template-columns:1fr 1fr}
+  .form-grid .full{grid-column:1 / -1}
+  .promo-cards{grid-template-columns:1fr 1fr}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <a class="brand" href="../" aria-label="뉴킹덤 스튜디오 홈">
+      <span class="n" aria-hidden="true">N</span>
+      <span>뉴킹덤 스튜디오</span>
+    </a>
+    <nav class="top-nav" aria-label="사이트 메뉴">
+      <a href="../">공식 홈</a>
+      <a href="../play/ko/">무료 스도쿠</a>
+      <a href="../qr-supply/">QR 비품 알림판</a>
+    </nav>
+  </header>
+
+  <main id="main">
+
+    <section class="intro" aria-labelledby="h1">
+      <h1 id="h1">어디뒀지 <span class="h1-en">Stow</span></h1>
+      <p class="sub">여권, 여분 타일, 크리스마스 조명… “안전한 곳”에 두고 잊어버린 물건.<br>사진 한 장과 보관 위치만 적어 두고, <b>초성으로 바로 찾으세요.</b></p>
+    </section>
+
+    <!-- 검색 -->
+    <div class="search-box" role="search">
+      <div class="search-inner">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>
+        <input id="q" type="search" inputmode="text" autocomplete="off" enterkeyhint="search"
+               placeholder="물건·위치·초성 검색 (예: ㅇㄱ, 안방)" aria-label="물건 검색">
+        <button id="qClear" class="clear-btn" type="button" aria-label="검색어 지우기" hidden>✕</button>
+      </div>
+      <div class="search-meta">
+        <span id="count" role="status" aria-live="polite">물건 0개</span>
+        <span>초성 예: 여권 → <b>ㅇㄱ</b> · 안방 서랍 → <b>ㅇㅂㅅㄹ</b></span>
+      </div>
+    </div>
+
+    <!-- 도구 버튼 -->
+    <div class="tools" role="toolbar" aria-label="목록 도구">
+      <button id="openAdd" class="btn btn--primary" type="button" aria-expanded="false" aria-controls="addPanel">＋ 물건 추가</button>
+      <button id="exportBtn" class="btn btn--ghost btn--sm" type="button">JSON 백업</button>
+      <label class="btn btn--ghost btn--sm" for="importFile">JSON 복원</label>
+      <input id="importFile" type="file" accept="application/json,.json" class="sr-only">
+    </div>
+
+    <!-- 추가/수정 폼 -->
+    <section id="addPanel" class="card card--accent form-panel" hidden aria-labelledby="formTitle">
+      <h2 id="formTitle" class="sec-title"><span class="dot" aria-hidden="true"></span>물건 기록하기</h2>
+      <p class="sec-sub">이름과 위치는 필수예요. 사진은 이 브라우저 안에서만 줄여 저장하고, 밖으로 보내지 않습니다.</p>
+      <form id="itemForm" novalidate>
+        <div class="form-grid">
+          <div class="field">
+            <label for="fName">물건 이름<span class="req">*</span></label>
+            <input id="fName" type="text" maxlength="40" placeholder="예: 여권" autocomplete="off" required>
+          </div>
+          <div class="field">
+            <label for="fLoc">보관 위치<span class="req">*</span></label>
+            <input id="fLoc" type="text" maxlength="60" placeholder="예: 안방 서랍 2칸" autocomplete="off" required>
+          </div>
+          <div class="field full">
+            <label for="fMemo">메모 (선택)</label>
+            <textarea id="fMemo" maxlength="200" placeholder="예: 파란 파우치 안 · 지난번 이동 후 안 씀"></textarea>
+          </div>
+          <div class="field full">
+            <span class="field-label" style="display:block;margin-bottom:6px;font-size:.8125rem;font-weight:700;color:var(--nk-ink-muted)">사진 (선택 · 자동으로 작게 줄여 저장)</span>
+            <div class="photo-row">
+              <label class="btn btn--secondary btn--sm" for="fCamera">📷 사진 찍기</label>
+              <input id="fCamera" type="file" accept="image/*" capture="environment">
+              <label class="btn btn--secondary btn--sm" for="fAlbum">🖼️ 앨범에서 고르기</label>
+              <input id="fAlbum" type="file" accept="image/*">
+            </div>
+            <div id="photoPreview" class="photo-preview">
+              <img id="photoImg" alt="첨부한 물건 사진 미리보기">
+              <button id="photoRemove" class="btn btn--danger btn--sm rm" type="button">사진 빼기</button>
+            </div>
+            <p class="hint" id="photoHint">사진은 최대 800px로 줄여 저장합니다. 브라우저 저장 공간(약 5MB)을 아끼려고 작게 줄여요.</p>
+          </div>
+        </div>
+        <div class="form-actions">
+          <button id="saveBtn" class="btn btn--primary" type="submit">저장</button>
+          <button id="cancelBtn" class="btn btn--ghost" type="button">취소</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- 목록 -->
+    <section class="list" id="list" aria-label="저장한 물건 목록"></section>
+
+    <!-- 안내 -->
+    <section class="card" aria-labelledby="howTitle">
+      <h2 id="howTitle" class="sec-title"><span class="dot" aria-hidden="true"></span>이렇게 씁니다</h2>
+      <p class="sec-sub" style="margin-top:8px">
+        ① 물건 이름과 <b>보관 위치</b>만 적어 저장합니다. 사진이 있으면 나중에 한눈에 알아보기 좋아요.<br>
+        ② 찾을 때는 이름·위치·메모의 일부나 <b>초성</b>(여권 → ㅇㄱ)만 넣어도 바로 걸러집니다.<br>
+        ③ 목록은 <b>이 브라우저</b>에만 저장됩니다. 기기를 바꾸거나 브라우저 데이터를 지우기 전에는 <b>JSON 백업</b>을 받아 두세요.
+      </p>
+    </section>
+
+    <!-- 뉴킹덤 스튜디오 무료 도구 · 추천 -->
+    <section class="promo" aria-labelledby="promoTitle">
+      <div class="promo-head" id="promoTitle">NEWKINGDOM STUDIO · 더 보기</div>
+      <div class="promo-cards">
+        <a class="promo-card" href="../play/ko/">
+          <span class="promo-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M9 3v18M15 3v18M3 9h18M3 15h18"/></svg>
+          </span>
+          <span class="promo-body">
+            <span class="promo-title">무료 스도쿠 풀기</span>
+            <span class="promo-desc">매일 새 퍼즐 · 설치 없이 바로 · 인쇄용 퍼즐도 무료</span>
+          </span>
+          <span class="promo-arrow" aria-hidden="true">→</span>
+        </a>
+        <a class="promo-card" href="../picks/">
+          <span class="promo-icon promo-icon--gold" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8h12l-1 12H7L6 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+          </span>
+          <span class="promo-body">
+            <span class="promo-title">추천 생활용품 보기</span>
+            <span class="promo-desc">쇼츠에서 소개한 생활 아이템 모음 · 정리·수납 도구도 차차 추가</span>
+          </span>
+          <span class="promo-arrow" aria-hidden="true">→</span>
+        </a>
+      </div>
+      <p class="promo-note">이 페이지의 추천 링크는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+    </section>
+
+  </main>
+
+  <footer class="nk-footer">
+    <div class="nk-footer__brand">NewKingdom Studio <span>· 뉴킹덤 스튜디오</span></div>
+    <div class="nk-footer__meta">© 2026 NewKingdom Studio · NewKing (뉴킹)</div>
+    <div class="nk-footer__links">
+      <a href="../">공식 링크 허브</a>
+      <a href="../play/ko/">무료 스도쿠</a>
+      <a href="../picks/">추천 생활용품</a>
+      <a href="../qr-supply/">QR 비품 알림판</a>
+    </div>
+    <div class="nk-footer__meta">이 도구는 데이터를 서버로 보내지 않습니다. 모든 기록은 지금 쓰는 브라우저에만 저장됩니다.</div>
+  </footer>
+</div>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  'use strict';
+  var STORE = 'nk_where_is_it_v1';
+  var CHOSUNG = 'ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ';
+  var MAX_PHOTO_SIDE = 800, JPEG_Q = 0.72, MAX_DATAURL = 300000;
+
+  var items = [];
+  var editingId = null;
+  var pendingPhoto = null;
+
+  var $ = function (id) { return document.getElementById(id); };
+  var qInput = $('q'), qClear = $('qClear'), countEl = $('count');
+  var listEl = $('list');
+  var addPanel = $('addPanel'), openAdd = $('openAdd');
+  var form = $('itemForm'), fName = $('fName'), fLoc = $('fLoc'), fMemo = $('fMemo');
+  var fCamera = $('fCamera'), fAlbum = $('fAlbum');
+  var photoPreview = $('photoPreview'), photoImg = $('photoImg'), photoRemove = $('photoRemove'), photoHint = $('photoHint');
+  var formTitle = $('formTitle'), saveBtn = $('saveBtn'), cancelBtn = $('cancelBtn');
+  var toastEl = $('toast'), toastTimer = null;
+
+  function uid() { return 'w' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7); }
+  function toast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toastEl.classList.remove('show'); }, 2600);
+  }
+  function escapeHtml(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c];
+    });
+  }
+  function fmtDate(ts) {
+    try {
+      var d = new Date(ts);
+      return d.getFullYear() + '. ' + (d.getMonth() + 1) + '. ' + d.getDate() + '.';
+    } catch (e) { return ''; }
+  }
+
+  /* ---------- 저장 / 불러오기 ---------- */
+  function seedItems() {
+    var now = Date.now();
+    return [
+      { id: uid(), name: '여권', location: '안방 서랍 2칸', memo: '파란 파우치 안 · 해외여행 전에 확인', photo: '', createdAt: now, example: true },
+      { id: uid(), name: '크리스마스 조명', location: '베란다 창고 위 선반', memo: '전구 2줄 · 건전지 따로 보관', photo: '', createdAt: now, example: true },
+      { id: uid(), name: '여분 타일', location: '신발장 아래 서랍', memo: '욕실 바닥용 5장 · 보수할 때 사용', photo: '', createdAt: now, example: true }
+    ];
+  }
+  function load() {
+    try {
+      var raw = localStorage.getItem(STORE);
+      if (!raw) { items = seedItems(); save(); return; }
+      var data = JSON.parse(raw);
+      items = Array.isArray(data.items) ? data.items.filter(function (it) { return it && it.name && it.location; }) : [];
+    } catch (e) { items = []; }
+  }
+  function save() {
+    try {
+      localStorage.setItem(STORE, JSON.stringify({ version: 1, items: items }));
+      return true;
+    } catch (e) {
+      toast('브라우저 저장 공간이 가득 찼어요. 사진이 큰 물건을 줄이거나 지워 주세요.');
+      return false;
+    }
+  }
+
+  /* ---------- 검색 ---------- */
+  function chosungOf(s) {
+    var out = '';
+    for (var i = 0; i < s.length; i++) {
+      var code = s.charCodeAt(i);
+      if (code >= 0xAC00 && code <= 0xD7A3) out += CHOSUNG[Math.floor((code - 0xAC00) / 588)];
+      else out += s.charAt(i);
+    }
+    return out;
+  }
+  function norm(s) { return String(s || '').toLowerCase().replace(/\s+/g, ''); }
+  function matches(it, q) {
+    var nq = norm(q);
+    if (!nq) return true;
+    var direct = norm(it.name) + '\n' + norm(it.location) + '\n' + norm(it.memo);
+    if (direct.indexOf(nq) !== -1) return true;
+    var cho = norm(chosungOf(it.name + ' ' + it.location + ' ' + it.memo));
+    if (cho.indexOf(nq) !== -1) return true;
+    return false;
+  }
+
+  /* ---------- 렌더 ---------- */
+  var PIN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg>';
+  var BOX = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7.5 12 3l9 4.5-9 4.5-9-4.5Z"/><path d="M3 7.5V17l9 4.5 9-4.5V7.5"/><path d="M12 12v9.5"/></svg>';
+
+  function render() {
+    var q = qInput.value || '';
+    var shown = items.filter(function (it) { return matches(it, q); });
+    qClear.hidden = !q;
+    countEl.textContent = q ? ('전체 ' + items.length + '개 중 ' + shown.length + '개') : ('물건 ' + items.length + '개');
+
+    if (items.length === 0) {
+      listEl.innerHTML = '<div class="empty"><strong>아직 저장한 물건이 없어요</strong>'
+        + '자주 잊어버리는 물건부터 하나씩 적어 보세요.<br>'
+        + '<div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:12px">'
+        + '<button class="btn btn--primary btn--sm" type="button" data-act="open-add">＋ 물건 추가</button>'
+        + '<button class="btn btn--ghost btn--sm" type="button" data-act="seed">예시 3개 불러오기</button>'
+        + '</div></div>';
+      return;
+    }
+    if (shown.length === 0) {
+      listEl.innerHTML = '<div class="empty"><strong>검색 결과가 없어요</strong>'
+        + '다른 낱말로 찾아보거나, 초성만 넣어 보세요. (예: 안방 서랍 → ㅇㅂㅅㄹ)<br>'
+        + '<div style="margin-top:10px"><button class="btn btn--ghost btn--sm" type="button" data-act="clear-q">검색어 지우기</button></div></div>';
+      return;
+    }
+    var html = shown.map(function (it) {
+      var thumb = it.photo
+        ? '<img src="' + escapeHtml(it.photo) + '" alt="">'
+        : BOX;
+      return '<article class="item" data-id="' + escapeHtml(it.id) + '">'
+        + '<div class="thumb">' + thumb + '</div>'
+        + '<div class="item-body">'
+        + '<div class="item-top"><h3 class="item-name">' + escapeHtml(it.name) + '</h3>'
+        + (it.example ? '<span class="tag">예시</span>' : '') + '</div>'
+        + '<p class="item-loc">' + PIN + '<span>' + escapeHtml(it.location) + '</span></p>'
+        + (it.memo ? '<p class="item-memo">' + escapeHtml(it.memo) + '</p>' : '')
+        + '<p class="item-meta">' + (it.createdAt ? fmtDate(it.createdAt) + ' 저장' : '') + '</p>'
+        + '<div class="item-actions">'
+        + '<button class="btn btn--secondary btn--sm" type="button" data-act="edit">수정</button>'
+        + '<button class="btn btn--ghost btn--sm" type="button" data-act="delete">삭제</button>'
+        + '</div></div></article>';
+    }).join('');
+    var hasExample = items.some(function (it) { return it.example; });
+    if (hasExample) {
+      html += '<div class="empty" style="padding:14px 16px;border-style:solid;font-size:.8125rem">'
+        + '위의 <b style="display:inline;color:var(--nk-gold)">예시</b> 물건 3개는 사용법을 보여드리려고 넣어 둔 것입니다. '
+        + '<button class="btn btn--ghost btn--sm" type="button" data-act="drop-examples" style="margin-left:6px">예시만 지우기</button></div>';
+    }
+    listEl.innerHTML = html;
+  }
+
+  /* ---------- 폼 ---------- */
+  function openForm(item) {
+    editingId = item ? item.id : null;
+    pendingPhoto = item && item.photo ? item.photo : null;
+    fName.value = item ? item.name : '';
+    fLoc.value = item ? item.location : '';
+    fMemo.value = item ? (item.memo || '') : '';
+    formTitle.innerHTML = '<span class="dot" aria-hidden="true"></span>' + (item ? '물건 수정하기' : '물건 기록하기');
+    saveBtn.textContent = item ? '수정 저장' : '저장';
+    syncPhotoPreview();
+    addPanel.hidden = false;
+    openAdd.setAttribute('aria-expanded', 'true');
+    addPanel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    setTimeout(function () { fName.focus(); }, 60);
+  }
+  function closeForm() {
+    editingId = null;
+    pendingPhoto = null;
+    form.reset();
+    syncPhotoPreview();
+    addPanel.hidden = true;
+    openAdd.setAttribute('aria-expanded', 'false');
+  }
+  function syncPhotoPreview() {
+    if (pendingPhoto) {
+      photoImg.src = pendingPhoto;
+      photoPreview.classList.add('show');
+      photoHint.textContent = '사진 준비됨 (' + Math.round(pendingPhoto.length / 1024) + 'KB) · 저장 공간을 아끼려고 작게 줄였어요.';
+    } else {
+      photoImg.removeAttribute('src');
+      photoPreview.classList.remove('show');
+      photoHint.textContent = '사진은 최대 800px로 줄여 저장합니다. 브라우저 저장 공간(약 5MB)을 아끼려고 작게 줄여요.';
+    }
+  }
+  function resizeImage(file, maxSide, quality) {
+    return new Promise(function (resolve, reject) {
+      var url = URL.createObjectURL(file);
+      var img = new Image();
+      img.onload = function () {
+        try {
+          var w = img.naturalWidth || img.width, h = img.naturalHeight || img.height;
+          var scale = Math.min(1, maxSide / Math.max(w, h));
+          var cw = Math.max(1, Math.round(w * scale)), ch = Math.max(1, Math.round(h * scale));
+          var c = document.createElement('canvas'); c.width = cw; c.height = ch;
+          var ctx = c.getContext('2d');
+          ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, cw, ch);
+          ctx.drawImage(img, 0, 0, cw, ch);
+          URL.revokeObjectURL(url);
+          resolve(c.toDataURL('image/jpeg', quality));
+        } catch (e) { URL.revokeObjectURL(url); reject(e); }
+      };
+      img.onerror = function () { URL.revokeObjectURL(url); reject(new Error('decode_failed')); };
+      img.src = url;
+    });
+  }
+  async function handlePhoto(file) {
+    if (!file) return;
+    if (!/^image\//.test(file.type || '')) { toast('사진 파일(JPG·PNG 등)만 고를 수 있어요.'); return; }
+    photoHint.textContent = '사진을 줄이는 중…';
+    try {
+      var data = await resizeImage(file, MAX_PHOTO_SIDE, JPEG_Q);
+      if (data.length > MAX_DATAURL) data = await resizeImage(file, 640, 0.6);
+      pendingPhoto = data;
+      syncPhotoPreview();
+    } catch (e) {
+      photoHint.textContent = '';
+      toast('이 사진은 브라우저에서 열 수 없어요. JPG·PNG로 바꿔 다시 골라 주세요.');
+    }
+  }
+
+  /* ---------- 이벤트 ---------- */
+  qInput.addEventListener('input', render);
+  qClear.addEventListener('click', function () { qInput.value = ''; qInput.focus(); render(); });
+
+  openAdd.addEventListener('click', function () { if (addPanel.hidden) openForm(null); else closeForm(); });
+  cancelBtn.addEventListener('click', closeForm);
+  fCamera.addEventListener('change', function () { handlePhoto(this.files && this.files[0]); this.value = ''; });
+  fAlbum.addEventListener('change', function () { handlePhoto(this.files && this.files[0]); this.value = ''; });
+  photoRemove.addEventListener('click', function () { pendingPhoto = null; syncPhotoPreview(); });
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var name = fName.value.trim(), loc = fLoc.value.trim(), memo = fMemo.value.trim();
+    if (!name) { toast('물건 이름을 적어 주세요.'); fName.focus(); return; }
+    if (!loc) { toast('보관 위치를 적어 주세요. 예: 안방 서랍 2칸'); fLoc.focus(); return; }
+    if (name.length > 40) name = name.slice(0, 40);
+    if (loc.length > 60) loc = loc.slice(0, 60);
+    if (memo.length > 200) memo = memo.slice(0, 200);
+    if (editingId) {
+      for (var i = 0; i < items.length; i++) {
+        if (items[i].id === editingId) {
+          items[i].name = name; items[i].location = loc; items[i].memo = memo;
+          items[i].photo = pendingPhoto || ''; items[i].example = false;
+          break;
+        }
+      }
+      if (save()) toast('수정했어요.');
+    } else {
+      items.unshift({ id: uid(), name: name, location: loc, memo: memo, photo: pendingPhoto || '', createdAt: Date.now(), example: false });
+      if (save()) toast('저장했어요. 이제 “' + name + '”을 검색할 수 있어요.');
+    }
+    closeForm();
+    render();
+  });
+
+  listEl.addEventListener('click', function (e) {
+    var btn = e.target.closest('[data-act]');
+    if (!btn) return;
+    var act = btn.getAttribute('data-act');
+    if (act === 'open-add') { openForm(null); return; }
+    if (act === 'seed') {
+      var seeded = seedItems();
+      items = items.concat(seeded);
+      if (save()) { toast('예시 3개를 불러왔어요.'); render(); }
+      return;
+    }
+    if (act === 'clear-q') { qInput.value = ''; render(); qInput.focus(); return; }
+    if (act === 'drop-examples') {
+      items = items.filter(function (it) { return !it.example; });
+      if (save()) { toast('예시만 지웠어요. 이제 내 물건만 남았습니다.'); render(); }
+      return;
+    }
+    var card = btn.closest('.item'); if (!card) return;
+    var id = card.getAttribute('data-id');
+    var item = null;
+    for (var i = 0; i < items.length; i++) if (items[i].id === id) item = items[i];
+    if (!item) return;
+    if (act === 'edit') { openForm(item); return; }
+    if (act === 'delete') {
+      if (!confirm('‘' + item.name + '’ 기록을 지울까요?')) return;
+      items = items.filter(function (it) { return it.id !== id; });
+      if (save()) { toast('지웠어요.'); render(); }
+    }
+  });
+
+  /* ---------- 백업 / 복원 ---------- */
+  function stamp() {
+    var d = new Date();
+    function p(n) { return (n < 10 ? '0' : '') + n; }
+    return d.getFullYear() + p(d.getMonth() + 1) + p(d.getDate());
+  }
+  $('exportBtn').addEventListener('click', function () {
+    var payload = { app: 'where-is-it', version: 1, exportedAt: new Date().toISOString(), items: items };
+    var blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = '어디뒀지-백업-' + stamp() + '.json';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
+    toast('백업 파일을 내려받았습니다.');
+  });
+
+  function cleanImported(raw) {
+    var arr = Array.isArray(raw) ? raw : (raw && Array.isArray(raw.items) ? raw.items : null);
+    if (!arr) return null;
+    var out = [];
+    for (var i = 0; i < arr.length && out.length < 500; i++) {
+      var it = arr[i]; if (!it || typeof it.name !== 'string' || typeof it.location !== 'string') continue;
+      var name = it.name.trim().slice(0, 40), loc = it.location.trim().slice(0, 60);
+      if (!name || !loc) continue;
+      var photo = (typeof it.photo === 'string' && /^data:image\/(jpeg|png|webp);base64,/.test(it.photo) && it.photo.length <= 600000) ? it.photo : '';
+      out.push({ id: typeof it.id === 'string' && it.id ? it.id.slice(0, 40) : uid(), name: name, location: loc, memo: String(it.memo || '').slice(0, 200), photo: photo, createdAt: Number(it.createdAt) || Date.now(), example: false });
+    }
+    return out;
+  }
+  $('importFile').addEventListener('change', function () {
+    var file = this.files && this.files[0]; this.value = '';
+    if (!file) return;
+    var reader = new FileReader();
+    reader.onload = function () {
+      var imported;
+      try { imported = cleanImported(JSON.parse(String(reader.result))); } catch (e) { imported = null; }
+      if (!imported) { toast('백업 파일을 읽을 수 없어요. ‘JSON 백업’으로 받은 파일인지 확인해 주세요.'); return; }
+      if (items.length > 0) {
+        var merge = confirm('백업 파일에 물건 ' + imported.length + '개가 있어요.\n\n[확인] 지금 목록(' + items.length + '개)에 더하기\n[취소] 지금 목록을 백업 내용으로 바꾸기');
+        if (merge) {
+          var seen = {};
+          items.forEach(function (it) { seen[norm(it.name) + '|' + norm(it.location) + '|' + norm(it.memo)] = true; });
+          var added = 0;
+          imported.forEach(function (it) {
+            var k = norm(it.name) + '|' + norm(it.location) + '|' + norm(it.memo);
+            if (seen[k]) return;
+            seen[k] = true; it.id = uid(); items.push(it); added++;
+          });
+          if (save()) { toast(added + '개를 더했어요.'); render(); }
+        } else {
+          items = imported;
+          if (save()) { toast(imported.length + '개로 바꿨어요.'); render(); }
+        }
+      } else {
+        items = imported;
+        if (save()) { toast(imported.length + '개를 불러왔어요.'); render(); }
+      }
+    };
+    reader.onerror = function () { toast('파일을 읽지 못했어요.'); };
+    reader.readAsText(file);
+  });
+
+  load();
+  render();
+})();
+</script>
+</body>
+</html>

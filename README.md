@@ -7,6 +7,8 @@ Official links & portfolio hub for **NewKingdom Studio (뉴킹덤 스튜디오)*
 - Free daily sudoku (한국어): https://imnewking-lab.github.io/play/ko/
 - Printable sudoku guide: https://imnewking-lab.github.io/play/printable-sudoku/
 - How to play sudoku guide: https://imnewking-lab.github.io/play/how-to-play-sudoku/
+- Free tool — 어디뒀지 (Stow), 물건 위치 기억: https://imnewking-lab.github.io/where/
+- Free tool — QR 비품 알림판: https://imnewking-lab.github.io/qr-supply/
 - Repository: https://github.com/imnewking-lab/imnewking-lab.github.io
 
 ## What's inside
@@ -20,9 +22,11 @@ Static site, no build step, no external dependencies (system font stack, inline 
 | `play/ko/index.html` | Free Daily Sudoku — **Korean version** (`lang="ko"`, same game, Korean UI + FAQ JSON-LD, Giscus `data-lang="ko"`) |
 | `play/printable-sudoku/index.html` | English long-tail page: printable Sudoku PDF sample + book CTA |
 | `play/how-to-play-sudoku/index.html` | English long-tail page: Sudoku rules, first-puzzle steps, tips, board guide (HowTo + FAQ JSON-LD) |
+| `where/index.html` | 무료 도구 — 어디뒀지 (Stow) · 물건 위치 기억 (초성 검색, 사진 로컬 저장, JSON 백업). Single file, no external deps |
+| `qr-supply/index.html` | 무료 도구 — QR 비품 알림판 (자체 QR 생성, 직원 원터치 신고 `#r=…`, A4 8칸 라벨 인쇄). Single file, no external deps |
 | `assets/design-system.css` | Single source of design tokens (`--nk-*`) + shared primitives (`.nk-btn`, `.nk-card`, `.nk-chip`, `.nk-footer`, …) |
 | `DESIGN.md` | Design system document (colors, type scale, components, do's & don'ts, responsive rules) — read before changing any UI |
-| `sitemap.xml` | `/`, `/play/`, `/play/ko/`, `/play/printable-sudoku/`, `/play/how-to-play-sudoku/` (with hreflang alternates for `/play/` ↔ `/play/ko/`) |
+| `sitemap.xml` | `/`, `/play/`, `/play/ko/`, `/play/printable-sudoku/`, `/play/how-to-play-sudoku/`, `/where/`, `/qr-supply/` (with hreflang alternates for `/play/` ↔ `/play/ko/`) |
 
 Page-specific CSS stays inline in each page's `<style>` block and only consumes the shared `--nk-*` tokens.
 
