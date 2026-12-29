@@ -1,0 +1,796 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>추천인 코드 허브 · 앱테크 초대코드 모음 (2026-12-29 확인) | 뉴킹덤 스튜디오</title>
+<meta name="description" content="2026년 12월 29일 기준 국내 앱 추천인 코드·초대 링크 모음. 빗썸·배민커넥트·틱톡·틱톡라이트·MOUM·코인원·디지털엑스·애드픽·토스·메타 뮤즈의 가입 혜택, 추천인 혜택, 핵심 조건과 원터치 코드 복사 버튼. 금액·조건은 가입 전 앱 화면에서 확인하세요.">
+<meta name="theme-color" content="#07100d">
+<meta property="og:title" content="추천인 코드 허브 — 2026-12-29 기준">
+<meta property="og:description" content="빗썸·배민커넥트·틱톡·틱톡라이트·MOUM·코인원·디지털엑스·애드픽·토스·메타 뮤즈 추천인 코드와 조건을 한 페이지에. 코드 복사 버튼 제공.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://imnewking-lab.github.io/referral/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2307100d'/%3E%3Cpath d='M16 46V18h6l14 18V18h6v28h-6L22 28v18z' fill='%2334d399'/%3E%3C/svg%3E">
+<style>
+  :root{
+    --canvas:#07100d; --canvas-soft:#0a1612; --surface-1:#0d1c17; --surface-2:#12261f; --surface-3:#17332a;
+    --hairline:#ffffff14; --hairline-strong:#ffffff24; --hairline-accent:#34d39959; --hairline-gold:#e8c97a52;
+    --accent:#34d399; --accent-strong:#10b981; --accent-bright:#6ee7b7; --accent-soft:#34d3991f; --accent-soft-2:#34d39933;
+    --accent-ink:#04130d; --gold:#e8c97a; --gold-soft:#e8c97a1a; --danger:#f87171; --danger-soft:#f8717126;
+    --ink:#eaf3ef; --ink-muted:#b7c9c1; --ink-subtle:#93aaa1; --radius:18px; --radius-sm:12px; --pill:999px;
+    --maxw:1080px; --gutter:16px;
+    --font: Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth; -webkit-text-size-adjust:100%}
+  body{margin:0; background:var(--canvas); color:var(--ink); font-family:var(--font); font-size:15px; line-height:1.6; letter-spacing:0;
+       background-image:radial-gradient(900px 420px at 50% -120px, rgba(52,211,153,.16), transparent 70%);}
+  a{color:var(--accent-bright); text-decoration:none}
+  a:hover{text-decoration:underline}
+  button{font-family:inherit}
+  .wrap{max-width:var(--maxw); margin:0 auto; padding:0 var(--gutter) 48px}
+  .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+  /* ---------- Hero ---------- */
+  .hero{padding:34px 0 6px; text-align:center}
+  .chip-brand{display:inline-flex; align-items:center; gap:8px; padding:6px 14px; border-radius:var(--pill);
+    border:1px solid var(--hairline-gold); background:var(--gold-soft); color:var(--gold); font-size:12px; font-weight:600; letter-spacing:.02em}
+  .hero h1{margin:16px 0 0; font-size:clamp(28px,7vw,44px); line-height:1.12; font-weight:800; letter-spacing:-.03em}
+  .hero h1 span{color:var(--accent)}
+  .hero .sub{margin:12px auto 0; max-width:600px; color:var(--ink-muted); font-size:15px}
+  .meta-chips{display:flex; flex-wrap:wrap; justify-content:center; gap:8px; margin-top:16px}
+  .mchip{display:inline-flex; align-items:center; gap:6px; padding:5px 12px; border-radius:var(--pill);
+    border:1px solid var(--hairline); background:var(--surface-1); font-size:12px; color:var(--ink-muted)}
+  .mchip b{color:var(--ink); font-weight:700}
+  .mchip.urgent{border-color:#f8717155; background:var(--danger-soft); color:#fecaca}
+  .mchip.urgent b{color:#fff}
+
+  /* ---------- Notices ---------- */
+  .notice{border-radius:var(--radius-sm); padding:13px 15px; font-size:13.5px; line-height:1.6; margin:18px 0 0}
+  .notice strong{font-weight:700}
+  .notice-gold{border:1px solid var(--hairline-gold); background:var(--gold-soft); color:#f4e4bd}
+  .notice-gold b{color:var(--gold)}
+  .notice-accent{border:1px solid var(--hairline-accent); background:var(--accent-soft); color:#c9f5e4}
+  .notice-line{display:flex; gap:8px; align-items:flex-start}
+  .notice-line .ico{flex:none; line-height:1.55}
+
+  /* ---------- UTM banner ---------- */
+  .utm-banner{display:none; margin-top:12px; padding:9px 14px; border-radius:var(--pill); border:1px dashed var(--hairline-accent);
+    background:var(--canvas-soft); color:var(--ink-muted); font-size:12.5px; text-align:center}
+  .utm-banner.on{display:block}
+  .utm-banner b{color:var(--accent-bright)}
+
+  /* ---------- How-to ---------- */
+  .howto{display:grid; grid-template-columns:repeat(4,1fr); gap:8px; margin:20px 0 0}
+  .howto .step{background:var(--surface-1); border:1px solid var(--hairline); border-radius:var(--radius-sm); padding:12px 12px 11px}
+  .howto .num{display:inline-grid; place-items:center; width:22px; height:22px; border-radius:50%; background:var(--accent-soft-2);
+    color:var(--accent-bright); font-size:12px; font-weight:800; margin-bottom:6px}
+  .howto .step p{margin:0; font-size:12.5px; color:var(--ink-muted); line-height:1.5}
+  .howto .step b{display:block; color:var(--ink); font-size:13px; margin-bottom:2px}
+
+  /* ---------- Panels ---------- */
+  .panel{margin-top:18px; border:1px solid var(--hairline); background:var(--surface-1); border-radius:var(--radius); padding:16px;
+    box-shadow:0 1px 0 rgba(255,255,255,.05) inset}
+  .panel h2{margin:0 0 4px; font-size:15px; font-weight:700}
+  .panel p.desc{margin:0 0 12px; font-size:13px; color:var(--ink-muted)}
+  .builder-row{display:flex; gap:8px; flex-wrap:wrap}
+  .builder-row select, .builder-row input{flex:1 1 160px; min-width:0; height:42px; border-radius:10px; border:1px solid var(--hairline-strong);
+    background:var(--canvas-soft); color:var(--ink); padding:0 12px; font-size:13.5px; font-family:inherit}
+  .builder-row input{flex:2 1 240px; font-family:var(--mono); font-size:12.5px; color:var(--accent-bright)}
+  .builder-row select:focus, .builder-row input:focus{outline:2px solid var(--accent); outline-offset:1px}
+
+  /* ---------- Toolbar ---------- */
+  .toolbar{position:sticky; top:0; z-index:20; margin:20px -16px 0; padding:10px 16px 9px; background:rgba(7,16,13,.92);
+    backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px); border-bottom:1px solid var(--hairline)}
+  .filters{display:flex; gap:6px; overflow-x:auto; padding-bottom:3px; scrollbar-width:none}
+  .filters::-webkit-scrollbar{display:none}
+  .fchip{flex:none; border:1px solid var(--hairline-strong); background:transparent; color:var(--ink-muted); border-radius:var(--pill);
+    padding:7px 13px; font-size:13px; font-weight:600; cursor:pointer; white-space:nowrap}
+  .fchip[aria-pressed="true"]{background:var(--accent); border-color:var(--accent); color:var(--accent-ink)}
+  .tool-row{display:flex; align-items:center; justify-content:space-between; gap:10px; margin-top:8px}
+  .count{font-size:12px; color:var(--ink-subtle)}
+  .sortbox{display:flex; align-items:center; gap:6px; font-size:12px; color:var(--ink-subtle)}
+  .sortbox select{height:32px; border-radius:8px; border:1px solid var(--hairline-strong); background:var(--canvas-soft); color:var(--ink); font-size:12px; padding:0 8px; font-family:inherit}
+
+  /* ---------- Cards ---------- */
+  .grid{display:grid; grid-template-columns:1fr; gap:14px; margin-top:14px}
+  @media (min-width:760px){ .grid{grid-template-columns:1fr 1fr} }
+  .card{position:relative; display:flex; flex-direction:column; gap:11px; border:1px solid var(--hairline); border-radius:var(--radius);
+    background:linear-gradient(180deg, rgba(255,255,255,.045), rgba(255,255,255,0) 120px), var(--surface-1); padding:16px 15px 13px;
+    box-shadow:0 1px 0 rgba(255,255,255,.06) inset, 0 12px 30px rgba(0,0,0,.22)}
+  .card.is-urgent{border-color:#f8717159}
+  .card.is-expired{opacity:.62}
+  .card-head{display:flex; align-items:flex-start; justify-content:space-between; gap:8px}
+  .app-id{display:flex; align-items:center; gap:9px; min-width:0}
+  .app-emoji{display:grid; place-items:center; width:38px; height:38px; flex:none; border-radius:11px; background:var(--surface-2);
+    border:1px solid var(--hairline); font-size:19px}
+  .app-id h2{margin:0; font-size:16.5px; font-weight:800; letter-spacing:-.01em; line-height:1.3}
+  .app-id .cat{display:block; font-size:11.5px; color:var(--ink-subtle); font-weight:600; margin-top:1px}
+  .badge{flex:none; display:inline-flex; align-items:center; gap:4px; padding:4px 9px; border-radius:var(--pill); font-size:11.5px; font-weight:700; white-space:nowrap}
+  .badge-urgent{background:#f87171; color:#2b0808; animation:pulse 1.8s ease-in-out infinite}
+  .badge-soon{background:var(--gold); color:#2b2208}
+  .badge-expired{background:var(--surface-3); color:var(--ink-subtle); border:1px solid var(--hairline)}
+  @keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(248,113,113,.45)} 50%{box-shadow:0 0 0 6px rgba(248,113,113,0)}}
+  @media (prefers-reduced-motion:reduce){ .badge-urgent{animation:none} }
+
+  .benefits{display:grid; grid-template-columns:1fr 1fr; gap:8px}
+  .benefit{border-radius:12px; padding:9px 10px; background:var(--surface-2); border:1px solid var(--hairline)}
+  .benefit .lbl{display:block; font-size:11px; color:var(--ink-subtle); font-weight:600; margin-bottom:2px}
+  .benefit .val{display:block; font-size:13.5px; font-weight:700; line-height:1.4; color:var(--ink)}
+  .benefit.ref .val{color:var(--accent-bright)}
+
+  .cond{margin:0; padding:0; list-style:none; display:flex; flex-direction:column; gap:4px}
+  .cond li{position:relative; padding-left:14px; font-size:12.8px; color:var(--ink-muted); line-height:1.5}
+  .cond li::before{content:""; position:absolute; left:2px; top:7px; width:5px; height:5px; border-radius:50%; background:var(--accent)}
+
+  .steps{margin:0; padding:0; list-style:none; display:flex; flex-wrap:wrap; gap:5px; align-items:center}
+  .steps li{font-size:12px; color:var(--ink-muted); background:var(--surface-2); border:1px solid var(--hairline); border-radius:8px; padding:4px 8px; line-height:1.45}
+  .steps li + li::before{content:"→ "; color:var(--accent); font-weight:700}
+  .steps-title{font-size:11px; color:var(--ink-subtle); font-weight:700; margin:0 0 -4px; letter-spacing:.02em}
+
+  .code-row{display:flex; gap:8px; align-items:stretch}
+  .code-box{flex:1; min-width:0; background:var(--canvas-soft); border:1px dashed var(--hairline-accent); border-radius:12px; padding:7px 11px; display:flex; flex-direction:column; justify-content:center}
+  .code-box .lbl{font-size:10.5px; color:var(--ink-subtle); font-weight:600}
+  .code-box code{font-family:var(--mono); font-size:16px; font-weight:700; color:var(--accent-bright); letter-spacing:.03em; word-break:break-all; line-height:1.35}
+  .code-box code.empty{color:var(--ink-subtle); font-family:var(--font); font-size:12.5px; font-weight:500; letter-spacing:0}
+
+  .btn{appearance:none; border:1px solid transparent; border-radius:12px; padding:0 14px; min-height:44px; font-size:13.5px; font-weight:700;
+    cursor:pointer; display:inline-flex; align-items:center; justify-content:center; gap:5px; white-space:nowrap; text-decoration:none; line-height:1.2}
+  .btn:focus-visible{outline:2px solid var(--accent-bright); outline-offset:2px}
+  .btn-primary{background:var(--accent); color:var(--accent-ink)}
+  .btn-primary:active{transform:translateY(1px)}
+  .btn-primary:disabled{background:var(--surface-3); color:var(--ink-subtle); cursor:not-allowed}
+  .btn-ghost{background:transparent; border-color:var(--hairline-strong); color:var(--ink)}
+  .btn-ghost:disabled{color:var(--ink-subtle); border-color:var(--hairline); cursor:not-allowed}
+  .btn-outline{background:var(--accent-soft); border-color:var(--hairline-accent); color:var(--accent-bright)}
+  .btn-outline[aria-disabled="true"]{background:transparent; border-color:var(--hairline); color:var(--ink-subtle); pointer-events:none}
+  .btn.copied{background:var(--accent-bright); color:var(--accent-ink)}
+  .link-row{display:flex; gap:8px}
+  .link-row .btn{flex:1; min-height:40px; font-size:12.8px; padding:0 10px}
+
+  .caution{margin:0; font-size:12.2px; color:#f3c6a8; line-height:1.5; display:flex; gap:6px; align-items:flex-start}
+  .card-foot{display:flex; justify-content:space-between; align-items:center; gap:8px; margin-top:auto; padding-top:9px; border-top:1px solid var(--hairline); font-size:11.5px; color:var(--ink-subtle)}
+  .card-foot a{color:var(--ink-muted); text-decoration:underline; text-underline-offset:2px}
+  .expired-note{display:none; font-size:12px; color:#fecaca; background:var(--danger-soft); border:1px solid #f8717140; border-radius:8px; padding:6px 9px}
+  .card.is-expired .expired-note{display:block}
+
+  .empty-state{padding:36px 16px; text-align:center; color:var(--ink-subtle); font-size:13.5px; border:1px dashed var(--hairline-strong); border-radius:var(--radius)}
+
+  /* ---------- Footer ---------- */
+  footer{margin-top:30px; border-top:1px solid var(--hairline); padding-top:20px}
+  footer h2{font-size:14px; margin:0 0 8px; font-weight:700}
+  footer .legal{background:var(--surface-1); border:1px solid var(--hairline); border-radius:var(--radius); padding:16px 15px; font-size:12.5px; color:var(--ink-muted); line-height:1.7}
+  footer .legal p{margin:0 0 8px}
+  footer .legal p:last-child{margin-bottom:0}
+  footer .legal b{color:var(--ink)}
+  .foot-meta{display:flex; flex-wrap:wrap; justify-content:space-between; gap:8px; margin-top:12px; font-size:12px; color:var(--ink-subtle)}
+  .totop{position:fixed; right:14px; bottom:16px; width:44px; height:44px; border-radius:50%; border:1px solid var(--hairline-strong);
+    background:var(--surface-2); color:var(--ink); font-size:18px; cursor:pointer; box-shadow:0 8px 20px rgba(0,0,0,.4); z-index:30}
+
+  /* ---------- Toast & modal ---------- */
+  #toast{position:fixed; left:50%; bottom:26px; transform:translate(-50%, 20px); opacity:0; pointer-events:none; transition:all .22s ease;
+    background:var(--ink); color:#04130d; font-size:13px; font-weight:700; padding:10px 18px; border-radius:var(--pill); z-index:60;
+    box-shadow:0 10px 30px rgba(0,0,0,.5); max-width:calc(100vw - 32px); text-align:center}
+  #toast.show{opacity:1; transform:translate(-50%, 0)}
+  #toast.err{background:#fecaca; color:#450a0a}
+  .modal{position:fixed; inset:0; background:rgba(2,8,6,.78); display:flex; align-items:flex-end; justify-content:center; z-index:70; padding:16px}
+  .modal[hidden]{display:none}
+  .modal-card{width:100%; max-width:520px; background:var(--surface-1); border:1px solid var(--hairline-strong); border-radius:20px; padding:18px 16px calc(18px + env(safe-area-inset-bottom)); margin-bottom:8px}
+  .modal-card h3{margin:0 0 6px; font-size:15.5px}
+  .modal-card p{margin:0 0 10px; font-size:13px; color:var(--ink-muted)}
+  .modal-card textarea{width:100%; min-height:84px; border-radius:12px; border:1px solid var(--hairline-accent); background:var(--canvas-soft);
+    color:var(--accent-bright); font-family:var(--mono); font-size:15px; padding:10px 12px; resize:none}
+  .modal-actions{display:flex; gap:8px; margin-top:10px}
+  .modal-actions .btn{flex:1}
+  @media (max-width:520px){
+    .howto{grid-template-columns:1fr 1fr}
+    .benefits{grid-template-columns:1fr 1fr}
+    .code-row{flex-direction:column}
+    .code-row .btn{width:100%}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <span class="chip-brand">뉴킹덤 스튜디오 · 추천인 코드 허브</span>
+    <h1>추천인 코드 <span>허브</span></h1>
+    <p class="sub">2026년 12월 29일 기준, 지금 단가 좋은 국내 앱 추천인 코드를 한 페이지에 모았습니다. 코드를 복사해 가입 화면에 넣기만 하면 됩니다.</p>
+    <div class="meta-chips">
+      <span class="mchip">📅 확인일 <b id="verifiedLabel">2026-12-29 (화)</b></span>
+      <span class="mchip">앱 <b id="statCount">10</b>개</span>
+      <span class="mchip urgent">⏰ 12/31 마감 <b id="statUrgent">2</b>개</span>
+      <span class="mchip">🔒 1단계 추천만 · 다단계 없음</span>
+    </div>
+    <div class="utm-banner" id="utmBanner" role="status"></div>
+  </header>
+
+  <div class="notice notice-gold" role="note">
+    <div class="notice-line">
+      <span class="ico" aria-hidden="true">📢</span>
+      <div><b>대가성 안내 (#광고)</b> — 이 페이지의 추천인 코드·초대 링크로 가입하시면 운영자(뉴킹덤 스튜디오)가 해당 앱의 추천인 혜택을 받을 수 있습니다. 앱이 공식 운영하는 <b>1단계 추천(내 코드 → 친구 1명)</b>만 사용하며, 추천의 추천 구조는 없습니다. 금액·조건은 2026-12-29 확인 기준이고 <b>가입 직전 앱 안내 화면이 최종 기준</b>입니다.</div>
+    </div>
+  </div>
+
+  <div class="howto" aria-label="사용 방법">
+    <div class="step"><span class="num">1</span><p><b>코드 복사</b>카드의 '코드 복사' 버튼을 누릅니다.</p></div>
+    <div class="step"><span class="num">2</span><p><b>앱 가입</b>링크로 가입하고(생애 최초 조건 확인) 코드를 붙여넣습니다.</p></div>
+    <div class="step"><span class="num">3</span><p><b>기한 확인</b>토스 24시간·빗썸 7일·코인원 3일 등 입력 기한을 지킵니다.</p></div>
+    <div class="step"><span class="num">4</span><p><b>미션 완료</b>계좌 연결·거래·출석 같은 조건을 채우면 혜택이 들어옵니다.</p></div>
+  </div>
+
+  <section class="panel" aria-labelledby="utmTitle">
+    <h2 id="utmTitle">🔗 채널별 홍보 링크 만들기 (utm_source)</h2>
+    <p class="desc">채널을 고르면 <code>?utm_source=채널</code>이 붙은 주소가 만들어집니다. 이 링크로 들어온 사람에게는 페이지 위쪽에 유입 채널이 표시됩니다. 무료 통계(GA4·GoatCounter 등)를 붙이면 채널별 방문 수도 볼 수 있어요.</p>
+    <div class="builder-row">
+      <label class="sr-only" for="utmChannel">채널 선택</label>
+      <select id="utmChannel"></select>
+      <label class="sr-only" for="utmLink">채널 링크</label>
+      <input id="utmLink" type="text" readonly value="https://imnewking-lab.github.io/referral/?utm_source=blog" aria-live="polite">
+      <button type="button" class="btn btn-primary" id="utmCopy">링크 복사</button>
+    </div>
+  </section>
+
+  <div class="toolbar">
+    <div class="filters" id="filters" role="group" aria-label="카테고리 필터"></div>
+    <div class="tool-row">
+      <span class="count" id="resultCount" aria-live="polite"></span>
+      <label class="sortbox">정렬
+        <select id="sortSelect">
+          <option value="rank">추천 순(단가)</option>
+          <option value="deadline">마감 임박 순</option>
+        </select>
+      </label>
+    </div>
+  </div>
+
+  <main class="grid" id="cards" aria-label="추천인 코드 카드"></main>
+
+  <footer>
+    <div class="legal">
+      <h2>꼭 읽어 주세요 (법적·대가성 고지)</h2>
+      <p><b>1. 대가성 고지</b> — 이 페이지는 운영자(뉴킹덤 스튜디오)가 각 앱의 추천인 제도를 통해 소정의 보상을 받을 수 있는 대가성 페이지입니다(#광고). 이용자는 각 앱의 공식 추천 제도에 따라 가입 혜택을 받습니다.</p>
+      <p><b>2. 1단계 추천만</b> — 각 앱이 공식 제공하는 1단계 추천(내 코드 → 친구 1명)만 안내합니다. 추천의 추천에 수수료를 주는 다단계 구조는 운영하지 않으며, 그런 방식의 권유도 받지 않습니다.</p>
+      <p><b>3. 금액·조건 변동</b> — 모든 금액·조건·기한은 <span id="verifiedFoot">2026-12-29</span> 확인 기준이며, 앱 이벤트로 수시로 바뀝니다. 공식 공지가 우선이고, 가입·입력 직전에 앱 안내 화면을 꼭 다시 확인하세요. 기한이 지난 카드는 '종료' 표시가 됩니다.</p>
+      <p><b>4. 입력 규칙</b> — 추천인 코드는 계정당 1회, 한 번 입력하면 변경할 수 없는 경우가 많습니다. 셀프 초대·다계정·가족 명의 돌려쓰기는 약관 위반으로 적립금 환수·계정 정지 사유입니다.</p>
+      <p><b>5. 세금</b> — 추천·제휴 보상은 대체로 기타소득(22% 원천징수)이며, 연간 기타소득금액 300만원을 넘으면 다음 해 5월 종합소득세 신고 대상입니다.</p>
+      <p><b>6. 출처</b> — 앱 공식 공지·고객센터(빗썸 등)와 커뮤니티·정리 사이트(세모앱테크·토큰포스트·뽐뿌·각 앱 FAQ)를 교차 확인해 정리했습니다. 카드별 확인 수준은 카드 하단에 표시했습니다.</p>
+    </div>
+    <div class="foot-meta">
+      <span>© 2026 뉴킹덤 스튜디오 · 추천인 코드 허브</span>
+      <span>최종 확인일 <span id="verifiedFoot2">2026-12-29</span></span>
+    </div>
+  </footer>
+</div>
+
+<button type="button" class="totop" id="toTop" aria-label="맨 위로">↑</button>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<div class="modal" id="manualModal" hidden role="dialog" aria-modal="true" aria-labelledby="manualTitle">
+  <div class="modal-card">
+    <h3 id="manualTitle">자동 복사가 막혀 있어요</h3>
+    <p>아래 칸을 길게 눌러 전체 선택 → 복사해 주세요.</p>
+    <textarea id="manualText" readonly></textarea>
+    <div class="modal-actions">
+      <button type="button" class="btn btn-ghost" id="manualClose">닫기</button>
+      <button type="button" class="btn btn-primary" id="manualSelect">전체 선택</button>
+    </div>
+  </div>
+</div>
+
+<script>
+/* =====================================================================
+   ★★★ 사장님 수정은 여기 CONFIG 한 곳만 ★★★
+   - apps[].code  : 내 추천인 코드(또는 추천인 ID·초대코드)
+   - apps[].link  : 내 초대 링크 (없으면 비워 두세요)
+   값을 넣고 저장한 뒤 페이지를 새로고침하면 카드·복사 버튼·링크가 전부 바뀝니다.
+   ★ 이 파일은 실제 코드를 넣은 뒤에만 공개 배포하세요(/referral/index.html).
+   ===================================================================== */
+const CONFIG = {
+  verifiedAt: "2026-12-29",
+  verifiedLabel: "2026-12-29 (화) 확인",
+  hubUrl: "https://imnewking-lab.github.io/referral/",
+  brand: "뉴킹덤 스튜디오",
+  categories: [
+    { key: "all", label: "전체" },
+    { key: "delivery", label: "배달·알바" },
+    { key: "crypto", label: "코인" },
+    { key: "sns", label: "콘텐츠" },
+    { key: "finance", label: "금융" },
+    { key: "reward", label: "리워드·제휴" },
+    { key: "ai", label: "AI" }
+  ],
+  channels: [
+    { key: "blog", label: "네이버 블로그" },
+    { key: "threads", label: "스레드(Threads)" },
+    { key: "insta", label: "인스타그램" },
+    { key: "shorts", label: "유튜브 쇼츠" },
+    { key: "telegram", label: "텔레그램·오픈채팅" },
+    { key: "ppomppu", label: "뽐뿌 추천릴레이" },
+    { key: "arca", label: "아카라이브·토큰포스트" }
+  ],
+  apps: [
+    {
+      id: "baemin", name: "배민커넥트", emoji: "🛵", cat: "delivery", catLabel: "배달·알바", rank: 1,
+      deadline: "2026-12-31", deadlineLabel: "12/31 마감",
+      joinBenefit: "목표 달성 시 최대 19만원 보너스 (첫 배달 1만 + 친구 초대 최대 18만)",
+      referrerBenefit: "친구 1명당 최대 7만원",
+      conditions: [
+        "2026-11-16 ~ 12-31 가입분 · 생애 최초 가입만",
+        "가입 화면의 '추천인 ID(선택사항)' 칸에 입력 필수 (가입 후 추가·변경 불가)",
+        "목표 달성 시 최대 19만원: 첫 배달 1만 + 6일 내 1건 1만 / 13일 내 30건 7만 / 13일 내 100건(오토바이) 10만",
+        "미션은 가입 다음 날부터 카운트 · 협력사 라이더 제외"
+      ],
+      steps: ["가입 시작", "가입 화면에서 추천인 ID 입력", "가입 후 미션 완료"],
+      code: "imnewking",   /* ← 배민커넥트 추천인 ID */
+      link: "https://baeminconnect.onelink.me/k618/3ccpicgp",   /* ← 배민커넥트 초대 링크 */
+      codeLabel: "추천인 ID",
+      caution: "가입 후에는 코드를 넣을 수 없고 재가입도 불가합니다. '선택사항' 칸을 비우면 이벤트 대상에서 빠집니다. 12/31 이후 금액·조건은 앱 화면에서 다시 확인하세요.",
+      officialUrl: "",
+      verified: "2026-12-29",
+      basis: "공식 초대 메시지 기준 (앱 공지·화면 확인 필요)"
+    },
+    {
+      id: "bithumb", name: "빗썸", emoji: "🟠", cat: "crypto", catLabel: "코인 거래소", rank: 2,
+      deadline: null, deadlineLabel: null,
+      joinBenefit: "최대 7만원",
+      referrerBenefit: "친구 1명당 3만원 (최대 1억원)",
+      conditions: [
+        "생애 최초 가입만 (탈퇴 후 재가입 불가)",
+        "가입 다음 날부터 7일 이내 코드 등록·계좌 연결·거래",
+        "가입·고객확인 2만 + 초대코드·KB국민은행 계좌 연결 1만 + 원화마켓 30만원 이상 거래 4만",
+        "지급 후 30일 출금 제한 · 1년 내 30일 이상 미거래 시 소멸 · 다른 신규가입 이벤트 중복 불가"
+      ],
+      steps: ["가입 + 고객확인", "더보기 → 쿠폰/코드 등록 → 초대코드 등록", "KB국민은행 계좌 연결 → 30만원 이상 거래"],
+      code: "",   /* ← 빗썸 초대코드 */
+      link: "",   /* ← 빗썸 초대 링크 */
+      codeLabel: "초대코드",
+      caution: "코드는 한 번 넣으면 변경 불가. 기한은 가입일이 아니라 '가입 다음 날'부터 7일입니다.",
+      officialUrl: "https://feed.bithumb.com/notice/1648694",
+      verified: "2026-12-29",
+      basis: "빗썸 공식 공지·고객센터 기준"
+    },
+    {
+      id: "tiktok", name: "틱톡", emoji: "🎵", cat: "sns", catLabel: "콘텐츠", rank: 3,
+      deadline: null, deadlineLabel: null,
+      joinBenefit: "30,000원",
+      referrerBenefit: "30,000원",
+      conditions: [
+        "2026-12-10 초대 화면 기준 · 12월 기간제 이벤트",
+        "신규 친구가 개인 초대 링크로 가입",
+        "계정 생성 후 24시간 내 추천 피드 하단 선물 아이콘에서 리워드 수령",
+        "양쪽 합계 6만원"
+      ],
+      steps: ["내 초대 링크 공유", "친구가 링크로 가입", "24시간 내 선물 아이콘에서 받기"],
+      code: "",   /* ← 틱톡 초대코드 (없으면 비워도 링크만으로 동작) */
+      link: "",   /* ← 틱톡 개인 초대 링크 */
+      codeLabel: "초대코드",
+      caution: "기간제 이벤트라 조건·기간이 자주 바뀝니다. 마감일은 앱 초대 화면에서 확인하세요.",
+      officialUrl: "",
+      verified: "2026-12-29",
+      basis: "커뮤니티 정리·초대 화면 기준"
+    },
+    {
+      id: "tiktoklite", name: "틱톡 라이트", emoji: "🎶", cat: "sns", catLabel: "콘텐츠", rank: 4,
+      deadline: null, deadlineLabel: null,
+      joinBenefit: "10,000원",
+      referrerBenefit: "13,000원",
+      conditions: [
+        "2026-12-17 초대 화면 기준 · 12월 이벤트",
+        "링크·코드로 Lite 앱 설치·실행 후 조건(출석 등) 충족",
+        "일반 틱톡과 별도 앱 · 출석 조건 충족 시 최대 10만원 안내도 있음(앱 화면 기준)"
+      ],
+      steps: ["초대 링크·코드 공유", "친구가 링크·코드로 설치·실행", "출석 등 조건 충족"],
+      code: "",   /* ← 틱톡 라이트 초대코드 */
+      link: "",   /* ← 틱톡 라이트 초대 링크 */
+      codeLabel: "초대코드",
+      caution: "'버그코드로 20만원' 류 영상은 공식 조건이 아닌 과장 사례입니다.",
+      officialUrl: "",
+      verified: "2026-12-29",
+      basis: "커뮤니티 정리·초대 화면 기준"
+    },
+    {
+      id: "moum", name: "메리츠 모움(MOUM)", emoji: "📈", cat: "finance", catLabel: "금융·증권", rank: 5,
+      deadline: "2026-12-31", deadlineLabel: "12/31 마감",
+      joinBenefit: "신규 가입 10,000원",
+      referrerBenefit: "친구 1명당 5,000P (최대 200,000P)",
+      conditions: [
+        "~2026-12-31 마감 (12/31 전 가입 필수)",
+        "포인트는 메리츠증권 계좌로 현금화 · 계좌는 나중에 만들어도 됨",
+        "가입 후 친구 초대 화면에서 추천 코드 입력 (세부 절차는 앱 안내 확인)"
+      ],
+      steps: ["MOUM 앱 가입", "친구 초대 화면에서 추천 코드 입력", "앱 안내 확인"],
+      code: "XARTN5X73ZJMI1B8",   /* ← MOUM 추천 코드 */
+      link: "https://link.moum.me/invite?code=XARTN5X73ZJMI1B8",   /* ← MOUM 초대 링크 */
+      codeLabel: "추천 코드",
+      caution: "12/31이 지나면 조건이 바뀔 수 있습니다. 세부 조건은 앱 화면에서 확인하세요.",
+      officialUrl: "",
+      verified: "2026-12-29",
+      basis: "공식 초대 링크 기준 (앱 화면 확인 필요)"
+    },
+    {
+      id: "coinone", name: "코인원", emoji: "🪙", cat: "crypto", catLabel: "코인 거래소", rank: 6,
+      deadline: null, deadlineLabel: null,
+      joinBenefit: "4,000원 상당 (+ 12월 웰컴 3만원 상당 BTC)",
+      referrerBenefit: "친구 1명당 4,000원 상당",
+      conditions: [
+        "가입일 포함 3일 이내 코드 등록·고객확인",
+        "코드는 가입 화면에서 입력 (놓치면 마이페이지에서 3일 내)",
+        "초대자는 카카오뱅크 계좌 연동 필요 · 월 단위 집계 후 다음 달 15일 이내 지급",
+        "12월 웰컴 코드 2612WELCOME은 12월 한정 (앱 화면 확인)"
+      ],
+      steps: ["가입 화면에서 추천 코드 입력", "3일 내 고객확인", "12월 웰컴 미션 참여(2612WELCOME)"],
+      code: "",   /* ← 코인원 추천 코드 */
+      link: "",   /* ← 코인원 초대 링크 */
+      codeLabel: "추천 코드",
+      caution: "웰컴 미션 금액·기한은 앱 공지 화면 기준으로 다시 확인하세요.",
+      officialUrl: "",
+      verified: "2026-12-29",
+      basis: "커뮤니티·정리 사이트 기준"
+    },
+    {
+      id: "digitalx", name: "디지털엑스 (구 코빗)", emoji: "💠", cat: "crypto", catLabel: "코인 거래소", rank: 7,
+      deadline: null, deadlineLabel: null,
+      joinBenefit: "추천 5,000원 + 웰컴미션 10,000원 = 최대 15,000원",
+      referrerBenefit: "3,900원 (5,000원에서 22% 공제 후)",
+      conditions: [
+        "생애 최초 가입만 · 가입 단계에서만 코드 입력 (추천코드 입력 필수)",
+        "신한은행 계좌 연동 + 마케팅 알림 동의",
+        "보상금액 이상 거래 후 출금 · 다른 제휴 가입 제외"
+      ],
+      steps: ["가입 시작 → 추천코드 입력", "신한은행 계좌 연동 + 마케팅 동의", "보상금액 이상 거래 후 출금"],
+      code: "",   /* ← 디지털엑스 추천 코드 */
+      link: "",   /* ← 디지털엑스 초대 링크 */
+      codeLabel: "추천 코드",
+      caution: "가입을 마치면 코드를 추가할 수 없습니다.",
+      officialUrl: "",
+      verified: "2026-12-29",
+      basis: "정리 사이트 기준"
+    },
+    {
+      id: "adpick", name: "애드픽", emoji: "🛍️", cat: "reward", catLabel: "리워드·제휴", rank: 8,
+      deadline: null, deadlineLabel: null,
+      joinBenefit: "1,000P (+ 프리미엄 테스트 통과 시 2,000P)",
+      referrerBenefit: "가입 1명당 1,500P · 횟수 제한 없음",
+      conditions: [
+        "초대링크는 프리미엄 회원만 사용 가능 (브론즈 달성 후 테스트 80점 이상)",
+        "쇼핑메이트 초대 챌린지: 2/3/5/10명 → 네이버페이 2/3/5/10만원",
+        "제휴(어필리에이트) 수익과 함께 운영 가능"
+      ],
+      steps: ["애드픽 가입 → 프리미엄(브론즈) 달성", "마이페이지에서 초대 링크 확인", "친구에게 초대 링크 공유"],
+      code: "",   /* ← 애드픽 초대코드 (링크만 쓰는 경우 비워 두세요) */
+      link: "",   /* ← 애드픽 초대 링크 */
+      codeLabel: "초대코드",
+      caution: "프리미엄 회원이 되기 전에는 초대 링크가 만들어지지 않습니다.",
+      officialUrl: "https://adpick.co.kr/?ac=guide&tac=faq",
+      verified: "2026-12-29",
+      basis: "애드픽 FAQ·가이드북 기준"
+    },
+    {
+      id: "toss", name: "토스", emoji: "💙", cat: "finance", catLabel: "간편결제", rank: 9,
+      deadline: null, deadlineLabel: null,
+      joinBenefit: "토스포인트 1,000원",
+      referrerBenefit: "1,000원 (최대 20회)",
+      conditions: [
+        "만 19세 이상 · 토스 가입 이력이 없는 신규만",
+        "가입 후 24시간 내 [전체 → 초대코드 입력하기]에 9자리 코드 입력",
+        "초대는 무제한, 20회를 넘어도 초대받은 사람은 1,000원"
+      ],
+      steps: ["토스 가입", "24시간 내 전체 → 초대코드 입력하기", "9자리 초대코드 입력"],
+      code: "",   /* ← 토스 9자리 초대코드 */
+      link: "",   /* ← 토스 초대 링크 */
+      codeLabel: "초대코드 (9자리)",
+      caution: "24시간이 지나면 입력 칸이 사라집니다.",
+      officialUrl: "",
+      verified: "2026-12-29",
+      basis: "2차 정리 사이트 여러 곳 일치"
+    },
+    {
+      id: "muse", name: "메타 뮤즈 (Muse)", emoji: "🤖", cat: "ai", catLabel: "AI", rank: 10,
+      deadline: null, deadlineLabel: null,
+      joinBenefit: "10억 토큰",
+      referrerBenefit: "10억 토큰",
+      conditions: [
+        "2026-12-10 한국 출시 · 기존 계정은 대상 아님",
+        "가입 후 48시간 내 설정에서 코드 입력 · 계정당 1회·변경 불가",
+        "코드당 30회 한도 (초기 20회 안내도 있음)",
+        "토큰은 사용량이며 현금 아님 · 양도·환불 불가"
+      ],
+      steps: ["Muse 가입", "48시간 내 설정에서 초대코드 입력", "한도 소진 전에 공유"],
+      code: "",   /* ← 메타 뮤즈 초대코드 */
+      link: "",   /* ← 메타 뮤즈 초대 링크 */
+      codeLabel: "초대코드",
+      caution: "현금이 아닙니다. 대리 초대 구매는 약관 위반입니다.",
+      officialUrl: "",
+      verified: "2026-12-29",
+      basis: "언론·블로그·유튜브 기준"
+    }
+  ]
+};
+
+/* ===================== 여기부터는 수정하지 않아도 됩니다 ===================== */
+(function () {
+  "use strict";
+
+  var state = { cat: "all", sort: "rank" };
+  var apps = CONFIG.apps;
+
+  var elCards = document.getElementById("cards");
+  var elFilters = document.getElementById("filters");
+  var elCount = document.getElementById("resultCount");
+  var elSort = document.getElementById("sortSelect");
+  var elToast = document.getElementById("toast");
+  var toastTimer = null;
+
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+
+  /* ---- KST 기준 D-day ---- */
+  function kstDayNumber(d) {
+    var k = new Date(d.getTime() + 9 * 3600 * 1000);
+    return Date.UTC(k.getUTCFullYear(), k.getUTCMonth(), k.getUTCDate());
+  }
+  function dayDiff(dateStr, now) {
+    var p = dateStr.split("-").map(Number);
+    return Math.round((Date.UTC(p[0], p[1] - 1, p[2]) - kstDayNumber(now)) / 86400000);
+  }
+  function dday(app) {
+    if (!app.deadline) return null;
+    var diff = dayDiff(app.deadline, new Date());
+    var label = app.deadlineLabel || app.deadline;
+    if (diff < 0) return { expired: true, urgent: false, text: "종료 · " + label, cls: "badge-expired" };
+    if (diff === 0) return { expired: false, urgent: true, text: "⏰ 오늘 마감 · " + label, cls: "badge-urgent" };
+    if (diff <= 7) return { expired: false, urgent: true, text: "⏰ " + label + " · D-" + diff, cls: "badge-urgent" };
+    return { expired: false, urgent: false, text: "⏰ " + label + " · D-" + diff, cls: "badge-soon" };
+  }
+
+  /* ---- 복사: navigator.clipboard → textarea+execCommand → 수동 모달 ---- */
+  function legacyCopy(text) {
+    var ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed";
+    ta.style.top = "0";
+    ta.style.left = "-9999px";
+    ta.style.fontSize = "16px";
+    document.body.appendChild(ta);
+    var ok = false;
+    try {
+      ta.focus();
+      ta.select();
+      ta.setSelectionRange(0, text.length);
+      ok = document.execCommand("copy");
+    } catch (e) { ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  }
+  function copyText(text, done) {
+    if (!text) { done(false); return; }
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(text).then(function () { done(true); }, function () {
+        var ok = legacyCopy(text);
+        if (!ok) showManual(text);
+        done(ok);
+      });
+    } else {
+      var ok2 = legacyCopy(text);
+      if (!ok2) showManual(text);
+      done(ok2);
+    }
+  }
+
+  /* ---- 수동 복사 모달 ---- */
+  var modal = document.getElementById("manualModal");
+  var manualText = document.getElementById("manualText");
+  function showManual(text) {
+    manualText.value = text;
+    modal.hidden = false;
+    setTimeout(function () { manualText.focus(); manualText.select(); }, 30);
+  }
+  document.getElementById("manualClose").addEventListener("click", function () { modal.hidden = true; });
+  document.getElementById("manualSelect").addEventListener("click", function () {
+    manualText.focus(); manualText.select();
+    try { manualText.setSelectionRange(0, manualText.value.length); } catch (e) {}
+  });
+  modal.addEventListener("click", function (e) { if (e.target === modal) modal.hidden = true; });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !modal.hidden) modal.hidden = true; });
+
+  /* ---- 토스트 ---- */
+  function showToast(msg, isErr) {
+    elToast.textContent = msg;
+    elToast.className = "show" + (isErr ? " err" : "");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { elToast.className = ""; }, 1900);
+  }
+
+  /* ---- 그리기 ---- */
+  function visibleApps() {
+    var list = apps.filter(function (a) { return state.cat === "all" || a.cat === state.cat; });
+    function dead(a) { return a.deadline ? a.deadline : "9999-12-31"; }
+    list.sort(function (a, b) {
+      if (state.sort === "deadline") {
+        var c = dead(a).localeCompare(dead(b));
+        if (c !== 0) return c;
+      }
+      return a.rank - b.rank;
+    });
+    return list;
+  }
+
+  function cardHTML(app) {
+    var dd = dday(app);
+    var expired = !!(dd && dd.expired);
+    var hasCode = !!(app.code && String(app.code).trim());
+    var hasLink = !!(app.link && String(app.link).trim());
+    var cls = "card" + (dd && dd.urgent ? " is-urgent" : "") + (expired ? " is-expired" : "");
+
+    var badges = "";
+    if (dd) badges += '<span class="badge ' + dd.cls + '">' + esc(dd.text) + "</span>";
+
+    var conds = app.conditions.map(function (c) { return "<li>" + esc(c) + "</li>"; }).join("");
+    var steps = app.steps.map(function (s) { return "<li>" + esc(s) + "</li>"; }).join("");
+
+    var codeHTML = hasCode
+      ? '<code id="code-' + esc(app.id) + '">' + esc(app.code) + "</code>"
+      : '<code id="code-' + esc(app.id) + '" class="empty">코드 준비 중 — CONFIG에 입력</code>';
+
+    var copyCodeBtn = '<button type="button" class="btn btn-primary" data-action="copy-code" data-app="' + esc(app.id) + '"'
+      + (hasCode ? "" : " disabled") + ' aria-label="' + esc(app.name) + ' 코드 복사">📋 코드 복사</button>';
+
+    var copyLinkBtn = '<button type="button" class="btn btn-ghost" data-action="copy-link" data-app="' + esc(app.id) + '"'
+      + (hasLink ? "" : " disabled") + '>링크 복사</button>';
+
+    var goBtn = hasLink
+      ? '<a class="btn btn-outline" href="' + esc(app.link) + '" target="_blank" rel="noopener noreferrer sponsored">가입하러 가기 →</a>'
+      : '<a class="btn btn-outline" aria-disabled="true" href="javascript:void(0)">가입 링크 준비 중</a>';
+
+    var official = app.officialUrl
+      ? '<a href="' + esc(app.officialUrl) + '" target="_blank" rel="noopener noreferrer">공식 안내</a>'
+      : "";
+
+    return '<article class="' + cls + '" data-id="' + esc(app.id) + '" data-cat="' + esc(app.cat) + '">'
+      + '<div class="card-head">'
+      +   '<div class="app-id"><span class="app-emoji" aria-hidden="true">' + esc(app.emoji) + '</span>'
+      +     '<div><h2>' + esc(app.name) + '</h2><span class="cat">' + esc(app.catLabel) + '</span></div></div>'
+      +   '<div>' + badges + '</div>'
+      + '</div>'
+      + '<div class="expired-note">기한이 지난 이벤트입니다. 최신 조건을 앱에서 확인하세요.</div>'
+      + '<div class="benefits">'
+      +   '<div class="benefit"><span class="lbl">가입자 혜택</span><span class="val">' + esc(app.joinBenefit) + '</span></div>'
+      +   '<div class="benefit ref"><span class="lbl">추천인 혜택</span><span class="val">' + esc(app.referrerBenefit) + '</span></div>'
+      + '</div>'
+      + '<ul class="cond">' + conds + '</ul>'
+      + '<p class="steps-title">입력 경로</p>'
+      + '<ol class="steps">' + steps + '</ol>'
+      + '<div class="code-row">'
+      +   '<div class="code-box"><span class="lbl">' + esc(app.codeLabel) + '</span>' + codeHTML + '</div>'
+      +   copyCodeBtn
+      + '</div>'
+      + '<div class="link-row">' + copyLinkBtn + goBtn + '</div>'
+      + '<p class="caution"><span aria-hidden="true">⚠️</span><span>' + esc(app.caution) + '</span></p>'
+      + '<div class="card-foot"><span>' + esc(app.verified) + ' 확인 · ' + esc(app.basis) + '</span>' + official + '</div>'
+      + '</article>';
+  }
+
+  function render() {
+    var list = visibleApps();
+    if (!list.length) {
+      elCards.innerHTML = '<div class="empty-state">이 카테고리에는 아직 등록된 앱이 없습니다.</div>';
+    } else {
+      elCards.innerHTML = list.map(cardHTML).join("");
+    }
+    elCount.textContent = list.length + "개 앱 표시 중 (전체 " + apps.length + "개)";
+  }
+
+  function renderFilters() {
+    elFilters.innerHTML = CONFIG.categories.map(function (c) {
+      return '<button type="button" class="fchip" data-cat="' + esc(c.key) + '" aria-pressed="' + (c.key === state.cat ? "true" : "false") + '">' + esc(c.label) + "</button>";
+    }).join("");
+  }
+
+  /* ---- 클릭 처리 ---- */
+  function appById(id) {
+    for (var i = 0; i < apps.length; i++) { if (apps[i].id === id) return apps[i]; }
+    return null;
+  }
+  function flash(btn, label) {
+    var old = btn.getAttribute("data-label") || btn.innerHTML;
+    btn.setAttribute("data-label", old);
+    btn.classList.add("copied");
+    btn.innerHTML = label;
+    setTimeout(function () { btn.classList.remove("copied"); btn.innerHTML = old; }, 1400);
+  }
+
+  document.addEventListener("click", function (e) {
+    var fchip = e.target.closest ? e.target.closest(".fchip") : null;
+    if (fchip) {
+      state.cat = fchip.getAttribute("data-cat");
+      var chips = elFilters.querySelectorAll(".fchip");
+      for (var i = 0; i < chips.length; i++) chips[i].setAttribute("aria-pressed", chips[i] === fchip ? "true" : "false");
+      render();
+      return;
+    }
+    var btn = e.target.closest ? e.target.closest("button[data-action]") : null;
+    if (!btn || btn.disabled) return;
+    var app = appById(btn.getAttribute("data-app"));
+    if (!app) return;
+    var action = btn.getAttribute("data-action");
+    var text = action === "copy-code" ? String(app.code || "").trim() : String(app.link || "").trim();
+    if (!text) { showToast("아직 코드가 등록되지 않았어요.", true); return; }
+    var okLabel = action === "copy-code" ? "복사됨 ✓" : "링크 복사됨 ✓";
+    copyText(text, function (ok) {
+      if (ok) {
+        flash(btn, okLabel);
+        showToast(action === "copy-code" ? "'" + app.name + "' 코드를 복사했어요. 가입 화면에 붙여넣으세요." : "'" + app.name + "' 초대 링크를 복사했어요.");
+      } else {
+        showToast("자동 복사가 막혀 있어요. 아래 칸에서 직접 복사해 주세요.", true);
+      }
+    });
+  });
+
+  elSort.addEventListener("change", function () { state.sort = elSort.value; render(); });
+
+  /* ---- UTM ---- */
+  var elChannel = document.getElementById("utmChannel");
+  var elUtmLink = document.getElementById("utmLink");
+  var elUtmCopy = document.getElementById("utmCopy");
+  var elUtmBanner = document.getElementById("utmBanner");
+
+  function channelLabel(key) {
+    for (var i = 0; i < CONFIG.channels.length; i++) if (CONFIG.channels[i].key === key) return CONFIG.channels[i].label;
+    return key;
+  }
+  function buildHubLink(key) {
+    return CONFIG.hubUrl + "?utm_source=" + encodeURIComponent(key);
+  }
+  function fillChannels(selected) {
+    elChannel.innerHTML = CONFIG.channels.map(function (c) {
+      return '<option value="' + esc(c.key) + '">' + esc(c.label) + " (" + esc(c.key) + ")</option>";
+    }).join("");
+    if (selected) elChannel.value = selected;
+    elUtmLink.value = buildHubLink(elChannel.value);
+  }
+  elChannel.addEventListener("change", function () { elUtmLink.value = buildHubLink(elChannel.value); });
+  elUtmCopy.addEventListener("click", function () {
+    var val = elUtmLink.value;
+    copyText(val, function (ok) {
+      if (ok) { flash(elUtmCopy, "복사됨 ✓"); showToast("채널 링크를 복사했어요."); }
+      else showToast("자동 복사가 막혀 있어요. 주소를 직접 선택해 복사해 주세요.", true);
+    });
+  });
+
+  var params = new URLSearchParams(window.location.search);
+  var utm = (params.get("utm_source") || "").trim().slice(0, 30);
+  if (utm) {
+    var known = channelLabel(utm) !== utm || CONFIG.channels.some(function (c) { return c.key === utm; });
+    elUtmBanner.innerHTML = "이 페이지는 <b>" + esc(channelLabel(utm)) + "</b> 채널 링크(utm_source=" + esc(utm) + ")로 들어오셨어요.";
+    elUtmBanner.classList.add("on");
+    if (CONFIG.channels.some(function (c) { return c.key === utm; })) fillChannels(utm); else fillChannels();
+  } else {
+    fillChannels();
+  }
+
+  /* ---- 헤더 수치 ---- */
+  var urgentCount = apps.filter(function (a) { var d = dday(a); return d && d.urgent; }).length;
+  document.getElementById("statCount").textContent = String(apps.length);
+  document.getElementById("statUrgent").textContent = String(urgentCount);
+  document.getElementById("verifiedLabel").textContent = CONFIG.verifiedLabel;
+  document.getElementById("verifiedFoot").textContent = CONFIG.verifiedAt;
+  document.getElementById("verifiedFoot2").textContent = CONFIG.verifiedAt;
+
+  document.getElementById("toTop").addEventListener("click", function () { window.scrollTo({ top: 0, behavior: "smooth" }); });
+
+  renderFilters();
+  render();
+
+  /* 디버그·검증용 */
+  window.__referralKit = { CONFIG: CONFIG, render: render, dday: dday, copyText: copyText };
+})();
+</script>
+</body>
+</html>
