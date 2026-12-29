@@ -1,0 +1,132 @@
+============================================================
+과일 마을 30초 미니 드라마 · Ep.1 업로드 키트
+「누가 내 반짝이를 가져갔지?」 / "Who Took My Sparkle?"
+============================================================
+
+[파일 목록]  (모두 downloads/fruit-village-ep1/ 안에 있음)
+- fruit_village_ep1_9x16.mp4 : 업로드용 최종 영상 (1080x1920 · 9:16 · 30fps · 30.00초 · H.264 High / yuv420p / AAC 48kHz 스테레오 · -14.4 LUFS · 24.0 MB · faststart)
+- ep1_poster.jpg             : 1080x1920 커버/썸네일 이미지 (왕관 쓴 베리 + 제목 텍스트)
+- contact_sheet.jpg          : 24프레임 콘택트 시트 (1620x1998, 0.625초 간격 검수용)
+- upload_kit.txt             : 이 문서
+- upload_kit.html           : 탭 한 번으로 복사하는 모바일용 업로드 페이지
+
+[영상 구성]
+0.0-5.0초  후킹: 베리가 텅 빈 반짝이 선물 상자를 보고 양손으로 볼을 감싸며 깜짝
+5.0-10.0초 의심: 아피가 뒤로 손을 숨기며 순진한 미소, 베리가 눈을 가늘게 뜨고 의심
+10.0-15.0초 잠입: 머그컵 뒤로 숨는 노란 바나나 나나, 베리가 살금살금 다가감
+15.0-20.0초 들킴: 머그컵 뒤에서 킥킥대는 나나와 아피, 베리가 볼을 빵빵 불리고 새침하게 팔짱
+20.0-26.0초 반전: 나나와 아피가 금빛 반짝이 왕관을 베리 머리에 씌워 줌 (20.0초 흰 플래시)
+26.0-30.0초 엔딩: 레모가 색종이 폭죽을 터뜨리며 감격의 눈물, 왕관 쓴 베리 (26.0초 플래시)
+           27.0초부터 엔딩 카드: "Who should star in Ep.2? 💬" / "2화 주인공은? 댓글로!"
+0.25-2.55초 상단 훅 캡션: "Who took my sparkle?!" / "누가 내 반짝이를 가져갔지?"
+(모든 텍스트는 영상 생성 후 PIL/ffmpeg로 얹은 것. AI가 만든 글자·워터마크 없음. 대사 없음 = 음악 + 효과음)
+
+------------------------------------------------------------
+1) YouTube Shorts — @NewKingdomStudioKR
+------------------------------------------------------------
+
+[제목 · EN]
+Who Took My Sparkle?! 🍓 Fruit Village Ep.1 #shorts
+
+[제목 · KR]
+누가 내 반짝이를 가져갔지? 🍓 과일 마을 Ep.1 #shorts
+
+[설명 · EN]
+🍓 Fruit Village Ep.1 — "Who Took My Sparkle?"
+
+Berry's favorite golden sparkle box was EMPTY! 😱
+Was it Appy? Was it Nana hiding behind the coffee mug? ☕🍌
+Wait for the twist… and the cutest little sparkle crown ever 👑
+
+✨ Who should star in Ep.2? Tell us in the comments! 💬
+👉 Like & Subscribe for more 30-second Fruit Village mini dramas!
+
+🍓 Cast: Berry (strawberry) · 🍎 Appy (apple) · 🍌 Nana (banana) · 🍋 Lemo (lemon)
+🧡 New Kingdom Studio
+
+#FruitVillage #Shorts #aifruit #dramadefrutas #cuteanimation #3danimation #familyfun #minidrama #cartoon #NewKingdomStudio
+
+[설명 · KR]
+🍓 과일 마을 Ep.1 — 「누가 내 반짝이를 가져갔지?」
+
+베리가 아끼는 금빛 반짝이 상자가 텅 비었어요! 😱
+범인은 아피? 아니면 머그컵 뒤에 숨은 나나? ☕🍌
+반전과 사랑스러운 왕관의 순간까지 — 30초 미니 드라마!
+
+✨ 2화 주인공은 누가 좋을까요? 댓글로 알려 주세요! 💬
+👉 좋아요 & 구독은 과일 마을에 큰 힘이 돼요!
+
+🍓 등장인물: 베리(딸기) · 🍎 아피(사과) · 🍌 나나(바나나) · 🍋 레모(레몬)
+🧡 뉴킹덤 스튜디오
+
+#과일마을 #쇼츠 #Shorts #aifruit #미니드라마 #3D애니메이션 #가족영상 #귀여운영상 #반전 #뉴킹덤스튜디오
+
+[해시태그 모음 · EN]
+#FruitVillage #Shorts #aifruit #dramadefrutas #cuteanimation #3danimation #familyfun #minidrama #cartoon #NewKingdomStudio
+
+[해시태그 모음 · KR]
+#과일마을 #쇼츠 #Shorts #aifruit #미니드라마 #3D애니메이션 #가족영상 #귀여운영상 #반전 #뉴킹덤스튜디오
+
+[고정 댓글 · EN]  (업로드 직후 본인 댓글 → 고정)
+🍓 Ep.2 casting is OPEN! Who should star next: Appy 🍎, Nana 🍌, or Lemo 🍋? Vote below! 👇 (Bonus: what do you think was REALLY in Berry's box? 🎁)
+
+[고정 댓글 · KR]  (업로드 직후 본인 댓글 → 고정)
+🍓 2화 주인공 투표! 아피 🍎 · 나나 🍌 · 레모 🍋 중 누가 좋아요? 댓글로 남겨 주세요! 👇 (보너스: 베리 상자에 원래 뭐가 있었을까요? 🎁)
+
+------------------------------------------------------------
+2) TikTok — 일반(정식) TikTok 계정  ※ TikTok Lite 아님 (Lite는 시청 보상 전용, 크리에이터 수익 없음)
+------------------------------------------------------------
+
+[캡션 · EN]
+Berry's sparkle box is EMPTY! 😱 Wait for the twist… 👑🍓 Who should star in Ep.2? 💬
+#FruitVillage #aifruit #dramadefrutas #cuteanimation #3danimation #minidrama #fyp #foryou
+
+[캡션 · KR]
+베리의 금빛 반짝이 상자가 텅 비었어요! 😱 반전은 20초 뒤에… 👑🍓 2화 주인공은 누가 좋을까요? 댓글로! 💬
+#과일마을 #fyp #추천 #미니드라마 #3D애니메이션 #AI애니 #귀여운영상 #반전
+
+[고정 댓글 · EN]
+🍓 Ep.2 casting is OPEN! Appy 🍎, Nana 🍌 or Lemo 🍋 — vote below! 👇
+
+[고정 댓글 · KR]
+🍓 2화 주인공 투표! 아피 🍎 · 나나 🍌 · 레모 🍋 — 댓글로 투표해 주세요! 👇
+
+------------------------------------------------------------
+3) 업로드 설정 체크리스트
+------------------------------------------------------------
+
+[YouTube Studio]
+- 파일: fruit_village_ep1_9x16.mp4
+- 제목: 위 EN 또는 KR 제목 (둘 중 하나만 — 100자 이내)
+- 설명: 위 EN 또는 KR 설명 (해시태그는 설명당 15개 이하 유지 — 이미 10개로 맞춰 둠)
+- 시청자층: "어린이용 아님 (NOT made for kids)" ← 브리프 지정. (어린이용으로 표시하면 개인화 광고·댓글·알림 등이 제한됨)
+- 카테고리: 코미디 (Comedy) 권장 / 대안: 영화·애니메이션 (Film & Animation)
+- 공개 범위: 공개 (Public) — 또는 Reserve
+- 댓글: 허용 (2화 투표 유도) + 고정 댓글 등록
+- 변형/합성 콘텐츠 공개(AI): "예" 권장 (AI 생성 3D 애니메이션임을 숨기지 않음)
+- 썸네일: ep1_poster.jpg 업로드 (Studio → 세부정보 → 썸네일 변경)
+- 언어: 한국어 (KR 설명) 또는 English (EN 설명) — 설명 언어와 일치
+- 자동 자막: 대사가 없으므로 자막 불필요 (음성 없음, 음악+효과음)
+- 재생목록: "과일 마을 · Fruit Village" (시리즈 재생목록 만들어 추가)
+- Shorts 처리: 9:16·30초 → YouTube가 자동으로 Shorts로 분류 (#shorts로도 보강)
+- 예약 공개(선택): 평일 저녁 19-21시(KST) 또는 주말 오전 추천
+
+[TikTok (웹 또는 앱)]
+- 파일: fruit_village_ep1_9x16.mp4
+- 캡션: 위 EN 또는 KR 캡션
+- 커버: ep1_poster.jpg 업로드
+- 공개 범위: 전체 공개 (Everyone)
+- 댓글: 허용 + 고정 댓글 등록
+- AI 생성 콘텐츠 라벨: 켜기 (TikTok 정책상 AI 생성 영상은 라벨 표시)
+- 사운드: 원본 오디오 사용 (다른 TikTok 음원 추가 금지 — 저작권·볼륨 꼬임 방지)
+- 자동 자막: 끄기 (대사 없음)
+- 해시태그: 캡션에 포함된 8개 사용
+
+------------------------------------------------------------
+4) 참고 / 주의
+------------------------------------------------------------
+- 업로드(YouTube/TikTok 게시)는 이 작업에서 하지 않았습니다. 사장님/뮤즈에서 올려 주세요.
+- 오디오는 각 컷의 AI 생성 효과음(가스프, 킥킥, 팡파레, 폭죽 등) + 통일된 밝은 BGM(우쿨렐레·글로켄슈필, 32.5초 곡을 30초로 잘라 페이드)을 섞고 -14.4 LUFS / 트루피크 -0.9 dBFS로 마스터한 것입니다. 업로드 전 한 번 들어 보시길 권합니다.
+- 영상 안에 AI가 그린 글자·로고·워터마크는 없습니다(키프레임 6장 + 콘택트 시트로 확인). 글자는 전부 제작 후 얹은 Pretendard 폰트 오버레이입니다.
+- 텍스트 오버레이 위치: 훅 캡션 상단 y=176-415px(2.55초에 사라짐), 엔딩 카드 y=1284-1524px(27.0초~끝, 1536px 아래 안전선 위).
+- character/voice: 대사 없음. 컷별 사운드가 컷마다 달라질 수 있으나 BGM을 깔아 연결감을 맞췄습니다.
