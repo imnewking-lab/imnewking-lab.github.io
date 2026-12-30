@@ -119,7 +119,7 @@
   .yt-featured{display:grid;grid-template-columns:minmax(0,250px) 1fr;gap:26px;align-items:center;padding:22px;border:1px solid var(--nk-hairline-accent);border-radius:20px;background:linear-gradient(155deg, rgba(232,201,122,.10), rgba(52,211,153,.03) 55%), var(--nk-surface-1);box-shadow:var(--nk-shadow-accent),var(--nk-highlight-top)}
   @media (max-width:660px){ .yt-featured{grid-template-columns:1fr;gap:18px} }
   .yt-featured__cover{display:flex;justify-content:center}
-  .yt-featured__cover img{width:100%;max-width:250px;border-radius:12px;box-shadow:0 16px 34px rgba(0,0,0,.55)}
+  .yt-featured__cover img{width:100%;max-width:250px;height:auto;border-radius:12px;box-shadow:0 16px 34px rgba(0,0,0,.55)}
   .yt-featured__body h3{margin-top:10px;font-size:clamp(1.35rem,3.6vw,1.75rem);line-height:1.12;letter-spacing:-.02em;font-weight:800}
   .yt-featured__body .sub{margin-top:4px;font-size:.86rem;color:var(--nk-ink-muted)}
   .yt-feats{margin:14px 0 0;padding:0;list-style:none;display:grid;gap:6px}
@@ -167,7 +167,7 @@
   .yt-book{display:flex;flex-direction:column;border:1px solid var(--nk-hairline);border-radius:18px;background:var(--nk-surface-1);overflow:hidden;box-shadow:var(--nk-highlight-top)}
   .yt-book--new{border-color:var(--nk-hairline-accent);box-shadow:var(--nk-shadow-accent),var(--nk-highlight-top)}
   .yt-book__img{position:relative;background:#0a1612}
-  .yt-book__img img{width:100%;aspect-ratio:1/1;object-fit:cover;display:block}
+  .yt-book__img img{width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;display:block}
   .yt-book__badge{position:absolute;top:10px;left:10px;display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;font-size:.64rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;background:rgba(7,16,13,.82);color:var(--nk-accent);border:1px solid var(--nk-hairline-accent);backdrop-filter:blur(6px)}
   .yt-book__badge--new{background:var(--nk-accent);color:var(--nk-accent-ink);border-color:var(--nk-accent)}
   .yt-book__body{padding:15px 16px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
